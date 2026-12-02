@@ -8,7 +8,10 @@ const httpUrl = z.url({ protocol: /^https?$/ });
 
 const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty });
 const showcaseContent = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('tool'), input: workflowStep, method: workflowStep, output: workflowStep }),
+  z.object({
+    kind: z.literal('tool'), eyebrow: nonEmpty.optional(), badge: nonEmpty.optional(),
+    input: workflowStep, method: workflowStep, output: workflowStep,
+  }),
   z.object({ kind: z.literal('study'), question: nonEmpty, evidence: nonEmpty, interpretation: nonEmpty }),
 ]);
 
@@ -37,6 +40,7 @@ export const collections = {
         delivery: z.array(z.string()).optional(),
         maintainer: z.string().optional(),
         source: z.string().optional(),
+        sourceLabel: nonEmpty.optional(),
         resources: z.array(z.object({
           label: nonEmpty,
           href: z.union([httpUrl, z.string().regex(/^\/(?![\/\\])[^\s\\]*$/)]),

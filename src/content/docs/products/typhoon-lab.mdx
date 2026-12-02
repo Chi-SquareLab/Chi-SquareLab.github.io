@@ -1,0 +1,61 @@
+---
+title: Typhoon Lab
+description: Evaluate whether frozen tabular foundation models can use past forecast residuals to improve typhoon track predictions and shrink 2D uncertainty regions.
+collections: [applications]
+showcase:
+  kind: tool
+  eyebrow: Scientific task workflow
+  badge: Midstream · Residual ICL
+  input:
+    title: Paired track forecasts
+    detail: Supply archived base forecasts, verifying center observations, and historical out-of-sample residuals aligned by issue time, valid time, and lead time.
+  method:
+    title: Residual in-context learning
+    detail: A second frozen TabPFN stage estimates directional bias from past errors and adjusts the base track. EllipseCP calibrates 90% uncertainty regions for the two forecasts.
+  output:
+    title: Track error & coverage audit
+    detail: Inspect spherical distance errors, 2D region areas, and empirical coverage across 4 typhoons, with point-by-point comparisons against time-series baselines.
+maintainer: Qiuhan99
+source: https://qiuhan99.github.io/typhoon-lab/
+sourceLabel: Open live archive
+resources:
+  - label: View GitHub repo
+    href: https://github.com/Qiuhan99/typhoon-lab
+status: Preview
+---
+
+## When does residual feedback actually help?
+
+Suppose a base model consistently predicts a typhoon center too far east under a given steering pattern. Residual In-Context Learning (R-ICL) uses past out-of-sample errors to correct the next forecast—but only if those verifying errors were available at issue time.
+
+Across 57 paired 24-hour forecasts (SHANSHAN, YAGI, KONG-REY), feedback reduces mean position error from **197.82 km to 181.95 km** and shrinks mean 90% `EllipseCP` area by **14.39%** (565,207 to 483,895 km²) while keeping each method's empirical coverage at **89.47% (51/57)**. The covered cases shift slightly: 49 covered by both, 2 unique to each. On CHAMPI the direction changes with lead time: 72-hour error falls (385.98 → 349.05 km), whereas 24-hour error increases (131.58 → 141.52 km).
+
+## Tutorial
+
+### Get access
+
+Open the live archive above, or inspect the [public snapshot used for these figures](https://github.com/Qiuhan99/typhoon-lab/tree/0c67baaeb2ffda0a99824c0be53341bd157222f8). The repository bundles a browser viewer and approximately 28.8 MB of archived forecast records covering four typhoons (CHAMPI, SHANSHAN, YAGI, KONG-REY; 181 display records including 28 rolling replays).
+
+**Scope note:** This public snapshot enables exact recomputation and auditing of the published track errors and ellipse results, but does not include the upstream Python inference backend, frozen TabPFN weights, or calibration generation pipeline.
+
+### Prepare an input
+
+Use the bundled CHAMPI forecasts for the walkthrough. Valid track evaluation requires strict pairing by **issue time**, **valid time**, and **lead time**—predicting tomorrow's position today is a different task from predicting it three days ahead. Keep rolling replays separate from raw records to avoid double-counting. Input schemas distinguish observation valid time from data availability time. Availability times in downloadable examples are proxies; a real-time evaluation requires timestamps showing when each observation actually became available.
+
+### Run the task
+
+1. From **Quick Start**, choose **Open forecast explorer** and select **CHAMPI**. Choose **All rolling forecasts**, then set **Fixed forecast lead** to **Rolling 24 h forecasts**.
+2. Open **Scientific Analysis**. In the **Base → Feedback** comparison, read **Mean error · km**: **131.58 → 141.52** across nine paired forecasts. Switch to **Rolling 72 h forecasts**: the same comparison reads **385.98 → 349.05** across eight. These are different lead times for the same storm.
+3. To check the paper’s original 90% `EllipseCP` results, expand **Paper summary · independent scope**. Its CHAMPI summary covers all 107 paired forecasts at 6–72 hours. Changing the displayed shape to a track-aligned ellipse, fixed-angle fan, or adaptive fan selects a different overlay; it leaves the paper summary unchanged.
+
+The browser computes great-circle distance errors from the saved coordinates. For the selected overlay, it averages stored areas and counts the saved inside/outside results for shared verifying positions.
+
+### Interpret the output
+
+- **Paired 24h evaluation (57 forecasts):** The 14.39% reduction refers to mean 90% `EllipseCP` region area across SHANSHAN, YAGI, and KONG-REY—not position error reduction, and not adaptive cone area. Both Base and Feedback achieve 51/57 empirical coverage individually, with 49 positions covered in common.
+- **Short-lead baseline comparison (172 common pairs, 6–24h):** On the `cv_sensitivity` non-replay subset, `TabPFN Base` (92.44 km) and `TabPFN + Feedback` (92.32 km) both achieve lower mean spherical error than `Chronos-Bolt-small` (104.94 km), `Chronos-2` (106.58 km), and `Moirai-1.1-R-small` (107.13 km). However, the second-stage feedback gain averages only 0.12 km at short leads and can degrade on specific storms (e.g., SHANSHAN).
+- **Scientific boundaries:** Nominal 90% coverage applies only to the typhoon center point at a specified lead time—not simultaneous coverage of the entire future track, and not wind or rainfall hazard footprints.
+
+## Use your own forecast bundles
+
+You can import external forecast bundles into the viewer for post-event auditing and multi-model track comparison against shared verifying observations. Upgrading retrospective residual feedback to operational evidence requires archiving strictly available inputs, model versions, and calibration samples at each issue time across a full prospective typhoon season.

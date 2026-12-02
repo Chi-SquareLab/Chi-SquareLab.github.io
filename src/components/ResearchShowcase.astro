@@ -12,10 +12,12 @@ const steps = content.kind === 'tool' ? [
   { label: 'Output', icon: 'analytics' as const, ...content.output },
 ] : [];
 const { figure } = content;
+const rubric = content.kind === 'tool' ? content.eyebrow ?? 'Tool workflow' : 'Research question';
+const badge = content.kind === 'tool' ? content.badge ?? exampleLabel : exampleLabel;
 ---
 
-<section class="showcase not-content" data-kind={content.kind} aria-label={content.kind === 'tool' ? 'Tool workflow' : 'Scientific study'}>
-  <header class="rubric"><span>{content.kind === 'tool' ? 'Tool workflow' : 'Research question'}</span>{exampleLabel && <small>{exampleLabel}</small>}</header>
+<section class="showcase not-content" data-kind={content.kind} aria-label={content.kind === 'tool' ? rubric : 'Scientific study'}>
+  <header class="rubric"><span>{rubric}</span>{badge && <small>{badge}</small>}</header>
   {content.kind === 'tool' ? (
     <ol class="flow" role="list">
       {steps.map(({ label, title, detail, icon }) => (
