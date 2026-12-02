@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: Learn how tabular foundation models make predictions, try an Iris example, and browse products for statistics and science.
+description: Explore tabular foundation models, try a downstream prediction, and follow our research from foundational theory to direct applications.
 template: doc
 tableOfContents:
   maxHeadingLevel: 2
@@ -13,22 +13,22 @@ import { notebookArticles, quickstartCode } from '../../data/notebook-articles';
 export const iris = notebookArticles.quickstart;
 export const notebookUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/downloads/quickstart.ipynb`;
 
-Use Tabula to understand tabular foundation models, [try a prediction](#quickstart), and [find tools for statistics and science](#our-products).
+**Learning across tables. Discovering beyond data.** Use Tabula to explore tabular foundation models, [try a downstream prediction](#quickstart), and [navigate our research stack](#research-stack).
 
 ## What is a TFM?
 
-A **tabular foundation model (TFM)** learns from many prediction tasks during pretraining and can then make predictions on a new table.
+A **tabular foundation model (TFM)** is pretrained across diverse prediction tasks to learn generalizable statistical reasoning across heterogeneous tables.
 
-To identify an iris species with an in-context model like TabPFN, give it flower measurements paired with known species (the **context**). Then give it the same kinds of measurements for a new flower whose species you want to predict (the **query**). The model uses the labeled examples to interpret the new row.
+Given labeled rows from a study (**context**) and unseen rows sharing the same schema (**query**), some TFMs can predict outcomes for the query rows in a single forward pass, using only the context labels as supervision for the new task.
 
-## What can a TFM do?
+## <span id="what-can-a-tfm-do" aria-hidden="true" />Core capabilities
 
-- **Classification:** Predict a category, such as an iris species. Some models return a probability for each class.
-- **Regression:** Predict a number, such as material strength from processing conditions.
-- **Uncertainty:** Some models estimate quantiles that can form a prediction interval. Check probability calibration or interval coverage on held-out data that reflect how you plan to use the model.
+- **General-purpose prediction:** Classification and regression across heterogeneous schemas without task-specific training.
+- **Calibrated uncertainty:** Some TFMs estimate predictive distributions or quantiles. Calibrate the resulting intervals on a separate split when needed, then check coverage on held-out data.
+- **Statistical & scientific reasoning:** Extend beyond point predictions to low-sample, high-stakes scientific inference.
 
 <details id="quickstart" class="tabula-quickstart">
-  <summary>Quickstart: classify Iris with TabPFN</summary>
+  <summary>Quickstart: a downstream example (Iris with TabPFN)</summary>
   <p id="s0">Install TabPFN and scikit-learn with Python 3.10 or later.</p>
   <Code lang="sh" code="python -m pip install tabpfn==9.0.0 scikit-learn" />
   <p>On first use, TabPFN downloads its model weights. Sign in with Prior Labs and accept the <a href="https://github.com/PriorLabs/TabPFN/tree/v9.0.0#license">model weight terms</a> to get access.</p>
@@ -44,11 +44,11 @@ To identify an iris species with an in-context model like TabPFN, give it flower
   </p>
 </details>
 
-<div class="overview-destinations">
+<div class="overview-destinations" id="research-stack">
 
-## <span id="collections" aria-hidden="true" />Our products
+## <span id="our-products" aria-hidden="true" /><span id="collections" aria-hidden="true" />How we structure TFM research
 
-Browse our models and instructional tools. Each product page includes a model or product card and a tutorial.
+We organize tabular foundation model research into three connected layers—from foundational theory to advanced computation and direct deployment.
 
 <ProductDirectory />
 
@@ -57,12 +57,12 @@ Browse our models and instructional tools. Each product page includes a model or
 <CardGrid>
   <LinkCard
     title="Model architecture"
-    description="Follow context rows and query features through a prediction."
+    description="Trace how context rows and query features interact inside a TFM."
     href="/reference/model-architecture/"
   />
   <LinkCard
     title="Reading list"
-    description="Find upstream implementations, papers, and evaluation guides."
+    description="Find upstream foundation papers, theoretical insights, and evaluation guides."
     href="/reference/reading-list/"
   />
 </CardGrid>
