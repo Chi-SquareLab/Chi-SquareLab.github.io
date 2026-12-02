@@ -11,12 +11,12 @@
 | 歡迎頁的輸入表格、預測示意圖與循環動畫 | [ForwardDiagram.astro](../src/components/welcome/ForwardDiagram.astro) | SVG 和 9.6 秒循環的關鍵影格在同一檔。調整圖與標題在桌面、手機上的相對位置，改 [ForwardFigure.astro](../src/components/welcome/ForwardFigure.astro)。 |
 | 研究動態的新聞內容 | [research-news.json](../src/data/research-news.json) | 在陣列加一筆記錄，格式與排序約定見下方「新增一則研究動態」。 |
 | Overview 的介紹、TFM 說明、Iris 摺疊區塊的文字或底部連結 | [overview.mdx](../src/content/docs/overview.mdx) | 找畫面上的原句或標題，例如 `What can a TFM do?` 或 `Next steps`。 |
-| SurvTFM 或 Batch Error 的名稱、簡介、分組、使用教學 | [survtfm.mdx](../src/content/docs/products/survtfm.mdx) 或 [batch-error.mdx](../src/content/docs/products/batch-error.mdx) | `title` 是產品名，`description` 是 Overview 目錄也會顯示的簡介，`collections` 決定列在哪些組（填分組 id，例如 `tasks`；側欄顯示的是登記檔的標籤 Tools），`models` 產品另含 `model:` 身份卡欄位。操作步驟寫在 `## Tutorial`。 |
+| SurvTFM 或 Batch Error 的名稱、簡介、分組、使用教學 | [survtfm.mdx](../src/content/docs/products/survtfm.mdx) 或 [batch-error.mdx](../src/content/docs/products/batch-error.mdx) | `title` 是產品名，`description` 是頁面簡介，也是工具及應用頁標題下方的一句話說明，`collections` 決定列在哪些組（填分組 id，例如 `tasks`；側欄顯示的是登記檔的標籤 Tools），`models` 產品另含 `model:` 身份卡欄位。操作步驟寫在 `## Tutorial`。 |
 | 閱讀清單頁或模型架構頁的內容 | [reading-list.mdx](../src/content/docs/reference/reading-list.mdx) 或 [model-architecture.mdx](../src/content/docs/reference/model-architecture.mdx) | 直接修改正文。這兩頁不列在左側選單，讀者從頂部 `Reference`、Overview 的 Next steps 或閱讀清單頁進入；側欄 **External Links** 的外部連結另外在 [astro.config.mjs](../astro.config.mjs) 設定，改這兩頁不會連動改側欄。 |
 | Playground 的文字或互動圖 | [playground.mdx](../src/content/docs/playground.mdx) | 頁面資料 `title` 是頁面標題，正文直接修改。滑桿與長條圖是 [BatchErrorPlot.tsx](../src/components/BatchErrorPlot.tsx)，與 Batch Error 產品頁共用同一元件，改它會同時改變兩頁。 |
 | Iris 預測程式碼，或三篇方法案例的步驟、程式碼、來源 | [notebook-articles.ts](../src/data/notebook-articles.ts) | Iris 的預測程式找 `quickstartCode`；跨域案例找 `domain`，預測區間找 `statistics`，新批次評估找 `science`。頁面與下載的 Notebook 共用這些資料。 |
 
-例如，你在 Overview 的 **Our products** 看到 Batch Error 的簡介需要更新：打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)，改 `description` 即可。Overview 頁會讀取這個欄位。
+例如，要改 Batch Error 的首屏，請打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)：`description` 說明用途，`source` 是腳本下載位置，`resources` 列出額外的實際入口（如 Playground）。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 以文字連結顯示這些資源及 `#tutorial`。研究問題、範例與判讀限制寫在同一份 MDX 正文；從 Tools 或 Scientific Tasks 進入都讀到同一頁。
 
 ## 修改畫面上的品牌、頂部導覽與左側選單
 

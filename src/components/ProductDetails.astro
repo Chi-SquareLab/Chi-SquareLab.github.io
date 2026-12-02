@@ -2,16 +2,17 @@
 import type { CollectionEntry } from 'astro:content';
 import { Icon } from '@astrojs/starlight/components';
 import collectionGroups from '../data/collection-groups.json';
+import ProjectIntro from './ProjectIntro.astro';
 
 interface Props {
   data: CollectionEntry<'docs'>['data'];
 }
 
 const { data } = Astro.props;
-const model = data.model;
 const memberIds = new Set(data.collections);
+const model = memberIds.has('models') ? data.model : undefined;
 const memberships = collectionGroups.filter(({ id }) => memberIds.has(id));
-const showMemberships = model ? memberships.length > 1 : memberships.length > 0;
+const showMemberships = memberships.length > 1;
 
 function parseHttpUrl(value?: string): URL | undefined {
   if (!value) return undefined;
@@ -42,7 +43,7 @@ function getSourceLink(value?: string) {
       return {
         kind: 'local' as const,
         href: url.pathname + url.search + url.hash,
-        label: url.pathname.toLowerCase().endsWith('.ipynb') ? 'Download notebook' : 'Download source',
+        label: url.pathname.endsWith('.py') ? 'Download Python script' : url.pathname.toLowerCase().endsWith('.ipynb') ? 'Download notebook' : 'Download source',
         sub: url.pathname.split('/').pop() ?? trimmed,
         icon: 'download' as const,
         download: true,
@@ -92,9 +93,12 @@ const otherWeights =
     : undefined;
 ---
 
+{!model ? (
+  <ProjectIntro description={data.description} source={source} resources={data.resources} />
+) : (
 <section class="tabula-product not-content" aria-labelledby="tabula-product-title">
   <div class="tabula-product__heading">
-    <h2 id="tabula-product-title">{model ? 'Model card' : 'Product details'}</h2>
+    <h2 id="tabula-product-title">Model card</h2>
     <div class="tabula-tags">
       {data.demo && <span class="tabula-tag" data-tone="demo">Demo</span>}
       {data.status && (
@@ -105,7 +109,6 @@ const otherWeights =
     </div>
   </div>
 
-  {model ? (
     <dl class:list={['tabula-product__facts', { 'tabula-product__facts--triple': !data.release }]}>
       <div>
         <dt>Domain</dt>
@@ -146,27 +149,8 @@ const otherWeights =
         </div>
       )}
     </dl>
-  ) : (
-    <dl class="tabula-product__facts">
-      {data.maintainer && <div><dt>Maintainer</dt><dd>{data.maintainer}</dd></div>}
-      {data.release && <div><dt>Release</dt><dd>{data.release}</dd></div>}
-      {data.delivery?.length ? <div><dt>Delivery</dt><dd>{data.delivery.join(', ')}</dd></div> : null}
-      {data.access && <div><dt>Access</dt><dd>{data.access}</dd></div>}
-      {showMemberships && (
-        <div class="tabula-product__memberships">
-          <dt>Collections</dt>
-          <dd>
-            <ul class="tabula-tags" role="list">
-              {memberships.map(({ label }) => <li class="tabula-tag">{label}</li>)}
-            </ul>
-          </dd>
-        </div>
-      )}
-    </dl>
-  )}
 
   <div class="tabula-product__actions">
-    {model ? (
       <details class="tabula-menu" data-access-menu>
         <summary class="tabula-button tabula-button--primary tabula-menu__trigger">
           <span>Get model</span>
@@ -257,13 +241,6 @@ const otherWeights =
           )}
         </div>
       </details>
-    ) : (
-      source && (
-        <a class="tabula-button tabula-button--primary" href={source.href} download={source.download || undefined}>
-          {source.label} <Icon name={source.icon} />
-        </a>
-      )
-    )}
 
     {paperUrl && (
       <a class="tabula-button tabula-button--secondary" href={paperUrl.href} target="_blank" rel="noopener noreferrer">
@@ -275,6 +252,7 @@ const otherWeights =
     </a>
   </div>
 </section>
+)}
 
 <script>
   const menus = document.querySelectorAll<HTMLDetailsElement>('[data-access-menu]');

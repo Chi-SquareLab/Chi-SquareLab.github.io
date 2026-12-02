@@ -41,7 +41,7 @@ Tabula 收錄團隊能交到使用者手中的研究成果。**分類的單位�
 
 ## 產品元信息協議（身份卡）
 
-網站上的產品頁由**「頂部身份卡（frontmatter）+ 正文介紹 + `## Tutorial`」**組成。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
+每份產品 MDX 都保留 frontmatter 與 `## Tutorial`。**Models** 顯示模型卡；**Tools** 與 **Scientific Tasks** 的非模型產品採用學術專案 README 版型，一開始用 `description` 說明用途，再以文字連結列出 `source`、選填的 `resources`（`label`、`href`）與教學入口。工具從可執行的最小範例帶入，應用從研究問題帶入；結果旁寫出資料量與判讀限制。跨分類共用一頁，版型不隨側欄入口而改變。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
 
 ### 共通欄位（所有大類）
 
@@ -50,7 +50,7 @@ Tabula 收錄團隊能交到使用者手中的研究成果。**分類的單位�
 
 ### `models` 專屬元信息（`model:` 區塊）
 
-凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。產品頁頂部的 **Model card** 只呈現這組身份卡欄位（`Domain`、`Base model`、`Maintainer`、`Release`、`Tasks`、狀態標籤與跳轉按鈕，不顯示 `Delivery`／`Access`；僅跨多個大類時才顯示 `Collections`），並在 Overview 產品目錄列出精簡摘要：
+凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。產品頁頂部的 **Model card** 只呈現這組身份卡欄位（`Domain`、`Base model`、`Maintainer`、`Release`、`Tasks`、狀態標籤與跳轉按鈕，不顯示 `Delivery`／`Access`；僅跨多個大類時才顯示 `Collections`）：
 
 | 欄位 | 必要性 | 說明與範例 |
 | --- | --- | --- |
