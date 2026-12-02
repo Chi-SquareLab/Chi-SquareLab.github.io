@@ -1,6 +1,6 @@
 # 研究章程：Tabula
 
-狀態：探索性教學與前端實作。更新日期：2026-11-25。此站介紹研究方向；團隊名稱已確認為 Chi-SquareLab（<https://github.com/Chi-SquareLab>），具名學術成果與可引用來源仍待提供。
+狀態：探索性教學與前端實作。更新日期：2026-12-03。此站介紹研究方向；團隊名稱已確認為 Chi-SquareLab（<https://github.com/Chi-SquareLab>），具名學術成果與可引用來源仍待提供。
 
 ## 1. 問題與範圍
 
@@ -43,7 +43,7 @@
 
 **內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命區塊。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示預留預覽。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
 
-文件 Overview 在 `src/content/docs/overview.mdx`（網址 `/overview/`）：依序介紹 TFM、能力、內嵌 Quickstart（Iris 例，摺疊區塊）、「Our products」目錄與 Next steps 卡片，使用 Starlight 原生目錄；其餘英文頁面同在 `src/content/docs/`。分組的 id 與英文標籤登記在 `src/data/collection-groups.json`，側欄與 Overview 目錄由它加上產品 frontmatter 產生。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供 Overview 內嵌例與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖，`public/demos/` 存放可下載的教學腳本。
+文件 Overview 在 `src/content/docs/overview.mdx`（網址 `/overview/`）：依序介紹 TFM、能力、內嵌 Quickstart（Iris 例，摺疊區塊）、「Our products」目錄與 Next steps 卡片，使用 Starlight 原生目錄；其餘英文頁面同在 `src/content/docs/`。分組的 id 與英文標籤登記在 `src/data/collection-groups.json`（`models`、`tasks`、`applications`，標籤為 Models、Tools、Scientific Tasks）：Overview 目錄由它加上產品 frontmatter 產生，側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，再由 `src/components/Sidebar.astro` 填入產品。側欄頂層依序為 Overview、三個產品分組、Playground（`src/content/docs/playground.mdx`，網址 `/playground/`，重用 Batch Error 產品頁的 `BatchErrorPlot`）與 External Links（`astro.config.mjs` 設定的外部連結，取自閱讀清單頁的資源）；Model architecture 與 Reading list 兩個內部參考頁不列於側欄，由頂部橫列的 Reference 與 Overview 的 Next steps 進入。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供 Overview 內嵌例與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖，`public/demos/` 存放可下載的教學腳本。
 
 **範例執行**：下載 Notebook 後在自己的 Python 環境執行。TabPFN 9.0.0 需要相應權重，首次使用請遵照上游的存取與授權程序。資料種子已固定；運算核心、套件與權重雜湊尚未全部固定，數值可能隨環境而異。
 
@@ -51,7 +51,7 @@
 
 | 項目 | 證據 | 性質 |
 | --- | --- | --- |
-| 三個研究方向及入口 | 委託、`src/data/collection-groups.json`（models、tasks、applications） | observed：介面範圍；初版以 `src/content/docs/collections/` 定義頁實作，屬歷史紀錄 |
+| 三個研究方向及入口 | 委託、`src/data/collection-groups.json`（models、tasks、applications；標籤 Models、Tools、Scientific Tasks） | observed：介面範圍；初版以 `src/content/docs/collections/` 定義頁實作，屬歷史紀錄 |
 | 首頁歡迎頁與研究動態 | `src/pages/index.astro`、`src/components/welcome/`、`src/data/research-news.json` | observed：現行實作；Chi-SquareLab 名稱與組織頁由委託確認，已發布首則 SurvTFM 動態 |
 | 首個正式模型產品（SurvTFM） | `src/content/docs/products/survtfm.mdx`、`TAO-Joker/survival-tfm-system` | observed：取代初版佔位示範 `Cooling Context`，權重 `SurvTFM.pt` 依上游授權管道取得 |
 | 跨域、區間、批次教學 | `src/data/notebook-articles.ts` 各章節、程式與 sources | derived：合成案例設計 |
@@ -66,7 +66,7 @@
 
 **產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。分類僅供顯示：`src/data/collection-groups.json` 以有序 id/label 對登記 `models`、`tasks`、`applications` 三組，沒有分類頁面；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
 
-**側欄定位**：進入產品頁時展開並標示該產品所在的分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
+**側欄定位**：進入產品頁時展開並標示該產品所在的頂層分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口，值是分組 id（例如 `/products/batch-error/?group=tasks`），不是顯示標籤；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
 
 **撰稿位置**：分組的 id 與英文標籤登記於 `src/data/collection-groups.json`。從[產品範本](docs/templates/product.mdx) 建立 `src/content/docs/products/<product-id>.mdx`，以該檔的 `collections` 欄位列出全部適用分組，並在同檔完成 `## Tutorial`。教學腳本以 `demo: true` 標示；第三方模型及純方法案例保留原始歸屬。
 
@@ -77,6 +77,8 @@
 **重構紀錄（檔案維護，2026-11）**：三篇方法案例的原始碼改名歸位：`src/data/legacy-articles.ts` 更名 `notebook-articles.ts`（匯出 `legacyArticles`→`notebookArticles`，除名稱與註解外內容不變）；`LegacyArticle.astro` 元件更名 `WorkedExample.astro`；三個頁面由 `src/content/docs/examples/` 移入 `reference/`（domain→domain-adaptation、statistics→conformal-intervals、science→batch-generalization），frontmatter 以 `slug: examples/<原 ID>` 固定網址——reading-list 連結、舊 `/examples/<id>/` 網址、帶章節的舊書籤與 `/downloads/<id>.ipynb` 下載全部不變，sidebar 組成不變。除役分類 ID（domain、statistics、science）改由 `src/navigation/legacy-bookmarks.ts` 匯出的 `legacyCollectionIds` 統一登記，`src/pages/collections/[id].astro` 轉址頁與首頁舊書籤對照共用同一份名單；初版分類卡的三張 `public/assets/{domain,statistics,science}.svg` 插圖已無引用，同批移除。
 
 **重構紀錄（首頁歡迎頁，2026-11）**：首頁 `/` 改為獨立歡迎頁 `src/pages/index.astro`：依序呈現 Chi-SquareLab 主視覺與 `ForwardFigure` 概念動畫（無資料計算）、`ResearchNews` 研究動態（讀 `src/data/research-news.json`，空陣列時為預留預覽）與使命聲明，並連往 GitHub 組織頁，不設社群 CTA；「Enter the tutorials」進入文件 Overview。原 Overview 內容移至 `src/content/docs/overview.mdx`（`/overview/`），內容與錨點不變；側欄第一項改為 `{ slug: 'overview' }`（名稱取自該檔 `title`），頂部導覽改指 `/overview/`。`/quickstart/`、`/collections/<id>/` 轉址頁與舊首頁書籤（`#quickstart`、`#our-products`、`#collections`、`#s0`～`#sources` 及 `#overview`、除役分類系列）一律落到 `/overview/` 對應錨點；舊首頁書籤由歡迎頁腳本經 `welcomeBookmarkTarget` 轉址，名單集中於 `src/navigation/legacy-bookmarks.ts`，歡迎頁自身錨點（`#news`、`#mission` 等）不受影響。上文「首頁 Overview」紀錄所述 `/` 頁面結構自此為歷史紀錄，其錨點配置移至 `/overview/` 後全部沿用。Quickstart、參考案例與 Notebook 下載不受此重構影響。
+
+**重構紀錄（扁平側欄，2026-12）**：側欄改為扁平的頂層清單：Overview、三個產品分組、Playground、External Links。`src/data/collection-groups.json` 的 id 不變（`models`、`tasks`、`applications`），只把 `tasks` 與 `applications` 的顯示標籤改為 Tools 與 Scientific Tasks；產品 frontmatter 的 `collections`、`?group=` 網址與 Overview `#collections` 目錄都沿用 id，不受改名影響。`astro.config.mjs` 的 `sidebar` 依登記檔列出三個頂層產品分組，由 `Sidebar.astro` 填入各組產品；原本包住它們的 Collections 段與同層的 Reference 段自此移除。Playground 是獨立文件頁 `src/content/docs/playground.mdx`（`/playground/`），重用 Batch Error 產品頁的 `BatchErrorPlot`，不屬於產品目錄。External Links 在 `astro.config.mjs` 設定，列出閱讀清單頁的外部資源；Model architecture 與 Reading list 兩個內部參考頁仍在 `/reference/`，由頂部橫列的 Reference 與 Overview 的 Next steps 卡片進入，頂部橫列維持 Overview、Collections、Reference。上文「側欄頂層依序為 Overview、Collections、Reference」的紀錄自此為歷史紀錄。
 
 ## 9. 維護守則
 
