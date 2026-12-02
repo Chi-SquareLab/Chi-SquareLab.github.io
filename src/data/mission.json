@@ -1,31 +1,31 @@
 {
-  "sectionTitle": "Our mission & open community",
+  "sectionTitle": "Our mission & scientific vision",
   "statement": {
-    "lead": "Make the reasoning behind every prediction",
-    "emphasis": "visible."
+    "lead": "Learning across tables. Discovering beyond",
+    "emphasis": "data."
   },
   "paragraphs": [
-    "When a tabular foundation model moves from one experiment to the next, which labeled examples should guide it, and which observations must stay held out until evaluation? Those choices decide whether a prediction holds up outside the benchmark.",
-    "We started Tabula as an open community commons for inspecting those choices directly. By pairing concise tutorials with transparent evaluation workflows, we welcome statisticians, machine learning researchers, and domain scientists to compare methods, challenge assumptions, and bring new scientific problems to the table."
+    "Much of tabular learning focuses on prediction within a single task. We study how inductive bias, in-context learning, and representation shape what a model can learn across tables with different schemas and few labeled examples.",
+    "At Chi-SquareLab, our mission is to turn tabular foundation models into a general-purpose engine for data-driven scientific discovery. By combining machine learning with domain knowledge, we aim to help researchers carry insights across experiments where observations are scarce and new measurements are costly."
   ],
   "pillars": [
     {
-      "id": "contextual-generalization",
-      "kicker": "Contextual generalization",
-      "title": "How models travel across tables",
-      "summary": "Studying which context rows guide a tabular foundation model when schemas shift, sample sizes shrink, or new experimental batches arrive."
+      "id": "foundational-understanding",
+      "kicker": "Foundational understanding",
+      "title": "Why tabular models work",
+      "summary": "We study which inductive biases and in-context learning mechanisms explain why models generalize from one table to another."
     },
     {
-      "id": "calibrated-uncertainty",
-      "kicker": "Distribution-free uncertainty",
-      "title": "Intervals grounded in calibration",
-      "summary": "Separating model forward predictions from held-out calibration residuals so coverage claims remain inspectable under real evaluation splits."
+      "id": "universal-tabular-transfer",
+      "kicker": "Universal tabular transfer",
+      "title": "Generalizing with minimal supervision",
+      "summary": "We investigate how models adapt when columns change, tasks are new, and only a few labeled observations are available."
     },
     {
-      "id": "open-scholarship",
-      "kicker": "Open scientific community",
-      "title": "Shared methods, open scrutiny",
-      "summary": "Building worked examples and field notes that let statisticians, model builders, and domain scientists test each other’s assumptions on common ground."
+      "id": "data-driven-scientific-discovery",
+      "kicker": "Data-driven scientific discovery",
+      "title": "Engines for real science",
+      "summary": "We explore how domain knowledge can help models identify patterns worth testing when each new experiment is costly."
     }
   ]
 }
