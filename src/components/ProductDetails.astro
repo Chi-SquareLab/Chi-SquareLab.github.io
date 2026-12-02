@@ -38,6 +38,9 @@ function shortPath(url: URL): string {
 function getSourceLink(value?: string) {
   if (!value) return undefined;
   const trimmed = value.trim();
+  if (trimmed.startsWith('#')) {
+    return { kind: 'section' as const, href: trimmed, label: 'View results', download: false };
+  }
   try {
     const url = new URL(trimmed, Astro.url);
     if (trimmed.startsWith('/') && !trimmed.startsWith('//') && url.origin === Astro.url.origin) {

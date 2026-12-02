@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import katex from 'katex';
 import { Icon } from '@astrojs/starlight/components';
 import type { CollectionEntry } from 'astro:content';
 
@@ -20,10 +21,11 @@ const badge = content.kind === 'tool' ? content.badge ?? exampleLabel : exampleL
   <header class="rubric"><span>{rubric}</span>{badge && <small>{badge}</small>}</header>
   {content.kind === 'tool' ? (
     <ol class="flow" role="list">
-      {steps.map(({ label, title, detail, icon }) => (
+      {steps.map(({ label, title, detail, formula, icon }) => (
         <li>
           <div class="stage"><span aria-hidden="true"><Icon name={icon} size="1.15rem" /></span>{label}</div>
           <strong>{title}</strong><p>{detail}</p>
+          {formula && <p set:html={katex.renderToString(formula)} />}
         </li>
       ))}
     </ol>

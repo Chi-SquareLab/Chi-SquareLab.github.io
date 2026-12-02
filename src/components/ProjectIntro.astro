@@ -22,7 +22,7 @@ const links: ResourceLink[] = [
     <ul role="list">
       {source && <li>
         <a class="tabula-button tabula-button--primary" href={source.href} download={source.download || undefined}>
-          <Icon name={source.download ? 'download' : 'external'} size="1rem" />{source.label}
+          <Icon name={source.download ? 'download' : source.href.startsWith('#') ? 'down-arrow' : 'external'} size="1rem" />{source.label}
         </a>
       </li>}
       {links.map((link) => (

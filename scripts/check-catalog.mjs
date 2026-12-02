@@ -67,8 +67,11 @@ for (const id of records) {
     const publicDir = resolve(root, 'public');
     const source = resolve(publicDir, `.${meta.source}`);
     require(source.startsWith(`${publicDir}${sep}`) && statSync(source, { throwIfNoEntry: false })?.isFile(), 'local source file missing');
+  } else if (meta.source.startsWith('#')) {
+    require(!meta.collections.includes('models') && /^#[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.source),
+      'an in-page source must name a results section of a non-model page');
   } else {
-    require(isHttpUrl(meta.source), 'source must be an HTTP(S) URL or public file path');
+    require(isHttpUrl(meta.source), 'source must be an HTTP(S) URL, public file path, or results section');
   }
 
   // Collection-specific metadata protocol: models.
