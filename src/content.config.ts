@@ -6,6 +6,12 @@ import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 const nonEmpty = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
 
+const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty });
+const showcaseContent = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('tool'), input: workflowStep, method: workflowStep, output: workflowStep }),
+  z.object({ kind: z.literal('study'), question: nonEmpty, evidence: nonEmpty, interpretation: nonEmpty }),
+]);
+
 const modelMetaSchema = z.object({
   domain: nonEmpty,
   tasks: z.array(nonEmpty).min(1),
@@ -14,7 +20,8 @@ const modelMetaSchema = z.object({
   paper: httpUrl.optional(),
 });
 
-// Only product pages use these fields. Catalog-wide requirements (including
+// Product pages and selected worked examples can introduce their research visually.
+// Catalog-wide requirements for products (including
 // valid memberships, collection-specific metadata, and an in-page tutorial)
 // are checked before each build by scripts/check-catalog.mjs.
 export const collections = {
@@ -22,7 +29,10 @@ export const collections = {
   docs: defineCollection({
     loader: docsLoader(),
     schema: docsSchema({
-      extend: z.object({
+      extend: ({ image }) => z.object({
+        showcase: showcaseContent.and(z.object({
+          figure: z.object({ src: image(), alt: nonEmpty, caption: nonEmpty }).optional(),
+        })).optional(),
         collections: z.array(z.string()).optional(),
         delivery: z.array(z.string()).optional(),
         maintainer: z.string().optional(),

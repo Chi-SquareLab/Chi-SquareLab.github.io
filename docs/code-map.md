@@ -16,7 +16,7 @@
 | Playground 的文字或互動圖 | [playground.mdx](../src/content/docs/playground.mdx) | 頁面資料 `title` 是頁面標題，正文直接修改。滑桿與長條圖是 [BatchErrorPlot.tsx](../src/components/BatchErrorPlot.tsx)，與 Batch Error 產品頁共用同一元件，改它會同時改變兩頁。 |
 | Iris 預測程式碼，或三篇方法案例的步驟、程式碼、來源 | [notebook-articles.ts](../src/data/notebook-articles.ts) | Iris 的預測程式找 `quickstartCode`；跨域案例找 `domain`，預測區間找 `statistics`，新批次評估找 `science`。頁面與下載的 Notebook 共用這些資料。 |
 
-例如，要改 Batch Error 的首屏，請打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)：`description` 說明用途，`source` 是腳本下載位置，`resources` 列出額外的實際入口（如 Playground）。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 以文字連結顯示這些資源及 `#tutorial`。研究問題、範例與判讀限制寫在同一份 MDX 正文；從 Tools 或 Scientific Tasks 進入都讀到同一頁。
+例如，要改 Batch Error 的首屏，請打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)：`description` 說明用途，`source` 是腳本下載位置，`resources` 列出額外的實際入口（如 Playground）。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 將來源顯示為主要按鈕，旁列其他資源與 `#tutorial`。研究展示由 [ResearchShowcase.astro](../src/components/ResearchShowcase.astro) 讀取該頁的 `showcase`：工具填 `kind: tool` 與三個步驟 (`input`、`method`、`output`)，科學應用填 `kind: study`、`question`、`evidence`、`interpretation`。兩者都可加 `figure`（本地圖片路徑 `src`、替代文字 `alt`、圖說 `caption`），或省略圖片。可分別參考 Batch Error 的工具範例及[新批次評估](../src/content/docs/reference/batch-generalization.mdx)的研究圖說。研究問題、範例與判讀限制寫在同一份 MDX 正文；從 Tools 或 Scientific Tasks 進入都讀到同一頁。
 
 ## 修改畫面上的品牌、頂部導覽與左側選單
 

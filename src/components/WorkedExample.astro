@@ -1,4 +1,5 @@
 ---
+import ResearchShowcase from './ResearchShowcase.astro';
 import AnchorHeading from '@astrojs/starlight/components/AnchorHeading.astro';
 import { Code, LinkButton } from '@astrojs/starlight/components';
 import { notebookArticles, type NotebookArticle, type NotebookArticleId } from '../data/notebook-articles.ts';
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { id } = Astro.props;
+const { showcase } = Astro.locals.starlightRoute.entry.data;
 const article: NotebookArticle = notebookArticles[id];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const filename = `tabula-${id}.ipynb`;
@@ -20,11 +22,20 @@ const sections = article.sections.map((section, index) => ({
 }));
 ---
 
-<p><strong>Worked method example · Simulated data.</strong> This walkthrough is part of the reference library and is outside the product catalog.</p>
-<p>{article.intro}</p>
-<LinkButton href={`${base}/downloads/${id}.ipynb`} download={filename} icon="download" variant="secondary">
-  Download notebook (.ipynb)
-</LinkButton>
+{showcase ? (
+  <>
+    <ResearchShowcase content={showcase} exampleLabel="Worked example · Simulated data">
+      <LinkButton slot="action" href={`${base}/downloads/${id}.ipynb`} download={filename} icon="download" variant="secondary">Download notebook</LinkButton>
+    </ResearchShowcase>
+    <p>{article.intro}</p>
+  </>
+) : (
+  <>
+    <p><strong>Worked method example · Simulated data.</strong> This walkthrough is part of the reference library and is outside the product catalog.</p>
+    <p>{article.intro}</p>
+    <LinkButton href={`${base}/downloads/${id}.ipynb`} download={filename} icon="download" variant="secondary">Download notebook (.ipynb)</LinkButton>
+  </>
+)}
 
 {/* Astro collects Markdown headings at compile time. These shared records supply their own TOC. */}
 <nav class="example-toc" aria-label="On this page">
