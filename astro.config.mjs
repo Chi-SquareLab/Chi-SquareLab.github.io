@@ -5,6 +5,7 @@ import starlight from '@astrojs/starlight';
 import tailwind from '@tailwindcss/vite';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import productGroups from './src/data/collection-groups.json' with { type: 'json' };
 
 export default defineConfig({
   site: 'https://chi-squarelab.github.io',
@@ -26,9 +27,17 @@ export default defineConfig({
       },
       sidebar: [
         { slug: 'overview' },
-        // Sidebar.astro fills this section from the products' collection memberships.
-        { label: 'Collections', collapsed: true, items: [] },
-        { label: 'Reference', items: [{ slug: 'reference/model-architecture' }, { slug: 'reference/reading-list' }] },
+        // Sidebar.astro fills each group from product frontmatter.
+        ...productGroups.map(({ label }) => ({ label, collapsed: true, items: [] })),
+        { slug: 'playground' },
+        {
+          label: 'External Links',
+          items: [
+            { label: 'TabPFN', link: 'https://github.com/PriorLabs/TabPFN' },
+            { label: 'TabICL', link: 'https://github.com/soda-inria/tabicl' },
+            { label: 'scikit-learn: cross-validation', link: 'https://scikit-learn.org/stable/modules/cross_validation.html' },
+          ],
+        },
       ],
     }),
   ],

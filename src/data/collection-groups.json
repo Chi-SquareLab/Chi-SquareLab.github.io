@@ -1,5 +1,5 @@
 [
   { "id": "models", "label": "Models" },
-  { "id": "tasks", "label": "Tasks" },
-  { "id": "applications", "label": "Applications" }
+  { "id": "tasks", "label": "Tools" },
+  { "id": "applications", "label": "Scientific Tasks" }
 ]

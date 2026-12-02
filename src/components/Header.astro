@@ -29,8 +29,6 @@ const section = isOverview ? 'Overview' : currentSection(Astro.url.pathname);
 <script>
   import { overviewPath } from '../navigation/legacy-bookmarks';
 
-  let wasExpanded: boolean | undefined;
-
   function syncOverviewNavigation() {
     const nav = document.querySelector('nav[data-overview-nav]');
     if (!nav) return;
@@ -42,30 +40,10 @@ const section = isOverview ? 'Overview' : currentSection(Astro.url.pathname);
       if (active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    const branch = document.querySelector<HTMLDetailsElement>('details[data-collections]');
-    const label = branch?.querySelector('summary');
-    const overview = document.querySelector('.overview-item a');
-    if (branch && label && overview) {
-      if (inDirectory) {
-        wasExpanded ??= branch.open;
-        branch.open = true;
-        label.setAttribute('aria-current', 'location');
-        overview.removeAttribute('aria-current');
-      } else {
-        if (wasExpanded !== undefined) branch.open = wasExpanded;
-        wasExpanded = undefined;
-        label.removeAttribute('aria-current');
-        overview.setAttribute('aria-current', 'page');
-      }
-    }
   }
   syncOverviewNavigation();
   window.addEventListener('hashchange', syncOverviewNavigation);
   window.addEventListener('pageshow', syncOverviewNavigation);
-  // A repeated click on the current fragment does not emit hashchange.
-  document.querySelector(`nav[data-overview-nav] a[href="${overviewPath}#our-products"]`)?.addEventListener('click', () => {
-    if (location.hash === '#our-products') syncOverviewNavigation();
-  });
 </script>
 <style>
   .topbar {height:100%; gap:clamp(.75rem,3vw,2.4rem)}
