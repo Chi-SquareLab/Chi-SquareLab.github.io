@@ -69,7 +69,11 @@ function getSourceLink(value?: string) {
 }
 
 const source = getSourceLink(data.source);
-const intro = { description: data.description, source, resources: data.resources };
+const intro = {
+  description: data.description,
+  source: source && { ...source, label: data.sourceLabel ?? source.label },
+  resources: data.resources,
+};
 const exampleLabel = data.demo ? 'Instructional example' : undefined;
 const weightsUrl = parseHttpUrl(model?.weights);
 const paperUrl = parseHttpUrl(model?.paper);
