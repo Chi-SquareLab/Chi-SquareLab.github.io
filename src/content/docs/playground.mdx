@@ -1,0 +1,16 @@
+---
+title: Playground
+description: Change a prediction and see how it affects the error within and across experimental batches.
+---
+
+## Compare errors across batches
+
+Two experiments measure yield. Batch A has two observations and a mean absolute error of 1 percentage point. Batch B has just one observation: a measured yield of 7%.
+
+Move the slider to make batch B’s prediction match its measurement. What happens to the overall error when the two batches each get an equal vote?
+
+import BatchErrorPlot from '../../components/BatchErrorPlot';
+
+<BatchErrorPlot client:visible />
+
+At a predicted yield of 7%, batch B’s error falls to zero. The average across batches is still 0.5 percentage points because batch A’s error stays at 1. To try the same calculation with your own observations, follow the [Batch Error tutorial](/products/batch-error/#tutorial).
