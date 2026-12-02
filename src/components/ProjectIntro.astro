@@ -1,0 +1,37 @@
+---
+type ResourceLink = { label: string; href: string; download?: boolean };
+
+interface Props {
+  description?: string;
+  source?: ResourceLink;
+  resources?: { label: string; href: string }[];
+}
+
+const { description, source, resources = [] } = Astro.props;
+const links: ResourceLink[] = [
+  ...(source ? [source] : []),
+  ...resources,
+  { label: 'Jump to tutorial', href: '#tutorial' },
+];
+---
+
+<header class="project-intro not-content" id="tabula-product-title">
+  {description && <p>{description}</p>}
+  <nav aria-label="Project resources">
+    <ul role="list">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} download={link.download || undefined}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .project-intro { padding-block-end: 1.25rem; border-block-end: 1px solid var(--tabula-line); }
+  p { margin: 0; max-width: 64ch; font-size: 1.125rem; line-height: 1.55; color: var(--sl-color-white); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin: 0.85rem 0 0; padding: 0; list-style: none; }
+  a { display: inline-block; padding-block: 0.2rem; color: var(--sl-color-text-accent); font-size: 0.9375rem; font-weight: 600; text-underline-offset: 0.2em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>

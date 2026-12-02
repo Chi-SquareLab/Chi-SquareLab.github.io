@@ -1,9 +1,12 @@
 ---
 title: "Batch Error"
-description: "Instructional demo for researchers: compute mean absolute error for each batch of supplied observations and predictions, and average the batch errors equally."
+description: "Compare prediction errors across experimental batches, giving each batch equal weight even when sample sizes differ."
 collections: [tasks, applications]
 maintainer: "Tabula documentation"
 source: "/demos/batch-error.py"
+resources:
+  - label: Try in Playground
+    href: /playground/
 delivery: ["Standalone Python script"]
 status: Preview
 release: "Instructional example"
@@ -13,15 +16,17 @@ demo: true
 
 import BatchErrorPlot from '../../../components/BatchErrorPlot';
 
-Batch Error is an instructional demo for researchers comparing predictions with measured responses from experimental batches. It reports mean absolute error (MAE) within each batch and macro MAE, which gives each batch equal weight in the overall summary. In a reaction experiment, use the per-batch results to decide which batches to inspect for discrepancies between predicted and measured yields.
+## Which batch should you inspect first?
+
+Suppose you are checking predicted reaction yields against measurements from two experimental batches. Batch A has two measurements; batch B has one. If you average the errors across all three rows, batch A gets twice the weight of batch B.
+
+In this worked example, each batch matters equally. Use the mean absolute error (MAE) within each batch to decide which one to inspect. Then average the two batch MAEs to get one summary, the **macro MAE**.
 
 ## Tutorial
 
 ### Get access
 
-<a href="/demos/batch-error.py" download="batch-error.py">Download batch-error.py</a>
-
-Save the script in a working folder. It uses the Python standard library; use Python 3.10 or later.
+Save the Python script linked above as `batch-error.py` in a working folder. Use Python 3.10 or later; the script needs no extra packages.
 
 ### Prepare an input
 
@@ -64,6 +69,12 @@ The script prints JSON:
 }
 ```
 
-For batch A, the absolute errors of 0 and 2 percentage points average to 1. Batch B has one error of 4 percentage points. The macro MAE is `(1 + 4) / 2 = 2.5` percentage points, because each batch contributes one MAE even though the batch sizes differ. Batch B is the first to inspect in this example; use `count` to see how many observations support each result before deciding whether to repeat a measurement.
+**Inspect batch B first.** Its predicted yield was 11% and its measured yield was 7%, an error of 4 percentage points. In batch A, the two absolute errors were 0 and 2 percentage points, giving a mean of 1. Each batch gets one vote in the summary: the macro MAE is `(1 + 4) / 2 = 2.5` percentage points.
+
+Check `count` before deciding what to do next. Batch B’s result comes from a single observation. Inspect that measurement and its prediction; collect more observations before treating the discrepancy as a pattern across the batch.
 
 <BatchErrorPlot client:visible />
+
+## Use your own observations
+
+Replace the sample rows with one row per observed–predicted pair. Keep both values in the same units and use a consistent label for each batch. Choose macro MAE when batches should count equally. If your question is about the error for a typical observation, average the absolute errors across rows instead.

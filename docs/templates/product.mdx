@@ -10,7 +10,10 @@ status: "Choose Preview, Released, or Archived"
 # release: "Product release label (separate from code repository tags)"
 # delivery: ["Python package", "Model weights"]
 # access: "Public download; no sign-in required"
-# Required when collections includes `models`:
+# For non-model pages, list only available resources beyond the source and tutorial:
+# resources:
+#   - { label: Try in Playground, href: /playground/ }
+# Required when collections includes `models`; omit the whole model block otherwise:
 model:
   domain: "Replace with target domain (e.g. General, Materials, Biomedical)"
   tasks: ["Classification", "Regression"]
@@ -20,7 +23,7 @@ model:
   # paper: "https://arxiv.org/abs/..."
 ---
 
-Introduce what this model or tool does, when to use it, and its scope. Replace all prompts with verified information before listing the product.
+For a tool, introduce a concrete example; for a scientific application, introduce the research question, observations, and decision. Non-model pages already display the description and resource links above this text. For a model, introduce its purpose and scope.
 
 ## Tutorial
 

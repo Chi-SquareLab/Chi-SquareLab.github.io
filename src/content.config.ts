@@ -27,6 +27,10 @@ export const collections = {
         delivery: z.array(z.string()).optional(),
         maintainer: z.string().optional(),
         source: z.string().optional(),
+        resources: z.array(z.object({
+          label: nonEmpty,
+          href: z.union([httpUrl, z.string().regex(/^\/(?![\/\\])[^\s\\]*$/)]),
+        })).optional(),
         status: z.enum(['Preview', 'Released', 'Archived']).optional(),
         release: z.string().optional(),
         access: z.string().optional(),
