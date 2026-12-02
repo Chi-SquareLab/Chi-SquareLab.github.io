@@ -11,7 +11,7 @@
 ```text
 src/content/docs/
 ├── overview.mdx            文件 Overview（/overview/）：TFM 介紹、能力、內嵌 Quickstart、Our products 目錄與 Next steps
-├── playground.mdx          Playground（/playground/）：獨立文件頁，重用 Batch Error 產品頁的 BatchErrorPlot
+├── playground.mdx          Playground（/playground/）：獨立文件頁，使用 BatchErrorPlot 試算批次誤差
 ├── reference/              參考頁與工作範例頁：後者以 slug 保留 /examples/<id>/ 網址
 └── products/               每個產品一檔：產品說明、分組、版本與使用教學
 
@@ -21,7 +21,7 @@ src/pages/
 ├── quickstart.astro        舊 /quickstart/ 轉址到 /overview/#quickstart
 └── collections/[id].astro  舊 /collections/<id>/ 轉址到 /overview/#collections
 
-src/components/BatchErrorPlot.tsx Batch Error 產品頁與 Playground 共用的互動圖（React、D3、GSAP）
+src/components/BatchErrorPlot.tsx Playground 的互動圖（React、D3、GSAP）
 src/components/welcome/     首屏版面與動畫圖、研究動態與封面、使命區塊
 src/scripts/welcome-motion.ts 歡迎頁動效控制：GSAP 進場、ScrollTrigger 區塊揭露、χ² 曲線繪製與指標視差（減少動態偏好下自動停用）
 
@@ -40,7 +40,7 @@ docs/
 
 **首頁歡迎頁**的文案放在 `mission.json` 和 `research-news.json`。`welcome-content.ts` 驗證兩份資料、檢查站內封面檔案並按日期排列新聞。`ResearchNews` 決定頭條與清單，`NewsCover` 決定頭條使用專屬封面或預設插圖。`ForwardFigure` 控制首屏版面，`ForwardDiagram` 負責 SVG 與循環動畫；兩者的樣式隨元件維護。
 
-**分類登記檔** `src/data/collection-groups.json` 以有序的 id/label 對定義三個分組：`models`（Models）、`tasks`（Tools）、`applications`（Scientific Tasks）。`id` 用於產品 frontmatter 的 `collections` 與跨組產品連結的 `?group=`，`label` 只供顯示；分組沒有對應頁面。**產品檔**以穩定識別碼命名，例如 `products/<product-id>.mdx`，其網址為 `/products/<product-id>/`。目前收錄正式模型 **SurvTFM**（屬 `models` 組，依 `models` 專屬元信息協議填寫 `model:` 區塊）與教學示範 **Batch Error**（屬 `tasks` 與 `applications` 組，標註 `demo: true`）。
+**分類登記檔** `src/data/collection-groups.json` 以有序的 id/label 對定義三個分組：`models`（Models）、`tasks`（Tools）、`applications`（Scientific Tasks）。`id` 用於產品 frontmatter 的 `collections` 與跨組產品連結的 `?group=`，`label` 只供顯示；分組沒有對應頁面。**產品檔**以穩定識別碼命名，例如 `products/<product-id>.mdx`，其網址為 `/products/<product-id>/`。目前收錄正式模型 **SurvTFM**（屬 `models` 組，依 `models` 專屬元信息協議填寫 `model:` 區塊）、工具教學 **Batch Error**（`tasks`，標註 `demo: true`）與科學應用 **Typhoon Lab**（`applications`）。
 
 歸屬只在產品檔開頭的 `collections` 欄位登記。例如 `collections: [tasks, applications]` 表示兩組都要列出該產品。Astro 建置時依登記檔的順序產生 Overview 目錄；側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，由 `src/components/Sidebar.astro` 填入各組產品，連結直接指向產品頁。分組沒有自己的頁面，也就無須在別處抄產品名單。Overview 內嵌的 Quickstart（Iris 例）介紹共同的入門操作，每項產品的具體用法則寫在自己的 `## Tutorial`。
 
@@ -51,7 +51,7 @@ docs/
 | 收錄產品 | 依[產品規範](product-protocol.md)核對用途、來源與歸屬。複製[英文範本](templates/product.mdx)到 `src/content/docs/products/<product-id>.mdx`，填入維護者、交付形式、版本、存取條件及所有適用分組。 |
 | 寫產品教學 | 在同檔 `## Tutorial` 示範一次完整操作：取得或開啟產品、準備輸入、執行任務、解讀輸出。收錄前用所述版本核對這條路徑；Notebook 可作補充。 |
 | 更新版本或跨類收錄 | 修改原產品檔，核對教學與新版輸出。變更名稱或分組時保留檔名，既有引用才會繼續指向同一產品。 |
-| 修改 Playground | 頁面文字在 `src/content/docs/playground.mdx`；互動圖是 `src/components/BatchErrorPlot.tsx`，與 Batch Error 產品頁共用，改元件會同時改變兩頁。 |
+| 修改 Playground | 頁面文字在 `src/content/docs/playground.mdx`；互動圖是 `src/components/BatchErrorPlot.tsx`。 |
 | 發布研究動態 | 將已核對來源的更新寫入 `src/data/research-news.json`；[編輯指南](code-map.md#新增一則研究動態)列有完整封面範例。 |
 | 新增第四個方向 | 在 `src/data/collection-groups.json` 依顯示順序加入一組 id/label，把收錄判準寫進[產品規範](product-protocol.md)，把新分組 ID 加入適用產品的 `collections` 欄位。`astro.config.mjs` 會把登記檔的每一組自動列為側欄頂層項（`Sidebar.astro` 填入產品），Overview「Our products」目錄也自動反映，沒有新頁面要寫。 |
 

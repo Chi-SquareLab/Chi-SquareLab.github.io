@@ -1,7 +1,7 @@
 ---
 title: "Batch Error"
 description: "Compare prediction errors across experimental batches, giving each batch equal weight even when sample sizes differ."
-collections: [tasks, applications]
+collections: [tasks]
 showcase:
   kind: tool
   input:
@@ -15,17 +15,12 @@ showcase:
     detail: Get counts, per-batch errors, and an equally weighted average in JSON.
 maintainer: "Tabula documentation"
 source: "/demos/batch-error.py"
-resources:
-  - label: Try in Playground
-    href: /playground/
 delivery: ["Standalone Python script"]
 status: Preview
 release: "Instructional example"
 access: "Public download; no sign-in required"
 demo: true
 ---
-
-import BatchErrorPlot from '../../../components/BatchErrorPlot';
 
 ## Which batch should you inspect first?
 
@@ -83,8 +78,6 @@ The script prints JSON:
 **Inspect batch B first.** Its predicted yield was 11% and its measured yield was 7%, an error of 4 percentage points. In batch A, the two absolute errors were 0 and 2 percentage points, giving a mean of 1. Each batch gets one vote in the summary: the macro MAE is `(1 + 4) / 2 = 2.5` percentage points.
 
 Check `count` before deciding what to do next. Batch B’s result comes from a single observation. Inspect that measurement and its prediction; collect more observations before treating the discrepancy as a pattern across the batch.
-
-<BatchErrorPlot client:visible />
 
 ## Use your own observations
 
