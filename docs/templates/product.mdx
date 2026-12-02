@@ -13,6 +13,20 @@ status: "Choose Preview, Released, or Archived"
 # For non-model pages, list only available resources beyond the source and tutorial:
 # resources:
 #   - { label: Try in Playground, href: /playground/ }
+# Optional visual introduction for tools (replace the prompts with project details):
+# showcase:
+#   kind: tool
+#   input: { title: "Input", detail: "What the user provides" }
+#   method: { title: "Method", detail: "What the tool does" }
+#   output: { title: "Output", detail: "What the user receives" }
+# For a scientific application, use this shape instead:
+# showcase:
+#   kind: study
+#   question: "What research question does the work address?"
+#   evidence: "Which observations or study design bear on the question?"
+#   interpretation: "What decision do they support, and under what limits?"
+# Optional for either shape: add figure under showcase, with a local asset and caption.
+#   figure: { src: "../../../assets/figures/your-figure.svg", alt: "Visual description", caption: "What the figure shows and where the data come from" }
 # Required when collections includes `models`; omit the whole model block otherwise:
 model:
   domain: "Replace with target domain (e.g. General, Materials, Biomedical)"

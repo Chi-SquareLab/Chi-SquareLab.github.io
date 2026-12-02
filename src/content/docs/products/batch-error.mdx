@@ -2,6 +2,17 @@
 title: "Batch Error"
 description: "Compare prediction errors across experimental batches, giving each batch equal weight even when sample sizes differ."
 collections: [tasks, applications]
+showcase:
+  kind: tool
+  input:
+    title: Paired observations
+    detail: Supply a CSV with a batch label, measurement, and prediction for each row.
+  method:
+    title: Compare within batches
+    detail: Average the absolute prediction errors separately for each batch.
+  output:
+    title: An error report
+    detail: Get counts, per-batch errors, and an equally weighted average in JSON.
 maintainer: "Tabula documentation"
 source: "/demos/batch-error.py"
 resources:

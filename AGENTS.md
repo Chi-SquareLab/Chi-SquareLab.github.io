@@ -66,7 +66,7 @@
 
 **產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。分類僅供顯示：`src/data/collection-groups.json` 以有序 id/label 對登記 `models`、`tasks`、`applications` 三組，沒有分類頁面；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
 
-**工具與應用頁**：Tools、Scientific Tasks 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。Batch Error 是首例；跨組共用同一頁，模型產品保留模型卡。
+**工具與應用頁**：Tools、Scientific Tasks 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。各成果可在 MDX 的 `showcase` 指定工具流程或科學研究版型，兩者都可配圖。Batch Error 僅示範工具版型；`/examples/science/` 用既有模擬案例示範研究版型，不列為正式產品。跨組共用同一頁，模型產品保留模型卡。
 
 **側欄定位**：進入產品頁時展開並標示該產品所在的頂層分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口，值是分組 id（例如 `/products/batch-error/?group=tasks`），不是顯示標籤；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
 

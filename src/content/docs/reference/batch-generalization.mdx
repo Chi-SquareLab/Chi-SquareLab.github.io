@@ -3,6 +3,15 @@ title: Testing Generalization to New Experimental Batches
 slug: examples/science
 description: A worked method example using group splits to evaluate predictions for simulated experimental batches.
 tableOfContents: false
+showcase:
+  kind: study
+  question: Can process settings predict material strength for a batch the model has never seen?
+  evidence: Nine simulated batches contain 24 measurements each. Temperature and cure time are observed; the batch offset is hidden.
+  interpretation: Compare error against the training median on the same held-out batches. A lower error supports prediction from the settings in this simulation; real materials require independent measurements.
+  figure:
+    src: ../../../assets/figures/batch-holdout.svg
+    alt: Three folds of nine batches. Each fold holds out three whole batches, and every batch is tested once.
+    caption: Study design. Each column represents one batch. Held-out rows from that batch stay together; the other six batches supply the training data for that fold.
 ---
 
 import WorkedExample from '../../../components/WorkedExample.astro';

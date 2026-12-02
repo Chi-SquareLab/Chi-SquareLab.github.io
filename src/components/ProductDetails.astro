@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { Icon } from '@astrojs/starlight/components';
 import collectionGroups from '../data/collection-groups.json';
 import ProjectIntro from './ProjectIntro.astro';
+import ResearchShowcase from './ResearchShowcase.astro';
 
 interface Props {
   data: CollectionEntry<'docs'>['data'];
@@ -68,6 +69,8 @@ function getSourceLink(value?: string) {
 }
 
 const source = getSourceLink(data.source);
+const intro = { description: data.description, source, resources: data.resources };
+const exampleLabel = data.demo ? 'Instructional example' : undefined;
 const weightsUrl = parseHttpUrl(model?.weights);
 const paperUrl = parseHttpUrl(model?.paper);
 
@@ -94,7 +97,16 @@ const otherWeights =
 ---
 
 {!model ? (
-  <ProjectIntro description={data.description} source={source} resources={data.resources} />
+  data.showcase?.kind === 'study' ? (
+    <ResearchShowcase content={data.showcase} exampleLabel={exampleLabel}>
+      <ProjectIntro slot="action" {...intro} />
+    </ResearchShowcase>
+  ) : (
+    <>
+      <ProjectIntro {...intro} />
+      {data.showcase && <ResearchShowcase content={data.showcase} exampleLabel={exampleLabel} />}
+    </>
+  )
 ) : (
 <section class="tabula-product not-content" aria-labelledby="tabula-product-title">
   <div class="tabula-product__heading">

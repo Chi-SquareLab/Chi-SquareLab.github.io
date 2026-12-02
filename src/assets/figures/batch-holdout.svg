@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="250" viewBox="0 0 560 250" fill="none" role="img" aria-labelledby="bh-title bh-desc">
+  <title id="bh-title">Batch-grouped cross-validation: three folds over nine illustrative batches</title>
+  <desc id="bh-desc">Schematic grid with three rows (Fold 1, Fold 2, Fold 3) and nine columns (batches A to I). Each fold trains on six batches (solid teal) and holds out three batches (crimson diagonal hatch): Fold 1 holds out A, D and G; Fold 2 holds out B, E and H; Fold 3 holds out C, F and I. Every batch is held out exactly once. The assignment is illustrative and no model scores are shown.</desc>
+  <defs>
+    <pattern id="bh-hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#f4e7e9"/>
+      <path d="M-1 1l2-2M0 6l6-6M5 7l2-2" stroke="#a02337" stroke-width="1.5" stroke-opacity=".75"/>
+    </pattern>
+  </defs>
+  <rect x=".5" y=".5" width="559" height="249" rx="8" fill="#f9f7f4" stroke="#e6e1de"/>
+  <g font-family="'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="300.5" y="16" text-anchor="middle" font-size="10" letter-spacing="1.2" fill="#58595b">BATCH</text>
+    <g font-size="13.5" font-weight="600" fill="#24262b" text-anchor="middle">
+      <text x="80.5" y="38">A</text>
+      <text x="135.5" y="38">B</text>
+      <text x="190.5" y="38">C</text>
+      <text x="245.5" y="38">D</text>
+      <text x="300.5" y="38">E</text>
+      <text x="355.5" y="38">F</text>
+      <text x="410.5" y="38">G</text>
+      <text x="465.5" y="38">H</text>
+      <text x="520.5" y="38">I</text>
+    </g>
+    <g font-size="13" font-weight="600" fill="#24262b" text-anchor="end">
+      <text x="50" y="72.5">Fold 1</text>
+      <text x="50" y="121.5">Fold 2</text>
+      <text x="50" y="170.5">Fold 3</text>
+    </g>
+    <g fill="#316b78">
+      <rect x="112" y="48" width="47" height="40" rx="4"/>
+      <rect x="167" y="48" width="47" height="40" rx="4"/>
+      <rect x="497" y="48" width="47" height="40" rx="4"/>
+      <rect x="277" y="48" width="47" height="40" rx="4"/>
+      <rect x="332" y="48" width="47" height="40" rx="4"/>
+      <rect x="442" y="48" width="47" height="40" rx="4"/>
+      <rect x="57" y="97" width="47" height="40" rx="4"/>
+      <rect x="167" y="97" width="47" height="40" rx="4"/>
+      <rect x="222" y="97" width="47" height="40" rx="4"/>
+      <rect x="332" y="97" width="47" height="40" rx="4"/>
+      <rect x="387" y="97" width="47" height="40" rx="4"/>
+      <rect x="497" y="97" width="47" height="40" rx="4"/>
+      <rect x="57" y="146" width="47" height="40" rx="4"/>
+      <rect x="112" y="146" width="47" height="40" rx="4"/>
+      <rect x="222" y="146" width="47" height="40" rx="4"/>
+      <rect x="277" y="146" width="47" height="40" rx="4"/>
+      <rect x="387" y="146" width="47" height="40" rx="4"/>
+      <rect x="442" y="146" width="47" height="40" rx="4"/>
+    </g>
+    <g fill="url(#bh-hatch)" stroke="#a02337" stroke-width="1.5">
+      <rect x="57" y="48" width="47" height="40" rx="4"/>
+      <rect x="222" y="48" width="47" height="40" rx="4"/>
+      <rect x="387" y="48" width="47" height="40" rx="4"/>
+      <rect x="112" y="97" width="47" height="40" rx="4"/>
+      <rect x="277" y="97" width="47" height="40" rx="4"/>
+      <rect x="442" y="97" width="47" height="40" rx="4"/>
+      <rect x="167" y="146" width="47" height="40" rx="4"/>
+      <rect x="332" y="146" width="47" height="40" rx="4"/>
+      <rect x="497" y="146" width="47" height="40" rx="4"/>
+    </g>
+    <g font-size="13" fill="#24262b">
+      <rect x="104" y="199" width="13" height="13" rx="3" fill="#316b78"/>
+      <text x="123" y="209.5">Training batches (6 per fold)</text>
+      <rect x="312" y="199" width="13" height="13" rx="3" fill="url(#bh-hatch)" stroke="#a02337" stroke-width="1.5"/>
+      <text x="331" y="209.5">Held-out batches (3 per fold)</text>
+    </g>
+    <text x="300.5" y="234" text-anchor="middle" font-size="11" fill="#58595b">Batch assignment is illustrative; each batch is held out exactly once</text>
+  </g>
+</svg>

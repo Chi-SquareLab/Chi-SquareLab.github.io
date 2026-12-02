@@ -41,7 +41,7 @@ Tabula 收錄團隊能交到使用者手中的研究成果。**分類的單位�
 
 ## 產品元信息協議（身份卡）
 
-每份產品 MDX 都保留 frontmatter 與 `## Tutorial`。**Models** 顯示模型卡；**Tools** 與 **Scientific Tasks** 的非模型產品採用學術專案 README 版型，一開始用 `description` 說明用途，再以文字連結列出 `source`、選填的 `resources`（`label`、`href`）與教學入口。工具從可執行的最小範例帶入，應用從研究問題帶入；結果旁寫出資料量與判讀限制。跨分類共用一頁，版型不隨側欄入口而改變。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
+每份產品 MDX 都保留 frontmatter 與 `## Tutorial`。**Models** 顯示模型卡；**Tools** 與 **Scientific Tasks** 的非模型產品採用學術專案 README 版型，一開始用 `description` 說明用途，再以主要按鈕提供 `source`，旁列選填的 `resources`（`label`、`href`）與教學入口。作品可選用 `showcase.kind: tool` 或 `study`：前者用「輸入 → 方法 → 輸出」介紹能力，後者用研究問題、主圖與圖說、證據與解讀介紹應用。主圖可用方法圖、軟體截圖或有來源的結果圖；示意圖與模擬案例須註明性質，沒有圖時仍可用文字呈現。工具從可執行的最小範例帶入，應用從研究問題帶入；結果旁寫出資料量與判讀限制。跨分類共用一頁，版型不隨側欄入口而改變。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
 
 ### 共通欄位（所有大類）
 
