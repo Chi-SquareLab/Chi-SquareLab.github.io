@@ -1,35 +1,37 @@
 ---
-import { getProductGroups } from '../data/product-groups';
-
-const groups = await getProductGroups();
+// Keep the former column IDs so existing Overview bookmarks still reach the same column.
+const layers = [
+  {
+    id: 'tabula-directory-models',
+    title: 'Upstream',
+    label: 'Foundations & Theory',
+    description: 'Developing new TFM architectures, pretraining paradigms, and theoretical insights into in-context learning, inductive bias, and generalization.',
+  },
+  {
+    id: 'tabula-directory-tasks',
+    title: 'Midstream',
+    label: 'Advanced Applications',
+    description: 'Building capabilities not available out of the box—requiring fine-tuning, algorithmic adaptation, or further statistical computation (e.g., bias correction, domain transfer).',
+  },
+  {
+    id: 'tabula-directory-applications',
+    title: 'Downstream',
+    label: 'Direct Applications',
+    description: 'Deploying pretrained TFMs directly out of the box for standard classification, regression, and rapid scientific prototyping.',
+  },
+];
 ---
 
 <div class="tabula-directory not-content">
-  {groups.map(({ id, label, products }) => (
-    <section class="tabula-directory__group" aria-labelledby={`tabula-directory-${id}`}>
-      <h3 id={`tabula-directory-${id}`}>{label}</h3>
-      {products.length ? (
-        <ul role="list">
-          {products.map((product) => {
-            const model = product.data.model;
-            return (
-              <li>
-                <a href={product.href}>{product.data.title}</a>
-                {model && (
-                  <p class="tabula-directory__meta">
-                    <span>{model.domain}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{model.baseModel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{model.tasks.join(', ')}</span>
-                  </p>
-                )}
-                {product.data.description && <p>{product.data.description}</p>}
-              </li>
-            );
-          })}
-        </ul>
-      ) : <p>No products listed yet.</p>}
+  {layers.map(({ id, title, label, description }) => (
+    <section class="tabula-directory__group" aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <ul role="list">
+        <li>
+          <p class="tabula-directory__meta">{label}</p>
+          <p>{description}</p>
+        </li>
+      </ul>
     </section>
   ))}
 </div>
