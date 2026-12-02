@@ -1,0 +1,68 @@
+---
+title: Treatment Effect Estimation (CATE)
+description: Benchmark whether frozen tabular foundation models can estimate conditional average treatment effects and identify groups that benefit more from an intervention.
+collections: [applications]
+showcase:
+  kind: tool
+  eyebrow: Scientific task workflow
+  badge: Midstream · T-Learner & RCT Audit
+  input:
+    title: Pre-treatment covariates & splits
+    detail: Supply baseline features, treatment assignments, and outcomes from synthetic, semi-synthetic (ACIC, IHDP), or randomized trial cohorts (Hillstrom, ACTG 175, NSW).
+  method:
+    title: Frozen T-learner estimation
+    detail: Predict treated and control outcomes separately with Kumo Large, TabPFN, or Ridge, then subtract. The generalized random forest (GRF) estimates the effect directly for comparison.
+    formula: '\hat{\tau}(x) = \hat{\mu}_1(x) - \hat{\mu}_0(x)'
+  output:
+    title: Uplift ranking & policy value
+    detail: Audit CATE RMSE where ground truth exists, and evaluate held-out subgroup contrasts and fixed-budget targeting gain on real randomized trials.
+maintainer: Tabula documentation
+# The benchmark code and handoff are private. These actions navigate this page only.
+source: '#interpret-the-output'
+sourceLabel: View benchmark results
+resources:
+  - label: Read methodology
+    href: '#prepare-an-input'
+status: Preview
+---
+
+## Does better outcome prediction identify who benefits?
+
+A customer who usually visits a website might visit whether or not you send an email. The targeting question is how much sending the email *changes* the chance of a visit. On benchmarks with known conditional average treatment effects (CATEs), Kumo Large led **6 of 9** synthetic scenarios, and both Kumo Large and TabPFN had lower mean CATE error than official GRF on the ACIC and IHDP settings tested. Randomized trials let us ask whether those models also rank groups by the benefit they receive.
+
+In **ACTG 175**, Kumo Large and TabPFN cut factual CD4 outcome RMSE from **146.24 to about 118.14**, compared with predicting each treatment arm’s mean. Yet the *observed* treatment effect in the highest predicted benefit group minus that in the lowest group was **−13.36** for Kumo and **−14.45** for TabPFN. The average within-split standard errors were **40.41** and **39.96**, respectively. The overall held-out treatment effect was positive (**+65.09** CD4 cells per cubic millimeter). Predicting a patient’s outcome under the treatment they received and ranking patients by the difference between two treatments are distinct tasks.
+
+## Tutorial
+
+### Get access
+
+Use the ACTG 175 table below to audit a ranking using only the numbers on this page. The private benchmark handoff contains **1,320 paired synthetic and semi-synthetic result rows** and **100 method × split evaluations per trial** for Hillstrom, ACTG 175, and NSW. The handoff records source hashes for checking the saved baseline outputs and trial data offline. The code and handoff are not publicly distributed.
+
+### Prepare an input
+
+Split each cohort into training and held-out test sets. Within the training set, separate the treated and control arms. Give each frozen model (`Kumo Large` or `TabPFN`) only that arm’s baseline features and observed outcomes as labeled examples; its pretrained weights stay fixed. Kumo Large averages 999 conditional quantiles to approximate each arm’s conditional mean.
+
+For a held-out subject, supply only pre-treatment covariates $x$ and subtract the control prediction from the treated prediction. The target is $\tau(x) = \mathbb{E}[Y(1)-Y(0)\mid X=x]$, the **average** treatment effect among people with those covariates. Reserve the subject’s actual assignment and outcome for evaluation.
+
+### Run the task
+
+1. **When the effect is known**, score the same held-out subjects for every model under the same training budget. On synthetic data (9 scenarios, 10 seeds each) and semi-synthetic benchmarks (ACIC 2016/2017 and IHDP), calculate the root mean squared error (RMSE) between predicted and true CATE.
+2. **When only trial outcomes are observed**, sort held-out subjects by predicted CATE into fifths (thirds for the smaller NSW trial). Within each group, subtract the mean observed control outcome from the mean observed treated outcome. Compare the highest and lowest groups. Try it on Kumo’s ACTG 175 results for CD4 measured at about 20 weeks:
+
+   | Kumo group, averaged over 10 splits | Mean predicted treatment effect | Observed treatment effect |
+   | --- | ---: | ---: |
+   | Lowest fifth | 32.545 | 73.755 |
+   | Highest fifth | 113.663 | 60.393 |
+
+   The predicted gap is **+81.12**. Subtracting the observed effects in the same order gives **60.393 − 73.755 ≈ −13.36**. Both groups benefited on average; the group ranked highest did not show the larger benefit in this comparison.
+3. **Evaluate the targeting decision separately.** Assign the intervention to the top half by score and compare its estimated value with treating a random half. The estimated gain per candidate is the treated fraction times the difference between the top half’s observed treatment effect and that of the whole held-out group. This uses the full top half, rather than just the two extreme score groups.
+
+### Interpret the output
+
+- **Synthetic & semi-synthetic benchmarks:** With official R `grf` included, Kumo Large achieves the lowest mean CATE RMSE in **6 of 9** synthetic scenarios. Ridge leads in **2** (15% treated and strong confounding with a linear effect and weak overlap); GRF leads among fitted models in **1** (zero effect). Both frozen models outperform GRF on mean CATE RMSE in the ACIC and IHDP settings tested. Training size matters: Kumo’s ACIC 2016 error rises from **0.642 at 512 per arm** to **1.684 at 64 per arm**. Difficult individual realizations also affect the averages.
+- **Randomized trials (10 held-out splits):** On Hillstrom, emailing increases visits overall by **7.24 percentage points** on the held-out samples. Observed top-minus-bottom contrasts are **+1.90** points for Kumo and **+2.87** for TabPFN, with within-split standard errors around **3.5** points. At a 50% mailing budget, the estimated gains over random targeting are only **about 3–4 extra visits per 1,000 candidates**. On NSW, Kumo’s observed top-minus-bottom income contrast is positive (about **1,137 US dollars**), with an average single-split standard error of about **2,471 US dollars**. ACTG 175 shows why lower factual error alone is insufficient for ranking treatment benefit. Each trial’s ten splits reuse participants; they measure sensitivity to the split and are not ten independent trials.
+- **Scientific boundaries:** The estimand is **CATE**. A realized individual treatment effect (ITE) compares the same person’s two potential outcomes, only one of which is observed in a real trial. In observational deployments, unmeasured confounding and poor overlap can distort estimated effects. Using these scores to personalize clinical treatment remains a research question.
+
+## Evaluate on your own A/B tests
+
+Apply the same budget to random allocation, your current targeting rule, linear or forest baselines, and frozen TFMs. Compare incremental outcomes first, then subtract intervention and operating costs to estimate net gain. To validate product value, lock the models, intervention rates, and cost assumptions before running a new randomized campaign.

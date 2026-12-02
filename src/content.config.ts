@@ -6,7 +6,8 @@ import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 const nonEmpty = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
 
-const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty });
+const sectionFragment = z.string().regex(/^#[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty, formula: nonEmpty.optional() });
 const showcaseContent = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('tool'), eyebrow: nonEmpty.optional(), badge: nonEmpty.optional(),
@@ -43,7 +44,7 @@ export const collections = {
         sourceLabel: nonEmpty.optional(),
         resources: z.array(z.object({
           label: nonEmpty,
-          href: z.union([httpUrl, z.string().regex(/^\/(?![\/\\])[^\s\\]*$/)]),
+          href: z.union([httpUrl, sectionFragment, z.string().regex(/^\/(?![\/\\])[^\s\\]*$/)]),
         })).optional(),
         status: z.enum(['Preview', 'Released', 'Archived']).optional(),
         release: z.string().optional(),
