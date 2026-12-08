@@ -1,11 +1,11 @@
 ---
-import { institutions, team } from '../../data/team';
+import { contributors, institutions } from '../../data/team';
 ---
 
 <section id="team" class="team" aria-labelledby="team-title">
   <header class="section-rule">
     <h2 id="team-title">Lab &amp; team</h2>
-    <small class="sort-note">* Names are listed alphabetically by surname within each group.</small>
+    <small class="sort-note">* Names are listed alphabetically by surname.</small>
   </header>
 
   <div class="team-layout">
@@ -18,20 +18,16 @@ import { institutions, team } from '../../data/team';
       </div>
     </div>
 
-    <div class="role-list">
-      {team.map(({ role, people }, index) => (
-        <div class="role-row">
-          <h3 id={`team-${role.toLowerCase()}`}><span class="role-index" aria-hidden="true">0{index + 1}</span>{role}</h3>
-          <ul class="people" aria-labelledby={`team-${role.toLowerCase()}`}>
-            {people.map(({ surname, givenName, affiliation }) => (
-              <li>
-                <span class="person-name">{surname} {givenName}</span>
-                <span class="affiliation">{institutions[affiliation]}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+    <div class="contributor-roster">
+      <h3 id="team-contributor">Contributor</h3>
+      <ul class="people" aria-labelledby="team-contributor">
+        {contributors.map(({ surname, givenName, affiliation }) => (
+          <li>
+            <span class="person-name">{surname} {givenName}</span>
+            <span class="affiliation">{institutions[affiliation]}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
@@ -100,28 +96,13 @@ import { institutions, team } from '../../data/team';
     color: rgb(255 255 255 / 0.28);
   }
 
-  .role-row {
-    display: grid;
-    grid-template-columns: minmax(7.5rem, 0.55fr) minmax(0, 1.45fr);
-    align-items: baseline;
-    gap: 1rem;
+  .contributor-roster {
     padding-block: clamp(1.15rem, 2.2vw, 1.9rem);
-    border-bottom: 1px solid var(--rule);
+    border-block: 1px solid var(--rule);
   }
 
-  .role-row:first-child {
-    border-top: 1px solid var(--rule);
-  }
-
-  .role-row h3 {
-    display: flex;
-    align-items: center;
-    gap: clamp(0.6rem, 1.3vw, 1.2rem);
-  }
-
-  .role-index {
-    color: var(--crimson);
-    font: 600 0.7rem / 1 var(--mono);
+  .contributor-roster h3 {
+    margin-bottom: 1.25rem;
   }
 
   .sort-note {
@@ -148,12 +129,6 @@ import { institutions, team } from '../../data/team';
     margin-top: 0.25rem;
     color: var(--muted);
     font: 400 0.82rem / 1.45 var(--sans);
-  }
-
-  @media (max-width: 35rem) {
-    .role-row {
-      grid-template-columns: 1fr;
-    }
   }
 
   @media (max-width: 48rem) {

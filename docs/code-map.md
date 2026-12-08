@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 歡迎頁的標語、首屏文案或 GitHub 連結 | [index.astro](../src/pages/index.astro) | 找畫面上的原句，例如 `Learning from tables.` 或「Enter the docs」按鈕；版面樣式在 [welcome.css](../src/styles/welcome.css)，捲動與視差動效在 [welcome-motion.ts](../src/scripts/welcome-motion.ts)。 |
 | 歡迎頁使命聲明與三個研究理念區塊 | [mission.json](../src/data/mission.json) | 依 JSON 欄位編輯 `sectionTitle`、`statement`（`lead` 與 `emphasis`）、`paragraphs` 與 `pillars`（編號由陣列順序自動產生）；建置時驗證欄位，版面與背景 χ² 曲線動畫在 [MissionSection.astro](../src/components/welcome/MissionSection.astro)。 |
-| 歡迎頁的團隊名單 | [team.ts](../src/data/team.ts) | 在對應角色的 `people` 內填大寫姓氏 `surname`、名字 `givenName` 和學校縮寫 `affiliation`。組內自動按姓氏排列；學校全名在同檔的 `institutions`。`/#team` 的版面與排序註記在 [TeamSection.astro](../src/components/welcome/TeamSection.astro)。 |
+| 歡迎頁的團隊名單 | [team.ts](../src/data/team.ts) | 在 `roster` 內填大寫姓氏 `surname`、名字 `givenName` 和學校代碼 `affiliation`。首頁統一在 Contributor 下按姓氏列出所有人，學校全名取自同檔的 `institutions`。`/#team` 的版面與排序註記在 [TeamSection.astro](../src/components/welcome/TeamSection.astro)。 |
 | 歡迎頁的輸入表格、預測示意圖與循環動畫 | [ForwardDiagram.astro](../src/components/welcome/ForwardDiagram.astro) | SVG 和 9.6 秒循環的關鍵影格在同一檔。調整圖與標題在桌面、手機上的相對位置，改 [ForwardFigure.astro](../src/components/welcome/ForwardFigure.astro)。 |
 | 研究動態的新聞內容 | [research-news.json](../src/data/research-news.json) | 在陣列加一筆記錄，格式與排序約定見下方「新增一則研究動態」。 |
 | Overview 的介紹、TFM 說明、Iris 摺疊區塊的文字或底部連結 | [overview.mdx](../src/content/docs/overview.mdx) | 找畫面上的原句或標題，例如 `What can a TFM do?` 或 `Next steps`。 |
