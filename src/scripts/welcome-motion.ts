@@ -31,6 +31,10 @@ function setupScrollChrome(): void {
     for (const { link, section } of observedSections) {
       if (section.offsetTop <= pivot) activeLink = link;
     }
+    // A short final section may reach the bottom before its heading crosses the pivot.
+    if (y > 0 && y + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+      activeLink = observedSections.at(-1)?.link ?? null;
+    }
     for (const { link } of observedSections) {
       if (link === activeLink) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

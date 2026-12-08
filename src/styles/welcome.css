@@ -390,25 +390,41 @@ section[id] {
 
   .masthead nav {
     width: 100%;
+    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.5rem;
   }
 
   .masthead nav a {
     font-size: 0.79rem;
   }
 
-  .org-link {
-    padding-left: 0.65rem;
+  section[id] {
+    scroll-margin-top: 7rem;
   }
 
-  .nav-enter {
+  .org-link {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .masthead nav a.nav-enter {
     padding: 0.35rem 0.65rem;
   }
 
   .section-rule {
     flex-direction: column;
     gap: 0.4rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .news-link span {
+    display: none;
+  }
+
+  .news-link {
+    text-transform: capitalize;
   }
 }
 

@@ -2,6 +2,7 @@
 import ForwardFigure from '../components/welcome/ForwardFigure.astro';
 import MissionSection from '../components/welcome/MissionSection.astro';
 import ResearchNews from '../components/welcome/ResearchNews.astro';
+import TeamSection from '../components/welcome/TeamSection.astro';
 import '../styles/welcome.css';
 
 const github = 'https://github.com/Chi-SquareLab';
@@ -37,8 +38,9 @@ const github = 'https://github.com/Chi-SquareLab';
           <span class="wordmark-sub" aria-hidden="true">/ Tabula</span>
         </a>
         <nav aria-label="Main navigation">
-          <a href="#news">Research news</a>
+          <a class="news-link" href="#news"><span>Research </span>news</a>
           <a href="#mission">Mission</a>
+          <a href="#team">Team</a>
           <a class="org-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
           <a class="nav-enter" href="/overview/">Docs <span aria-hidden="true">→</span></a>
         </nav>
@@ -72,6 +74,7 @@ const github = 'https://github.com/Chi-SquareLab';
       <div class="shell content-flow">
         <ResearchNews />
         <MissionSection />
+        <TeamSection />
       </div>
     </main>
 
