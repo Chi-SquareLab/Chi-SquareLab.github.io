@@ -16,7 +16,7 @@ export default defineConfig({
     react(),
     starlight({
       title: 'Tabula',
-      description: 'A field guide to tabular models and research tools in statistics and science.',
+      description: 'Research and tools for tabular models in statistics and science, from Chi-SquareLab.',
       favicon: '/assets/atlas.svg',
       pagination: false,
       customCss: ['katex/dist/katex.min.css', './src/styles/utilities.css', './src/styles/tabula.css'],

@@ -92,11 +92,11 @@ for (const id of records) {
   }
 
   const blocks = parser.parse(file.slice(match[0].length)).children;
-  const tutorials = blocks.filter(node => node.type === 'heading' && node.depth === 2 && node.children[0]?.value === 'Tutorial');
-  require(tutorials.length === 1, 'include exactly one ## Tutorial on the product page');
-  const rest = blocks.slice(blocks.indexOf(tutorials[0]) + 1);
+  const walkthroughs = blocks.filter(node => node.type === 'heading' && node.depth === 2 && node.children[0]?.value === 'Walkthrough');
+  require(walkthroughs.length === 1, 'include exactly one ## Walkthrough on the product page');
+  const rest = blocks.slice(blocks.indexOf(walkthroughs[0]) + 1);
   const end = rest.findIndex(node => node.type === 'heading' && node.depth <= 2);
   const steps = end === -1 ? rest : rest.slice(0, end);
-  require(steps.some(node => node.type === 'paragraph' || node.type === 'code' || node.type === 'list'), 'Tutorial needs instructions, not just headings');
+  require(steps.some(node => node.type === 'paragraph' || node.type === 'code' || node.type === 'list'), 'Walkthrough needs instructions, not just headings');
 }
 console.log(`Catalog checked: ${categories.size} collections, ${records.length} distinct products.`);

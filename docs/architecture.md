@@ -2,7 +2,7 @@
 
 要修改頁面或新增文章，先打開[網站編輯指南](code-map.md)。本頁說明各類內容由誰讀取，以及頁面與下載檔如何共用來源。
 
-網站有兩個入口：`/` 是團隊歡迎頁，介紹 Chi-SquareLab、研究動態與使命；「Enter the tutorials」連到 `/overview/`。Overview 是 Starlight 文件首頁，包含 TFM 介紹、可展開的 Iris Quickstart、產品目錄與 Next steps。左側選單是扁平的頂層清單：Overview、三個產品分組、Playground 與 External Links。
+網站有兩個入口：`/` 是團隊歡迎頁，介紹 Chi-SquareLab、研究動態與使命；「Enter the docs」連到 `/overview/`。Overview 是 Starlight 文件首頁，包含 TFM 介紹、可展開的 Iris Quickstart、產品目錄與 Next steps。左側選單是扁平的頂層清單：Overview、三個產品分組、Playground 與 External Links。
 
 讀者從目錄或側欄的分組進入產品頁。每個產品只有一份 MDX；即使同時列在 Tools 和 Scientific Tasks（分組 id `tasks`、`applications`），兩個入口都連到同一份版本資訊、安裝方式與教學。
 
@@ -42,14 +42,14 @@ docs/
 
 **分類登記檔** `src/data/collection-groups.json` 以有序的 id/label 對定義三個分組：`models`（Models）、`tasks`（Tools）、`applications`（Scientific Tasks）。`id` 用於產品 frontmatter 的 `collections` 與跨組產品連結的 `?group=`，`label` 只供顯示；分組沒有對應頁面。**產品檔**以穩定識別碼命名，例如 `products/<product-id>.mdx`，其網址為 `/products/<product-id>/`。目前收錄正式模型 **SurvTFM**（屬 `models` 組，依 `models` 專屬元信息協議填寫 `model:` 區塊）、工具教學 **Batch Error**（`tasks`，標註 `demo: true`）與科學應用 **Typhoon Lab**（`applications`）。
 
-歸屬只在產品檔開頭的 `collections` 欄位登記。例如 `collections: [tasks, applications]` 表示兩組都要列出該產品。Astro 建置時依登記檔的順序產生 Overview 目錄；側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，由 `src/components/Sidebar.astro` 填入各組產品，連結直接指向產品頁。分組沒有自己的頁面，也就無須在別處抄產品名單。Overview 內嵌的 Quickstart（Iris 例）介紹共同的入門操作，每項產品的具體用法則寫在自己的 `## Tutorial`。
+歸屬只在產品檔開頭的 `collections` 欄位登記。例如 `collections: [tasks, applications]` 表示兩組都要列出該產品。Astro 建置時依登記檔的順序產生 Overview 目錄；側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，由 `src/components/Sidebar.astro` 填入各組產品，連結直接指向產品頁。分組沒有自己的頁面，也就無須在別處抄產品名單。Overview 內嵌的 Quickstart（Iris 例）介紹共同的入門操作，每項產品的具體用法則寫在自己的 `## Walkthrough`。
 
 ## 如何新增或更新內容
 
 | 要做的事 | 修改位置與完成條件 |
 | --- | --- |
 | 收錄產品 | 依[產品規範](product-protocol.md)核對用途、來源與歸屬。複製[英文範本](templates/product.mdx)到 `src/content/docs/products/<product-id>.mdx`，填入維護者、交付形式、版本、存取條件及所有適用分組。 |
-| 寫產品教學 | 在同檔 `## Tutorial` 示範一次完整操作：取得或開啟產品、準備輸入、執行任務、解讀輸出。收錄前用所述版本核對這條路徑；Notebook 可作補充。 |
+| 寫產品教學 | 在同檔 `## Walkthrough` 示範一次完整操作：取得或開啟產品、準備輸入、執行任務、解讀輸出。收錄前用所述版本核對這條路徑；Notebook 可作補充。 |
 | 更新版本或跨類收錄 | 修改原產品檔，核對教學與新版輸出。變更名稱或分組時保留檔名，既有引用才會繼續指向同一產品。 |
 | 修改 Playground | 頁面文字在 `src/content/docs/playground.mdx`；互動圖是 `src/components/BatchErrorPlot.tsx`。 |
 | 發布研究動態 | 將已核對來源的更新寫入 `src/data/research-news.json`；[編輯指南](code-map.md#新增一則研究動態)列有完整封面範例。 |

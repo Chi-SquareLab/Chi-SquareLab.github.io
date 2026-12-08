@@ -30,9 +30,9 @@ def verify(demo):
         actual = json.loads(result.stdout)
         expected = json.loads(fenced(doc, "json"))
     except json.JSONDecodeError as error:
-        raise ValueError(f"{demo}: invalid JSON in script output or tutorial: {error}") from error
+        raise ValueError(f"{demo}: invalid JSON in script output or walkthrough: {error}") from error
     if actual != expected:
-        raise ValueError(f"{demo}: published output differs from tutorial")
+        raise ValueError(f"{demo}: published output differs from walkthrough")
     print(f"{demo}: documented input reproduced expected output")
 
 

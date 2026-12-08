@@ -70,7 +70,7 @@
 
 **側欄定位**：進入產品頁時展開並標示該產品所在的頂層分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口，值是分組 id（例如 `?group=tasks`），不是顯示標籤；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
 
-**撰稿位置**：分組的 id 與英文標籤登記於 `src/data/collection-groups.json`。從[產品範本](docs/templates/product.mdx) 建立 `src/content/docs/products/<product-id>.mdx`，以該檔的 `collections` 欄位列出全部適用分組，並在同檔完成 `## Tutorial`。教學腳本以 `demo: true` 標示；第三方模型及純方法案例保留原始歸屬。
+**撰稿位置**：分組的 id 與英文標籤登記於 `src/data/collection-groups.json`。從[產品範本](docs/templates/product.mdx) 建立 `src/content/docs/products/<product-id>.mdx`，以該檔的 `collections` 欄位列出全部適用分組，並在同檔完成 `## Walkthrough`。教學腳本以 `demo: true` 標示；第三方模型及純方法案例保留原始歸屬。
 
 **重構紀錄（顯示分組）**：初版以三個 collection 定義頁（`src/content/docs/collections/` 的 domain、statistics、science）作為讀者入口；第 1–3、5 節的讀者實驗設計即以該入口為對象，相關敘述為歷史紀錄。現行網站改為純顯示分組（models、tasks、applications），舊分類網址當時轉址至 `/#collections`（現隨 Overview 移至 `/overview/#collections`）；Quickstart、參考案例頁與 Notebook 下載不受此重構影響。
 
@@ -81,6 +81,8 @@
 **重構紀錄（首頁歡迎頁，2026-11）**：首頁 `/` 改為獨立歡迎頁 `src/pages/index.astro`：依序呈現 Chi-SquareLab 主視覺與 `ForwardFigure` 概念動畫（無資料計算）、`ResearchNews` 研究動態（讀 `src/data/research-news.json`，空陣列時為預留預覽）與使命聲明，並連往 GitHub 組織頁，不設社群 CTA；「Enter the tutorials」進入文件 Overview。原 Overview 內容移至 `src/content/docs/overview.mdx`（`/overview/`），內容與錨點不變；側欄第一項改為 `{ slug: 'overview' }`（名稱取自該檔 `title`），頂部導覽改指 `/overview/`。`/quickstart/`、`/collections/<id>/` 轉址頁與舊首頁書籤（`#quickstart`、`#our-products`、`#collections`、`#s0`～`#sources` 及 `#overview`、除役分類系列）一律落到 `/overview/` 對應錨點；舊首頁書籤由歡迎頁腳本經 `welcomeBookmarkTarget` 轉址，名單集中於 `src/navigation/legacy-bookmarks.ts`，歡迎頁自身錨點（`#news`、`#mission` 等）不受影響。上文「首頁 Overview」紀錄所述 `/` 頁面結構自此為歷史紀錄，其錨點配置移至 `/overview/` 後全部沿用。Quickstart、參考案例與 Notebook 下載不受此重構影響。
 
 **重構紀錄（扁平側欄，2026-12）**：側欄改為扁平的頂層清單：Overview、三個產品分組、Playground、External Links。`src/data/collection-groups.json` 的 id 不變（`models`、`tasks`、`applications`），只把 `tasks` 與 `applications` 的顯示標籤改為 Tools 與 Scientific Tasks；產品 frontmatter 的 `collections`、`?group=` 網址與 Overview `#collections` 目錄都沿用 id，不受改名影響。`astro.config.mjs` 的 `sidebar` 依登記檔列出三個頂層產品分組，由 `Sidebar.astro` 填入各組產品；原本包住它們的 Collections 段與同層的 Reference 段自此移除。Playground 是獨立文件頁 `src/content/docs/playground.mdx`（`/playground/`），重用 Batch Error 產品頁的 `BatchErrorPlot`，不屬於產品目錄。External Links 在 `astro.config.mjs` 設定，列出閱讀清單頁的外部資源；Model architecture 與 Reading list 兩個內部參考頁仍在 `/reference/`，由頂部橫列的 Reference 與 Overview 的 Next steps 卡片進入，頂部橫列維持 Overview、Collections、Reference。上文「側欄頂層依序為 Overview、Collections、Reference」的紀錄自此為歷史紀錄。
+
+**用語調整（2026-12）**：歡迎頁進入文件區的入口（頂部導覽、首屏按鈕與頁腳）由 Tutorials 改為 Docs，首屏自述改為「Tabula is where we share our work on tabular foundation models」；`astro.config.mjs` 的網站描述與 Reading list、Overview Next steps 卡片的 evaluation guides 一併改為 evaluation references，站內不再以 guide 或 tutorial 自稱。產品頁的 `## Tutorial` 統一改為 `## Walkthrough`：`ProjectIntro.astro` 與 `ProductDetails.astro` 的按鈕及錨點改為 `#walkthrough`，`scripts/check-catalog.mjs` 依新標題檢查，產品範本同步；舊的 `#tutorial` 深連結不轉址，只會落在產品頁頂部。上文「Enter the tutorials」的敘述自此為歷史紀錄；外部網站專名（PyTorch Tutorials、TensorFlow Tutorials）與第 1 節對委託的記述維持原文。
 
 ## 9. 維護守則
 

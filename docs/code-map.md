@@ -6,17 +6,17 @@
 
 | 我想改什麼？ | 開哪個檔案？ | 改哪裡？ |
 | --- | --- | --- |
-| 歡迎頁的標語、首屏文案或 GitHub 連結 | [index.astro](../src/pages/index.astro) | 找畫面上的原句，例如 `Learning from tables.` 或「Enter the tutorials」按鈕；版面樣式在 [welcome.css](../src/styles/welcome.css)，捲動與視差動效在 [welcome-motion.ts](../src/scripts/welcome-motion.ts)。 |
+| 歡迎頁的標語、首屏文案或 GitHub 連結 | [index.astro](../src/pages/index.astro) | 找畫面上的原句，例如 `Learning from tables.` 或「Enter the docs」按鈕；版面樣式在 [welcome.css](../src/styles/welcome.css)，捲動與視差動效在 [welcome-motion.ts](../src/scripts/welcome-motion.ts)。 |
 | 歡迎頁使命聲明與三個研究理念區塊 | [mission.json](../src/data/mission.json) | 依 JSON 欄位編輯 `sectionTitle`、`statement`（`lead` 與 `emphasis`）、`paragraphs` 與 `pillars`（編號由陣列順序自動產生）；建置時驗證欄位，版面與背景 χ² 曲線動畫在 [MissionSection.astro](../src/components/welcome/MissionSection.astro)。 |
 | 歡迎頁的輸入表格、預測示意圖與循環動畫 | [ForwardDiagram.astro](../src/components/welcome/ForwardDiagram.astro) | SVG 和 9.6 秒循環的關鍵影格在同一檔。調整圖與標題在桌面、手機上的相對位置，改 [ForwardFigure.astro](../src/components/welcome/ForwardFigure.astro)。 |
 | 研究動態的新聞內容 | [research-news.json](../src/data/research-news.json) | 在陣列加一筆記錄，格式與排序約定見下方「新增一則研究動態」。 |
 | Overview 的介紹、TFM 說明、Iris 摺疊區塊的文字或底部連結 | [overview.mdx](../src/content/docs/overview.mdx) | 找畫面上的原句或標題，例如 `What can a TFM do?` 或 `Next steps`。 |
-| SurvTFM 或 Batch Error 的名稱、簡介、分組、使用教學 | [survtfm.mdx](../src/content/docs/products/survtfm.mdx) 或 [batch-error.mdx](../src/content/docs/products/batch-error.mdx) | `title` 是產品名，`description` 是頁面簡介，也是工具及應用頁標題下方的一句話說明，`collections` 決定列在哪些組（填分組 id，例如 `tasks`；側欄顯示的是登記檔的標籤 Tools），`models` 產品另含 `model:` 身份卡欄位。操作步驟寫在 `## Tutorial`。 |
+| SurvTFM 或 Batch Error 的名稱、簡介、分組、使用教學 | [survtfm.mdx](../src/content/docs/products/survtfm.mdx) 或 [batch-error.mdx](../src/content/docs/products/batch-error.mdx) | `title` 是產品名，`description` 是頁面簡介，也是工具及應用頁標題下方的一句話說明，`collections` 決定列在哪些組（填分組 id，例如 `tasks`；側欄顯示的是登記檔的標籤 Tools），`models` 產品另含 `model:` 身份卡欄位。操作步驟寫在 `## Walkthrough`。 |
 | 閱讀清單頁或模型架構頁的內容 | [reading-list.mdx](../src/content/docs/reference/reading-list.mdx) 或 [model-architecture.mdx](../src/content/docs/reference/model-architecture.mdx) | 直接修改正文。這兩頁不列在左側選單，讀者從頂部 `Reference`、Overview 的 Next steps 或閱讀清單頁進入；側欄 **External Links** 的外部連結另外在 [astro.config.mjs](../astro.config.mjs) 設定，改這兩頁不會連動改側欄。 |
 | Playground 的文字或互動圖 | [playground.mdx](../src/content/docs/playground.mdx) | 頁面資料 `title` 是頁面標題，正文直接修改。滑桿與長條圖是 [BatchErrorPlot.tsx](../src/components/BatchErrorPlot.tsx)，用來試算不同預測值對誤差的影響。 |
 | Iris 預測程式碼，或三篇方法案例的步驟、程式碼、來源 | [notebook-articles.ts](../src/data/notebook-articles.ts) | Iris 的預測程式找 `quickstartCode`；跨域案例找 `domain`，預測區間找 `statistics`，新批次評估找 `science`。頁面與下載的 Notebook 共用這些資料。 |
 
-例如，要改 Batch Error 的首屏，請打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)：`description` 說明用途，`source` 是腳本下載位置，`resources` 可列出該成果的其他資源，例如原始碼或論文。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 將來源顯示為主要按鈕，旁列其他資源與 `#tutorial`。研究展示由 [ResearchShowcase.astro](../src/components/ResearchShowcase.astro) 讀取該頁的 `showcase`：工具填 `kind: tool` 與三個步驟 (`input`、`method`、`output`)，科學應用填 `kind: study`、`question`、`evidence`、`interpretation`。兩者都可加 `figure`（本地圖片路徑 `src`、替代文字 `alt`、圖說 `caption`），或省略圖片。可分別參考 Batch Error 的工具範例及[新批次評估](../src/content/docs/reference/batch-generalization.mdx)的研究圖說。Batch Error 的腳本教學從 Tools 進入；Scientific Tasks 的[颱風預報案例](../src/content/docs/products/typhoon-lab.mdx)由 Typhoon Lab 自己的 MDX 提供。
+例如，要改 Batch Error 的首屏，請打開 [batch-error.mdx](../src/content/docs/products/batch-error.mdx)：`description` 說明用途，`source` 是腳本下載位置，`resources` 可列出該成果的其他資源，例如原始碼或論文。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 將來源顯示為主要按鈕，旁列其他資源與 `#walkthrough`。研究展示由 [ResearchShowcase.astro](../src/components/ResearchShowcase.astro) 讀取該頁的 `showcase`：工具填 `kind: tool` 與三個步驟 (`input`、`method`、`output`)，科學應用填 `kind: study`、`question`、`evidence`、`interpretation`。兩者都可加 `figure`（本地圖片路徑 `src`、替代文字 `alt`、圖說 `caption`），或省略圖片。可分別參考 Batch Error 的工具範例及[新批次評估](../src/content/docs/reference/batch-generalization.mdx)的研究圖說。Batch Error 的腳本教學從 Tools 進入；Scientific Tasks 的[颱風預報案例](../src/content/docs/products/typhoon-lab.mdx)由 Typhoon Lab 自己的 MDX 提供。
 
 ## 修改畫面上的品牌、頂部導覽與左側選單
 
@@ -25,7 +25,7 @@
 | 畫面上的位置 | 要怎麼改？ |
 | --- | --- |
 | 左上角品牌圖案與 `Tabula` | 圖案是 [atlas.svg](../public/assets/atlas.svg)，瀏覽器分頁也使用它。品牌文字在 [Header.astro](../src/components/Header.astro) 的 `class="brand"` 連結內。整站更名時，也改 [astro.config.mjs](../astro.config.mjs) 的 `title: 'Tabula'`；換圖檔路徑時，分別更新頁首的 `img src` 與設定裡的 `favicon`。全站配色變數集中在 [palette.css](../src/styles/palette.css)。歡迎頁另有自己的品牌：`Chi-SquareLab` 字樣、[chi-squarelab.svg](../public/assets/chi-squarelab.svg) 標記與頁面 `<title>` 都在 [index.astro](../src/pages/index.astro)。 |
-| 頂部橫列的名稱、順序與點擊位置 | 在 [Header.astro](../src/components/Header.astro) 找 `const links`。每列第一項是文字，第二項是網址；移動整列就能調整順序。`Overview` 與 `Collections` 兩列分別指向 `/overview/` 與 `/overview/#our-products`（路徑常數 `overviewPath` 來自 [legacy-bookmarks.ts](../src/navigation/legacy-bookmarks.ts)）。改名稱時也要更新同檔產生區段名稱的 `currentSection()` 與 `isOverview` 判斷，讓底線仍會標出所在區段。若更換目錄落點，同步更新 `syncOverviewNavigation()` 裡的錨點。歡迎頁頂部另有自己的導覽（Research news、Mission、GitHub、Tutorials），直接改 [index.astro](../src/pages/index.astro)。 |
+| 頂部橫列的名稱、順序與點擊位置 | 在 [Header.astro](../src/components/Header.astro) 找 `const links`。每列第一項是文字，第二項是網址；移動整列就能調整順序。`Overview` 與 `Collections` 兩列分別指向 `/overview/` 與 `/overview/#our-products`（路徑常數 `overviewPath` 來自 [legacy-bookmarks.ts](../src/navigation/legacy-bookmarks.ts)）。改名稱時也要更新同檔產生區段名稱的 `currentSection()` 與 `isOverview` 判斷，讓底線仍會標出所在區段。若更換目錄落點，同步更新 `syncOverviewNavigation()` 裡的錨點。歡迎頁頂部另有自己的導覽（Research news、Mission、GitHub、Docs），直接改 [index.astro](../src/pages/index.astro)。 |
 | 左側選單頂層的 `Overview`、`Models`、`Tools`、`Scientific Tasks`、`Playground`、`External Links` | 在 [astro.config.mjs](../astro.config.mjs) 找 `sidebar: [`。第一項是 `{ slug: 'overview' }`，顯示名稱取自 [overview.mdx](../src/content/docs/overview.mdx) 的 `title`。接著是 `...productGroups.map(...)`：設定直接匯入 [collection-groups.json](../src/data/collection-groups.json)，把每一組列成一個頂層項（預設 `collapsed: true`），名稱取自登記檔的 `label`；設定裡不逐項列產品，各組的產品由 [Sidebar.astro](../src/components/Sidebar.astro) 在建置時填入。其後是 `{ slug: 'playground' }`（顯示名稱取自 [playground.mdx](../src/content/docs/playground.mdx) 的 `title`），以及 `External Links` 項。移動整項可換順序；`External Links` 的顯示名稱改該項的 `label`，產品分組的名稱則以登記檔為準（見下一列）。 |
 | 側欄頂層與 Overview 目錄的 `Models`、`Tools`、`Scientific Tasks`（產品分組） | 改 [collection-groups.json](../src/data/collection-groups.json) 的 `label`；移動整筆就能換順序，Overview 產品目錄和側欄都會跟著更新（側欄直接匯入登記檔，不必另改 astro.config.mjs）。只想改顯示文字時，保留 `id`：產品檔的 `collections` 和跨組產品連結的 `?group=`（例如 `?group=tasks`）都用 `id`，不用標籤。要移動某項產品，改該[產品檔](../src/content/docs/products/)的 `collections`。 |
 | `External Links` 下的外部連結 | 在 [astro.config.mjs](../astro.config.mjs) 的 `External Links` 項改 `items`；每筆是一個外部連結，例如 `{ label: 'TabPFN', link: 'https://github.com/PriorLabs/TabPFN' }`，目前列出的是閱讀清單頁（[reading-list.mdx](../src/content/docs/reference/reading-list.mdx)）上的外部資源。站內參考頁不再列於側欄：`Model architecture` 與 `Reading list` 由頂部 `Reference` 和 Overview 底部的 Next steps 卡片（文字在 [overview.mdx](../src/content/docs/overview.mdx)）進入。 |
@@ -60,7 +60,7 @@
 
 1. 複製 [產品範本](templates/product.mdx) 到 [src/content/docs/products/](../src/content/docs/products/)，例如命名為 `batch-summary.mdx`。對應網址是 `/products/batch-summary/`。
 2. 填好名稱、簡介、維護者、來源、版本等共通欄位（`delivery` 與 `access` 為選填）。`collections` 填所有適用的分組 id（`models`、`tasks`、`applications`；側欄與 Overview 目錄顯示的標籤是 Models、Tools、Scientific Tasks），例如 `collections: [models]`；凡包含 `models` 時，須一併填寫 `model:` 區塊（`domain`、`tasks`、`baseModel` 必填，`weights`、`paper` 選填）。分組判準與欄位協議見[產品規範](product-protocol.md)。
-3. 在同一檔的 `## Tutorial` 寫明：如何取得產品、準備什麼輸入、如何操作、怎麼讀結果。可參照現有的 [Batch Error](../src/content/docs/products/batch-error.mdx)。
+3. 在同一檔的 `## Walkthrough` 寫明：如何取得產品、準備什麼輸入、如何操作、怎麼讀結果。可參照現有的 [Batch Error](../src/content/docs/products/batch-error.mdx)。
 4. 執行 `npm run build` 檢查產品資料與網站建置。預覽時，從 Overview 和左側選單各點一次新產品。兩處都會依 `collections` 自動列出產品，不用另加選單項目。
 
 ## 修改 Playground
@@ -94,7 +94,7 @@ Playground 是獨立文件頁 [playground.mdx](../src/content/docs/playground.md
    ]
    ```
 
-3. 欄位約定：`date` 用 `YYYY-MM-DD`；`kind` 是短標籤，例如 `Paper`、`Code`、`Tutorial`；`title` 與 `summary` 用英文；`url` 連到這則成果的論文、儲存庫或教學頁（外部 `https://` 或站內 `/` 開頭路徑）。`cover` 選填：`src` 可填站內 `/assets/...` 路徑或外部 `https://` 網址，`alt` 為圖片替代文字，`caption`（選填）顯示於封面下方，`fit`（選填，預設 `"cover"` 填滿，論文架構圖或白底圖表可改 `"contain"` 完整顯示不裁切）；省略 `cover` 時會顯示預設幾何示意圖。依研究章程，加入前先核對成果歸屬與公開權限。
+3. 欄位約定：`date` 用 `YYYY-MM-DD`；`kind` 是短標籤，例如 `Paper`、`Code`、`Docs`；`title` 與 `summary` 用英文；`url` 連到這則成果的論文、儲存庫或文件頁（外部 `https://` 或站內 `/` 開頭路徑）。`cover` 選填：`src` 可填站內 `/assets/...` 路徑或外部 `https://` 網址，`alt` 為圖片替代文字，`caption`（選填）顯示於封面下方，`fit`（選填，預設 `"cover"` 填滿，論文架構圖或白底圖表可改 `"contain"` 完整顯示不裁切）；省略 `cover` 時會顯示預設幾何示意圖。依研究章程，加入前先核對成果歸屬與公開權限。
 4. 記錄按日期新到舊排序，最新一筆顯示為主打。欄位缺漏、格式錯誤或站內 `cover.src` 找不到檔案都會在建置時報錯；先跑 `npm run build` 驗證，預覽時開 `/` 檢查畫面。
 
 ## 修改已有 Notebook 的案例

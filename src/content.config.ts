@@ -26,7 +26,7 @@ const modelMetaSchema = z.object({
 
 // Product pages and selected worked examples can introduce their research visually.
 // Catalog-wide requirements for products (including
-// valid memberships, collection-specific metadata, and an in-page tutorial)
+// valid memberships, collection-specific metadata, and an in-page walkthrough)
 // are checked before each build by scripts/check-catalog.mjs.
 export const collections = {
   i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
