@@ -1,0 +1,2 @@
+dataset,train,test,d,setting,rmse_original,rmse_distilled,rmse_kumo
+concrete,927,103,8,3,5.8307289561123765,5.819734152238954,4.598585082554113

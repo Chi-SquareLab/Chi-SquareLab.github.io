@@ -1,0 +1,119 @@
+---
+title: Approximating Functions from Noisy Data
+description: See which methods recover jumps, narrow peaks, and fast waves from noisy observations.
+collections: [heuristic-properties]
+maintainer: Chi-SquareLab
+source: /research/heuristic-properties/approximation/l2-summary.csv
+sourceLabel: Download benchmark summary
+status: Preview
+---
+
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
+
+- **Data:** $y_i=f(x_i)+\varepsilon_i$ at equally spaced points $x_i\in[0,1]$. We use clean, Gaussian, and Cauchy observations.
+- **Question:** Can the model recover the clean curve?
+- **Baselines:** Kernel ridge (KRR), boosted trees (LightGBM), splines (MARS), and wavelets (SureShrink), compared with Kumo Large.
+
+## The targets
+
+<ResearchFigure zoom path="/research/heuristic-properties/approximation/benchmarks" height={538} alt="Clean target curves: HeaviSine, Bumps, and Doppler.">
+  <strong>Figure 1.</strong> HeaviSine has jumps, Bumps has narrow peaks, and Doppler has fast waves on the left.
+</ResearchFigure>
+
+## Fits at 1,000 rows
+
+Gray dots are observations. The dashed line is the true curve.
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/approximation"
+  controls={[
+    { label: "Training noise", options: [{ value: "noiseless", label: "No noise" }, { value: "gaussian", label: "Gaussian" }, { value: "cauchy", label: "Cauchy" }] },
+    { label: "Target function", options: [{ value: "heavisine", label: "HeaviSine" }, { value: "bumps", label: "Bumps" }, { value: "doppler", label: "Doppler" }] },
+  ]}
+  views={{
+    "noiseless/heavisine": {
+      file: "noiseless-heavisine", height: 497,
+      alt: "Five fits to HeaviSine with no noise.",
+      caption: "Figure 2. HeaviSine: Which fits keep both jumps sharp?",
+    },
+    "noiseless/bumps": {
+      file: "noiseless-bumps", height: 497,
+      alt: "Five fits to Bumps with no noise.",
+      caption: "Figure 3. Bumps: Compare peak heights and widths.",
+    },
+    "noiseless/doppler": {
+      file: "noiseless-doppler", height: 497,
+      alt: "Five fits to Doppler with no noise.",
+      caption: "Figure 4. Doppler: Look for missed cycles near the left edge.",
+    },
+    "gaussian/heavisine": {
+      file: "gaussian-heavisine", height: 497,
+      alt: "Five HeaviSine fits with Gaussian noise.",
+      caption: "Figure 5. HeaviSine: Look for smooth waves without losing the jumps.",
+    },
+    "gaussian/bumps": {
+      file: "gaussian-bumps", height: 497,
+      alt: "Five Bumps fits with Gaussian noise.",
+      caption: "Figure 6. Bumps: Compare recovered peaks with wiggles between them.",
+    },
+    "gaussian/doppler": {
+      file: "gaussian-doppler", height: 497,
+      alt: "Five Doppler fits with Gaussian noise.",
+      caption: "Figure 7. Doppler: Compare the tight waves on the left with the broader waves on the right.",
+    },
+    "cauchy/heavisine": {
+      file: "cauchy-heavisine", height: 497,
+      alt: "Five HeaviSine fits with Cauchy noise.",
+      caption: "Figure 8. HeaviSine: Which fits avoid extra spikes?",
+    },
+    "cauchy/bumps": {
+      file: "cauchy-bumps", height: 497,
+      alt: "Five Bumps fits with Cauchy noise.",
+      caption: "Figure 9. Bumps: Check whether fitted spikes line up with real peaks.",
+    },
+    "cauchy/doppler": {
+      file: "cauchy-doppler", height: 497,
+      alt: "Five Doppler fits with Cauchy noise.",
+      caption: "Figure 10. Doppler: Look for large swings that interrupt the wave.",
+    },
+  }}
+/>
+
+## Error as sample size grows
+
+The $L^2$ error measures the gap across the whole curve:
+
+$$
+\|\hat f-f\|_{L^2}=\sqrt{\int_0^1 \bigl(\hat f(x)-f(x)\bigr)^2\,dx}.
+$$
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/approximation"
+  controls={[
+    { label: "Training noise", options: [{ value: "noiseless", label: "No noise" }, { value: "gaussian", label: "Gaussian" }, { value: "cauchy", label: "Cauchy" }] },
+  ]}
+  views={{
+    "noiseless": {
+      file: "noiseless-l2", height: 656,
+      alt: "Function error curves without noise.",
+      caption: "Figure 11. No noise: At 5,000 rows, SureShrink leads on Bumps and Doppler. Kumo leads on HeaviSine.",
+    },
+    "gaussian": {
+      file: "gaussian-l2", height: 656,
+      alt: "Function error curves with Gaussian noise.",
+      caption: "Figure 12. Gaussian: Kumo has the lowest median error at every size tested.",
+    },
+    "cauchy": {
+      file: "cauchy-l2", height: 656,
+      alt: "Function error curves with Cauchy noise.",
+      caption: "Figure 13. Cauchy: Kumo also has the lowest median error across this grid.",
+    },
+  }}
+/>
+
+## Walkthrough
+
+In the [saved results](/research/heuristic-properties/approximation/l2-summary.csv), filter to Bumps at 5,000 rows. Compare the rankings with and without noise.
+
+[Next: checking whether the fitted slopes are right](/products/function-slope-recovery/).

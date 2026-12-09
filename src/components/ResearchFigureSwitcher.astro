@@ -1,0 +1,96 @@
+---
+interface View {
+  file: string;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
+interface Props {
+  base: string;
+  controls: { label: string; options: { value: string; label: string }[] }[];
+  views: Record<string, View>;
+}
+
+const { base, controls, views } = Astro.props;
+const defaultView = views[controls.map(({ options }) => options[0].value).join('/')];
+const defaultPath = `${base}/${defaultView.file}`;
+---
+
+<research-figure-switcher data-base={base} data-views={JSON.stringify(views)}>
+  <figure>
+    <div class="figure-controls not-content" role="group" aria-label="Choose an experiment figure" hidden>
+      {controls.map(({ label, options }) => (
+        <label>
+          <span>{label}</span>
+          <select data-choice aria-label={label}>
+            {options.map(option => <option value={option.value}>{option.label}</option>)}
+          </select>
+        </label>
+      ))}
+    </div>
+    <a href={`${defaultPath}.webp`} data-full-image target="_blank" rel="noopener">
+      <img src={`${defaultPath}.webp`} alt={defaultView.alt} width="1920" height={defaultView.height} loading="lazy" decoding="async" />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+    <figcaption>
+      <span data-caption aria-live="polite">{defaultView.caption}</span>{' '}
+      <a href={`${defaultPath}.pdf`} data-pdf>Full-size PDF</a>
+    </figcaption>
+  </figure>
+  <noscript>
+    <details>
+      <summary>Browse the figures as PDFs</summary>
+      <ul>
+        {Object.values(views).map(view => <li><a href={`${base}/${view.file}.pdf`}>{view.alt}</a></li>)}
+      </ul>
+    </details>
+  </noscript>
+</research-figure-switcher>
+
+<script>
+  class ResearchFigureSwitcher extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('.figure-controls');
+      const choices = this.querySelectorAll<HTMLSelectElement>('select[data-choice]');
+      const image = this.querySelector('img');
+      const fullImage = this.querySelector<HTMLAnchorElement>('[data-full-image]');
+      const pdf = this.querySelector<HTMLAnchorElement>('[data-pdf]');
+      const caption = this.querySelector('[data-caption]');
+      const { base, views: serialized } = this.dataset;
+      if (!controls || !image || !fullImage || !pdf || !caption || !base || !serialized) return;
+      const views = JSON.parse(serialized) as Record<string, { file: string; height: number; alt: string; caption: string }>;
+
+      const update = () => {
+        const key = Array.from(choices, ({ value }) => value).join('/');
+        const view = views[key];
+        if (!view) return;
+        const path = `${base}/${view.file}`;
+        image.height = view.height;
+        image.alt = view.alt;
+        image.src = `${path}.webp`;
+        fullImage.href = `${path}.webp`;
+        pdf.href = `${path}.pdf`;
+        caption.textContent = view.caption;
+      };
+
+      this.onchange = update;
+      update();
+      controls.hidden = false;
+    }
+  }
+
+  if (!customElements.get('research-figure-switcher')) {
+    customElements.define('research-figure-switcher', ResearchFigureSwitcher);
+  }
+</script>
+
+<style>
+  research-figure-switcher { display: block; }
+  figure { margin-inline: 0; }
+  .figure-controls:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .8rem; }
+  .figure-controls label { flex: 1 1 9.5rem; color: var(--tabula-ink); font-size: .875rem; font-weight: 650; }
+  .figure-controls select { display: block; width: 100%; min-height: 2.5rem; margin-top: .2rem; padding: .25rem .5rem; border: 1px solid var(--tabula-line-strong); border-radius: .35rem; background: var(--tabula-surface); color: inherit; font: inherit; font-weight: 400; }
+  img { display: block; width: 100%; height: auto; background: white; }
+  a[data-full-image] { display: block; }
+</style>

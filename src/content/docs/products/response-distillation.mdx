@@ -1,0 +1,85 @@
+---
+title: Response Distillation
+description: Replace training labels with predictions from a frozen tabular model, then refit a regression or classification model.
+collections: [tasks]
+showcase:
+  kind: tool
+  eyebrow: Response distillation
+  input:
+    title: Labeled training rows
+    formula: '(X_i,Y_i)'
+  method:
+    title: Replace labels with Kumo predictions
+    formula: 'Y_i\to\hat Y_i^{\mathrm{Kumo}}'
+  output:
+    title: Refit the same student model
+    formula: '\hat f_{\mathrm{distill}}'
+maintainer: Tabula documentation
+source: '#results'
+sourceLabel: View experiment results
+resources:
+  - label: Download study report
+    href: /products/response-distillation/downloads/report.md
+status: Preview
+---
+
+import DistillationFigures from '../../../components/DistillationFigures.astro';
+
+**Question:** If a frozen model replaces the training labels, does the student estimate coefficients or predict new outcomes more accurately?
+
+The median paired change in coefficient norm was negative in **all 60 synthetic settings**. With nonzero signals, coefficient error fell in **97.9%** of Cauchy runs and **49.8%** of Gaussian runs. In the three real cases, distillation lowered test RMSE by **11.1%** on College and changed the student’s scores little on Concrete and Ionosphere.
+
+## Results
+
+### Synthetic: Shrinkage and accuracy
+
+The simulations use $Y_i=X_i^\top\beta^*+\varepsilon_i$, with Gaussian or Cauchy noise, 1 or 10 features, and 200 to 1,000 training rows. Test outcomes are noise-free. Results cover 11,750 of 12,000 planned repetitions; 58 of 60 settings reached 200 repetitions.
+
+Switch the noise and metric below. Rows show feature count; columns show negative, zero, and positive true coefficients. Lines show medians and shading shows the middle half of runs.
+
+<DistillationFigures />
+
+| Noise | Signal | Smaller coefficient norm | Smaller coefficient error | Median relative norm change |
+| --- | --- | ---: | ---: | ---: |
+| Gaussian | Nonzero | 87.5% | 49.8% | −0.30% |
+| Cauchy | Nonzero | 78.3% | 97.9% | −30.9% |
+| Gaussian | Zero | 96.5% | 96.5% | — |
+| Cauchy | Zero | 99.4% | 99.4% | — |
+
+Each percentage compares the two fits within the same saved run. For prediction, distilled OLS had lower **median test RMSE** than ordinary OLS in **20/30 Gaussian settings** and **30/30 Cauchy settings**. It beat direct Kumo on that metric in all 30 settings under each noise type.
+
+### Real data: Three prediction tasks
+
+We use OLS for [college application counts](https://search.r-project.org/CRAN/refmans/ISLR/html/College.html), 3-nearest-neighbor regression for [concrete strength](https://doi.org/10.24432/C5PK67), and penalized logistic regression for [Ionosphere radar echoes](https://doi.org/10.24432/C5W01B).
+
+| Dataset · student | Metric | Original | Distilled | Direct Kumo Large |
+| --- | --- | ---: | ---: | ---: |
+| College · OLS | Test RMSE (applications) | 1,274.421 | 1,132.392 | **857.771** |
+| College · OLS | Coefficient norm divided by $d$ | 90.785 | 90.981 | — |
+| Concrete · k-NN | Test RMSE (MPa) | 5.831 | 5.820 | **4.599** |
+| Ionosphere · Logistic | Test Brier score | 0.1594 | 0.1598 | **0.0725** |
+| Ionosphere · Logistic | Test accuracy | 75.0% | 75.0% | **91.7%** |
+
+Each dataset uses one fixed 90/10 split. College was selected from earlier linear cases and illustrates where distillation helped prediction even though the coefficient norm rose slightly. On Concrete, test RMSE barely changed; on Ionosphere, accuracy stayed the same and Brier score rose slightly. Direct Kumo scored best on each task.
+
+## Method
+
+All three methods see the same labeled training rows $\mathcal D=(X,Y)$:
+
+| Method | What it does |
+| --- | --- |
+| Original student | Fit the task’s model to the observed labels $Y$. |
+| Distilled student | Query frozen Kumo at the training inputs $X$ and refit the same model with its predictions. |
+| Direct Kumo Large | Query the same frozen model at the test inputs. |
+
+Both student fits use the same features and model settings. Kumo supplies the predicted median for regression and the positive-class probability for binary classification.
+
+## Data and downloads
+
+- Synthetic: [setting summaries](/products/response-distillation/downloads/results/synthetic/summary.csv) · [paired repetitions](/products/response-distillation/downloads/results/synthetic/repetitions.csv)
+- Real data: [benchmark scores](/products/response-distillation/downloads/results/real_benchmarks/summary.csv) · [evaluation protocol](/products/response-distillation/downloads/results/real_benchmarks/protocol.md)
+- [Study report](/products/response-distillation/downloads/report.md) · [Experiment protocol](/products/response-distillation/downloads/guide.md) · [Configuration](/products/response-distillation/downloads/config.yaml)
+
+## Walkthrough
+
+Compare **Parameter norm** and **Parameter error** with Gaussian noise. Then switch to Cauchy and repeat. In the paired CSV, `delta_norm < 0` means the coefficients shrank; `error_distill < error_ols` means they moved closer to the true coefficients. They need not happen together.

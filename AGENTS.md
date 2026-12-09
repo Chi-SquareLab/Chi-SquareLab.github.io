@@ -43,7 +43,7 @@
 
 **內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命及團隊區塊。`TeamSection.astro` 在使命後方顯示團隊名單（`/#team`），實驗室簡介仍留白。名單及所屬機構由委託提供，維護於 `src/data/team.ts`；名單標題為 Contributors，依姓氏排序並顯示學校全名。YAO Qiwei 的機構縮寫 LSE 依[校方資料](https://www.lse.ac.uk/people/qiwei-yao)核對。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示預留預覽。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
 
-文件 Overview 在 `src/content/docs/overview.mdx`（網址 `/overview/`）：依序介紹 TFM、能力、內嵌 Quickstart（Iris 例，摺疊區塊）、「Our products」目錄與 Next steps 卡片，使用 Starlight 原生目錄；其餘英文頁面同在 `src/content/docs/`。分組的 id 與英文標籤登記在 `src/data/collection-groups.json`（`models`、`tasks`、`applications`，標籤為 Models、Tools、Scientific Tasks）：Overview 目錄由它加上產品 frontmatter 產生，側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，再由 `src/components/Sidebar.astro` 填入產品。側欄頂層依序為 Overview、三個產品分組、Playground（`src/content/docs/playground.mdx`，網址 `/playground/`，以 `BatchErrorPlot` 提供獨立互動練習）與 External Links（`astro.config.mjs` 設定的外部連結，取自閱讀清單頁的資源）；Model architecture 與 Reading list 兩個內部參考頁不列於側欄，由頂部橫列的 Reference 與 Overview 的 Next steps 進入。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供 Overview 內嵌例與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖，`public/demos/` 存放可下載的教學腳本。
+文件 Overview 在 `src/content/docs/overview.mdx`（網址 `/overview/`）：依序介紹 TFM、能力、內嵌 Quickstart（Iris 例，摺疊區塊）、「Our products」目錄與 Next steps 卡片，使用 Starlight 原生目錄；其餘英文頁面同在 `src/content/docs/`。分組的 id 與英文標籤登記在 `src/data/collection-groups.json`（`models`、`tasks`、`applications`，標籤為 Models、Tools、Scientific Tasks）：Overview 目錄由它加上產品 frontmatter 產生，側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，再由 `src/components/Sidebar.astro` 填入產品。側欄頂層依序為 Overview、三個產品分組、Playground（`src/content/docs/playground.mdx`，網址 `/playground/`，以 `PretrainingPlayground` 比較不同預訓練資料的模型預測）與 External Links（`astro.config.mjs` 設定的外部連結，取自閱讀清單頁的資源）；Model architecture 與 Reading list 兩個內部參考頁不列於側欄，由頂部橫列的 Reference 與 Overview 的 Next steps 進入。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供 Overview 內嵌例與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖，`public/demos/` 存放可下載的教學腳本。
 
 **範例執行**：下載 Notebook 後在自己的 Python 環境執行。TabPFN 9.0.0 需要相應權重，首次使用請遵照上游的存取與授權程序。資料種子已固定；運算核心、套件與權重雜湊尚未全部固定，數值可能隨環境而異。
 
@@ -64,9 +64,9 @@
 
 **已確認的架構決策**：正式站採單一文件站，三個研究方向共用版型、元件與建置流程；教學頁與可下載 Notebook 共用範例來源。[內容架構](docs/architecture.md) 記錄內容歸屬與維護方式，[網站編輯指南](docs/code-map.md) 按編輯任務說明要改哪些檔案。第 6.2 節記錄現行 Astro 建置與預覽方式。
 
-**產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。分類僅供顯示：`src/data/collection-groups.json` 以有序 id/label 對登記 `models`、`tasks`、`applications` 三組，沒有分類頁面；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
+**產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。分類僅供顯示：`src/data/collection-groups.json` 登記 `models`、`heuristic-properties`、`tasks`、`applications` 四組及選填的子目錄，沒有分類頁面；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
 
-**工具與應用頁**：Tools、Scientific Tasks 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。各成果可在 MDX 的 `showcase` 指定工具流程或科學研究版型，兩者都可配圖。Batch Error 收錄在 Tools，Scientific Tasks 收錄 Typhoon Lab；`/examples/science/` 用既有模擬案例示範研究版型，不列為正式產品。跨組共用同一頁，模型產品保留模型卡。
+**工具與應用頁**：Tools、Scientific Tasks 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。各成果可在 MDX 的 `showcase` 指定工具流程或科學研究版型，兩者都可配圖。Tools 收錄 CATE，Scientific Tasks 收錄 Typhoon Lab；`/examples/science/` 用既有模擬案例示範研究版型，不列為正式產品。跨組共用同一頁，模型產品保留模型卡。
 
 **側欄定位**：進入產品頁時展開並標示該產品所在的頂層分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口，值是分組 id（例如 `?group=tasks`），不是顯示標籤；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
 

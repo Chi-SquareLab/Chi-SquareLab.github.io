@@ -1,0 +1,6 @@
+task,dataset,student,train_n,test_n,d,metric,original_student,distilled_student,direct_kumo_large
+Linear regression,ISLR College,OLS,699,78,43,Coefficient norm / d,90.78515808350042,90.98065032035879,
+Linear regression,ISLR College,OLS,699,78,43,RMSE (applications),1274.4205651011746,1132.3918247869362,857.770993836224
+Nonparametric regression,UCI Concrete,k-NN,927,103,8,RMSE (MPa),5.8307289561123765,5.819734152238954,4.598585082554113
+Binary classification,UCI Ionosphere,Logistic,315,36,33,Brier score,0.15944857328239842,0.159788213655075,0.07253601818298218
+Binary classification,UCI Ionosphere,Logistic,315,36,33,Accuracy,0.75,0.75,0.9166666666666666

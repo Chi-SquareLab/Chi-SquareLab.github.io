@@ -1,0 +1,34 @@
+---
+interface Props {
+  path: string;
+  alt: string;
+  height: number;
+  zoom?: boolean;
+}
+
+const { path, alt, height, zoom = false } = Astro.props;
+const image = { src: `${path}.webp`, alt, width: 1920, height, loading: 'lazy', decoding: 'async' } as const;
+---
+
+<figure>
+  {zoom ? (
+    <a href={image.src} target="_blank" rel="noopener">
+      <img {...image} />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : <img {...image} />}
+  <figcaption><slot /> <a href={`${path}.pdf`}>Full-size PDF</a></figcaption>
+</figure>
+
+<style>
+  figure {
+    margin-inline: 0;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: white;
+  }
+</style>

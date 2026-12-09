@@ -1,0 +1,82 @@
+---
+title: Recovering Conditional Distributions
+description: See whether a model can predict the shape of an outcome, not just one value.
+collections: [heuristic-properties]
+maintainer: Chi-SquareLab
+source: /research/heuristic-properties/distribution/wasserstein-risks.csv
+sourceLabel: Download per-run distances
+status: Preview
+---
+
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
+
+- **Data:** $Y=X^\top\beta+\varepsilon$, with Gaussian, two-peaked, Cauchy, exponential, or uniform noise.
+- **Question:** Can the model recover the full outcome distribution for a given input?
+- **Baselines:** Gaussian linear regression (GLR) and quantile regression (QR), compared with Kumo Large.
+
+## 1. Gaussian noise
+
+At input $x$, the target is $F_x(y)=\Pr(Y\le y\mid X=x)$. At quantile level $u$, compare:
+
+$$
+\text{Quantile gap}=\bigl|\hat Q_x(u)-Q_x(u)\bigr|.
+$$
+
+<ResearchFigure zoom path="/research/heuristic-properties/distribution/gaussian-convergence" height={689} alt="Distribution error for three methods under Gaussian noise.">
+  <strong>Figure 1.</strong> When the noise really is Gaussian, GLR has the lowest error at 5,000 rows.
+</ResearchFigure>
+
+## 2. What if the noise isn’t Gaussian?
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/distribution"
+  controls={[
+    { label: "View", options: [{ value: "density", label: "Fitted densities" }, { value: "error", label: "Error by sample size" }] },
+  ]}
+  views={{
+    "density": {
+      file: "independent-densities", height: 540,
+      alt: "True and fitted densities for four non-Gaussian noise shapes.",
+      caption: "Figure 2. Look for the mixture’s two peaks, the exponential’s long right tail, and the uniform’s flat top.",
+    },
+    "error": {
+      file: "independent-curves", height: 585,
+      alt: "Distribution error by sample size for four independent noise shapes.",
+      caption: "Figure 3. At 5,000 rows, Kumo leads on mixture, exponential, and uniform noise; QR leads on Cauchy.",
+    },
+  }}
+/>
+
+## 3. What if the noise changes with the input?
+
+$$
+\varepsilon=
+\begin{cases}
+\varepsilon_-,& X_1<0,\\
+\varepsilon_+,& X_1\ge 0.
+\end{cases}
+$$
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/distribution"
+  controls={[
+    { label: "View", options: [{ value: "density", label: "Fitted densities" }, { value: "error", label: "Error by sample size" }] },
+  ]}
+  views={{
+    "density": {
+      file: "conditional-densities", height: 683,
+      alt: "True and fitted densities on either side of the switch in noise shape.",
+      caption: "Figure 4. Read down each column: the noise switches when the first feature changes sign.",
+    },
+    "error": {
+      file: "wasserstein-curves", height: 1133,
+      alt: "Distribution error by sample size for six noise pairs.",
+      caption: "Figure 5. At 5,000 rows, Kumo leads in the three pairs without Cauchy; QR leads in the other three.",
+    },
+  }}
+/>
+
+## Walkthrough
+
+In the [per-run CSV](/research/heuristic-properties/distribution/wasserstein-risks.csv), filter to task 2B and 5,000 rows. Average the scores by noise pair and method. Lower is better.

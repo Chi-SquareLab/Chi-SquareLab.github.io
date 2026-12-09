@@ -12,12 +12,22 @@ const docs = join(root, 'src/content/docs');
 const ids = (folder) => readdirSync(join(docs, folder))
   .filter((file) => file.endsWith('.mdx')).map((file) => file.slice(0, -4));
 const categories = new Set();
-for (const { id, label } of groups) {
+const sectionOwners = new Map();
+for (const { id, label, sections = [] } of groups) {
   if (typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id) || categories.has(id)) {
     throw new Error(`Invalid or duplicate collection group ID: ${id}`);
   }
   if (typeof label !== 'string' || !label.trim()) throw new Error(`Missing display label for ${id}`);
   categories.add(id);
+  for (const section of sections) {
+    if (!/^[a-z][a-z0-9-]*$/.test(section.id ?? '') || sectionOwners.has(section.id)) {
+      throw new Error(`Invalid or duplicate collection section ID: ${section.id}`);
+    }
+    if (typeof section.label !== 'string' || !section.label.trim()) {
+      throw new Error(`Missing display label for ${section.id}`);
+    }
+    sectionOwners.set(section.id, id);
+  }
 }
 const records = ids('products');
 const parser = unified().use(remarkParse);
@@ -62,6 +72,10 @@ for (const id of records) {
   require(Array.isArray(meta.collections) && meta.collections.length, 'select at least one collection');
   require(meta.collections.every(c => categories.has(c)), 'unknown collection ID');
   require(new Set(meta.collections).size === meta.collections.length, 'duplicate collection ID');
+  if (meta.collectionSection !== undefined) {
+    require(meta.collections.includes(sectionOwners.get(meta.collectionSection)),
+      'collectionSection must belong to a collection listed on this page');
+  }
 
   if (meta.source.startsWith('/')) {
     const publicDir = resolve(root, 'public');

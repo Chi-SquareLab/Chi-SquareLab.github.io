@@ -1,0 +1,2 @@
+n,d,beta,noise,n_test,rep,norm_ols,norm_distill,delta_norm,shrink,rmse_ols,rmse_distill,rmse_kumo
+397,64,0,observed,45,1,14.608266985364653,4.275977127439628,-10.332289857925025,True,58.24077964261249,58.90202812994897,58.97847439728542

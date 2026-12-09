@@ -7,7 +7,7 @@ const nonEmpty = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
 
 const sectionFragment = z.string().regex(/^#[a-z0-9]+(?:-[a-z0-9]+)*$/);
-const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty, formula: nonEmpty.optional() });
+const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty.optional(), formula: nonEmpty.optional() });
 const showcaseContent = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('tool'), eyebrow: nonEmpty.optional(), badge: nonEmpty.optional(),
@@ -38,6 +38,7 @@ export const collections = {
           figure: z.object({ src: image(), alt: nonEmpty, caption: nonEmpty }).optional(),
         })).optional(),
         collections: z.array(z.string()).optional(),
+        collectionSection: nonEmpty.optional(),
         delivery: z.array(z.string()).optional(),
         maintainer: z.string().optional(),
         source: z.string().optional(),

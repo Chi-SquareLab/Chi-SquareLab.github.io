@@ -1,0 +1,90 @@
+---
+title: How Point Predictions Converge
+description: See how more training data changes a point prediction.
+collections: [heuristic-properties]
+maintainer: Chi-SquareLab
+source: /research/heuristic-properties/convergence/exponents.csv
+sourceLabel: Download fitted rates
+status: Preview
+---
+
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
+
+- **Data:** A linear signal $Y=X^\top\beta+\varepsilon$ with Gaussian, Student’s t, or Cauchy noise.
+- **Question:** Do more training rows bring predictions closer to the true signal $f(x)=x^\top\beta$?
+- **Baselines:** Ordinary least squares (OLS) and Huber regression, compared with Kumo Large.
+
+## Fitting a straight line
+
+<ResearchFigure zoom path="/research/heuristic-properties/convergence/function-estimation" height={1509} alt="Fitted lines by estimator and noise type.">
+  <strong>Figure 1.</strong> One example with 500, 1,000, and 1,500 rows. Under Cauchy noise, the OLS fits can swing widely.
+</ResearchFigure>
+
+## Error as sample size grows
+
+On $m$ test inputs, compare predictions with the clean signal:
+
+$$
+\mathrm{MSE} = \frac{1}{m}\sum_{j=1}^{m}\bigl(\hat y_j-f(x_j)\bigr)^2.
+$$
+
+Lines show the median MSE; shading shows the middle half of runs.
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/convergence"
+  controls={[
+    { label: "Training noise", options: [{ value: "gaussian", label: "Gaussian" }, { value: "student-t", label: "Student’s t" }, { value: "cauchy", label: "Cauchy" }] },
+  ]}
+  views={{
+    "gaussian": {
+      file: "gaussian-mse", height: 779,
+      alt: "Median prediction error under Gaussian noise.",
+      caption: "Figure 2. Gaussian: Errors fall for all three methods.",
+    },
+    "student-t": {
+      file: "student-t-mse", height: 779,
+      alt: "Median prediction error under Student’s t noise.",
+      caption: "Figure 3. Student’s t: Huber leads; Kumo beats OLS at five and ten features.",
+    },
+    "cauchy": {
+      file: "cauchy-mse", height: 779,
+      alt: "Median prediction error under Cauchy noise.",
+      caption: "Figure 4. Cauchy: Huber keeps improving. OLS makes little progress at five and ten features.",
+    },
+  }}
+/>
+
+## Repeated predictions for one query
+
+Keep the query $x_0$ fixed at $f(x_0)=1$. Redraw the training noise and compare the resulting $\hat f(x_0)$ values.
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/convergence"
+  controls={[
+    { label: "Training noise", options: [{ value: "gaussian", label: "Gaussian" }, { value: "student-t", label: "Student’s t" }, { value: "cauchy", label: "Cauchy" }] },
+  ]}
+  views={{
+    "gaussian": {
+      file: "gaussian-sampling", height: 1034,
+      alt: "Repeated predictions for one query under Gaussian noise.",
+      caption: "Figure 5. Gaussian: Predictions cluster more tightly as sample size grows.",
+    },
+    "student-t": {
+      file: "student-t-sampling", height: 1034,
+      alt: "Repeated predictions for one query under Student’s t noise.",
+      caption: "Figure 6. Student’s t: Huber centers near 1; Kumo stays slightly above.",
+    },
+    "cauchy": {
+      file: "cauchy-sampling", height: 1034,
+      alt: "Repeated predictions for one query under Cauchy noise.",
+      caption: "Figure 7. Cauchy: Huber centers near 1. Kumo’s median still sits at 1.73 in a separate 25,000-row run.",
+    },
+  }}
+/>
+
+## Walkthrough
+
+Use the [MSE summary](/research/heuristic-properties/convergence/mse-summary.csv) to compare methods at five features. The [large-sample table](/research/heuristic-properties/convergence/cauchy-large-n.csv) gives the Cauchy results up to 25,000 rows.
+
+[Next: predicting a whole distribution](/products/conditional-distribution-recovery/).

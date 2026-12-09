@@ -24,7 +24,8 @@ const badge = content.kind === 'tool' ? content.badge ?? exampleLabel : exampleL
       {steps.map(({ label, title, detail, formula, icon }) => (
         <li>
           <div class="stage"><span aria-hidden="true"><Icon name={icon} size="1.15rem" /></span>{label}</div>
-          <strong>{title}</strong><p>{detail}</p>
+          <strong>{title}</strong>
+          {detail && <p>{detail}</p>}
           {formula && <p set:html={katex.renderToString(formula)} />}
         </li>
       ))}

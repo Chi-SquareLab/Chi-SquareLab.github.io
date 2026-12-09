@@ -1,0 +1,86 @@
+---
+title: Zero-Inflated Outcomes
+description: Predict whether a result is positive, or how large it is, when many observations are zero.
+collections: [tasks]
+showcase:
+  kind: tool
+  eyebrow: Effort-aware prediction
+  input:
+    title: Observations
+    formula: '(X_i, m_i, Y_i)'
+  method:
+    title: Model detection and size
+  output:
+    title: Chance of success and predicted fraction
+    formula: '\hat\pi_i,\;\hat Y_i'
+maintainer: Tabula documentation
+source: '#results'
+sourceLabel: View benchmark results
+status: Preview
+---
+
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+
+- **Data:** Features $X_i$, number of trials $m_i$, and fraction of successes $Y_i$.
+- **Question:** Does a zero mean success was impossible, or did we just observe too few trials?
+
+If $S$ is the region where success is possible and $p_i$ is the per-trial success probability there, then
+
+$$
+\begin{aligned}
+\pi_i&=\Pr(Y_i>0\mid X_i,m_i)=\mathbf{1}_S(X_i)\,r_i,\\
+r_i&=1-(1-p_i)^{m_i}.
+\end{aligned}
+$$
+
+**Two ways to use this idea.** For detection, compare predictions at the observed trial count and at a large reference count to adjust for missed detections. For the fraction, a two-part model predicts a zero when $\hat\pi_i\le 0.5$ and otherwise uses the predicted distribution of positive fractions.
+
+## Baselines and benchmarks
+
+| Type | Name | What it covers |
+| --- | --- | --- |
+| Baseline | Direct TFM | TabICL, TabPFN, LimiX, and Kumo predict directly from features and trial count. |
+| Baseline | Zero-inflated and hurdle models | Model extra zeros or split the zero and positive outcomes. |
+| Benchmark | Simulated data | The region where success is possible is known. |
+| Benchmark | Eight biological datasets | Compare held-out detection and proportion errors. |
+
+## Results
+
+### Synthetic data: A boundary we can check
+
+The slide experiment uses 5,000 observations and the same five folds for both models. Weighted AUC measures how well a score ranks positive outcomes above zeros.
+
+| Positivity score | TabICL | Kumo |
+| --- | ---: | ---: |
+| Direct classifier | 0.9909 | 0.9909 |
+| Support score alone | 0.9878 | 0.9854 |
+| Corrected support score | 0.9977 | **0.9990** |
+| Joint classifier | **0.9981** | 0.9987 |
+| Oracle (known probabilities) | 0.9993 | 0.9993 |
+
+<ResearchFigure path="/products/zero-inflated-outcomes/downloads/synthetic-support" height={762} alt="Observed positives and zeros across two synthetic features, next to a TabICL map and the true support boundary.">
+  <strong>Figure 1.</strong> Blue crosses appear inside and outside the true boundary. The TabICL map estimates where success is possible.
+</ResearchFigure>
+
+### Loggerhead nests: What does zero hatching mean?
+
+On Ossabaw Island, Georgia, 28% of 164 complete nests had no hatchlings. The inputs are nest temperature, elevation, and clutch size.
+
+<ResearchFigure path="/products/zero-inflated-outcomes/downloads/turtle-nests" height={747} alt="Observed hatching outcomes by temperature and elevation, with a prediction map at a fixed clutch size of 113 eggs.">
+  <strong>Figure 2.</strong> The right panel shows the chance of at least one hatchling for a 113-egg nest. The dashed line marks 50%. Data: Carroll et al. (2022).
+</ResearchFigure>
+
+### Where the correction helps
+
+Across eight biological datasets, the best direct TFM and the best zero-aware model split the detection Brier comparison **4–4**. For the fraction, the two-part median wins **12 of 24** same-model comparisons after excluding two plant datasets where it always predicts zero. None of the testable MAE gains survives adjustment for multiple comparisons.
+
+| Saved results | What to look for |
+| --- | --- |
+| [Biological benchmarks](/products/zero-inflated-outcomes/downloads/biological-benchmarks.csv) | Direct vs. zero-aware models on detection and proportion metrics. |
+| [Proportion MAE](/products/zero-inflated-outcomes/downloads/proportion-mae.csv) | Direct and two-part predictions with the same backbone. |
+| [Detection AUC](/products/zero-inflated-outcomes/downloads/detection-auc.csv) | Direct prediction leads in 10 of 18 comparisons; the adjustment sometimes helps. |
+| [Effort extrapolation](/products/zero-inflated-outcomes/downloads/effort-extrapolation.csv) | Asking the model about more trials does not reliably improve the estimate of where success is possible. |
+
+## Walkthrough
+
+Open the [proportion MAE table](/products/zero-inflated-outcomes/downloads/proportion-mae.csv). Filter to `turtle` and compare `direct_med` with `mix_med` for each model. A negative `delta_mae` favors the two-part prediction. Figure 2 answers a different question: whether **any** egg hatches.

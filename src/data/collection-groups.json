@@ -1,5 +1,6 @@
 [
   { "id": "models", "label": "Models" },
+  { "id": "heuristic-properties", "label": "Properties" },
   { "id": "tasks", "label": "Tools" },
   { "id": "applications", "label": "Scientific Tasks" }
 ]

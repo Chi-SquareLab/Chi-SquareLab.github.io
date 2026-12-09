@@ -1,37 +1,28 @@
 ---
-// Keep the former column IDs so existing Overview bookmarks still reach the same column.
-const layers = [
-  {
-    id: 'tabula-directory-models',
-    title: 'Upstream',
-    label: 'Foundations & Theory',
-    description: 'Developing new TFM architectures, pretraining paradigms, and theoretical insights into in-context learning, inductive bias, and generalization.',
-  },
-  {
-    id: 'tabula-directory-tasks',
-    title: 'Midstream',
-    label: 'Advanced Applications',
-    description: 'Building capabilities not available out of the box—requiring fine-tuning, algorithmic adaptation, or further statistical computation (e.g., bias correction, domain transfer).',
-  },
-  {
-    id: 'tabula-directory-applications',
-    title: 'Downstream',
-    label: 'Direct Applications',
-    description: 'Deploying pretrained TFMs directly out of the box for standard classification, regression, and rapid scientific prototyping.',
-  },
-];
+import { getProductGroups } from '../data/product-groups';
+
+const groups = await getProductGroups();
 ---
 
 <div class="tabula-directory not-content">
-  {layers.map(({ id, title, label, description }) => (
-    <section class="tabula-directory__group" aria-labelledby={id}>
-      <h3 id={id}>{title}</h3>
-      <ul role="list">
-        <li>
-          <p class="tabula-directory__meta">{label}</p>
-          <p>{description}</p>
-        </li>
-      </ul>
+  {groups.map(({ id, label, branches, standalone }) => (
+    <section class="tabula-directory__group" aria-labelledby={`tabula-directory-${id}`}>
+      <h3 id={`tabula-directory-${id}`}>{label}</h3>
+      {[...branches, { id: '', label: '', products: standalone }]
+        .filter(({ products }) => products.length)
+        .map(({ id: sectionId, label: sectionLabel, products }) => (
+          <div class:list={{ 'tabula-directory__section': sectionId }}>
+            {sectionId && <h4 id={`tabula-directory-${sectionId}`}>{sectionLabel}</h4>}
+            <ul role="list">
+              {products.map(({ href, data }) => (
+                <li>
+                  <a href={href}>{data.title}</a>
+                  <p>{data.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
     </section>
   ))}
 </div>

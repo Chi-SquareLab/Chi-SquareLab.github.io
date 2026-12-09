@@ -59,16 +59,36 @@ function hasCurrentLink(entries: SidebarEntry[]): boolean {
             <SidebarRestorePoint />
             {group ? (
               <ul class="sidebar-branch product-links" role="list">
-                {group.products.map((product) => (
-                  <li>
-                    <a
-                      class="sidebar-link"
-                      href={product.href}
-                      data-current-product={product.id === currentId ? '' : undefined}
-                      aria-current={product.id === currentId && isCurrentGroup ? 'page' : undefined}
-                    >{product.data.title}</a>
-                  </li>
-                ))}
+                {[...group.branches, { id: '', label: '', products: group.standalone }]
+                  .filter(({ products }) => products.length)
+                  .map(({ id, label, products }) => {
+                    const Branch = id ? 'details' : 'div';
+                    const current = isCurrentGroup && products.some(product => product.id === currentId);
+                    return (
+                      <li>
+                        <Branch data-product-section={id || undefined} open={id && current ? true : undefined}>
+                          {id && (
+                            <summary class="section-label subsection-label">
+                              {label}
+                              <Icon name="right-caret" class="caret" size="1rem" />
+                            </summary>
+                          )}
+                          <ul class:list={['product-links', { 'sidebar-branch': id }]} role="list">
+                            {products.map(product => (
+                              <li>
+                                <a
+                                  class="sidebar-link"
+                                  href={product.href}
+                                  data-current-product={product.id === currentId ? '' : undefined}
+                                  aria-current={product.id === currentId && isCurrentGroup ? 'page' : undefined}
+                                >{product.data.title}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        </Branch>
+                      </li>
+                    );
+                  })}
               </ul>
             ) : (
               <div class="sidebar-branch">
@@ -93,6 +113,8 @@ function hasCurrentLink(entries: SidebarEntry[]): boolean {
     const group = groupOf(link);
     group.open = active;
     const label = group.querySelector('summary');
+    const branch = link.closest('[data-product-section]');
+    if (branch) branch.open = active;
     if (active) {
       label.setAttribute('aria-current', 'location');
       link.setAttribute('aria-current', 'page');
@@ -150,6 +172,11 @@ function hasCurrentLink(entries: SidebarEntry[]): boolean {
     color: var(--sl-color-white);
     font-size: var(--section-size);
     font-weight: 600;
+  }
+
+  .subsection-label {
+    font-size: var(--link-size);
+    margin-block-start: 0.2rem;
   }
 
   summary {

@@ -1,0 +1,58 @@
+---
+title: False Discovery Rate (FDR)
+description: See how TFM–BGM balances false discoveries and power when selecting variables.
+collections: [tasks]
+showcase:
+  kind: tool
+  eyebrow: Variable selection
+  input:
+    title: Features and response
+    formula: '(X_i,Y_i)'
+  method:
+    title: Select variables with TFM–BGM
+  output:
+    title: Selected features
+    formula: '\widehat{\mathcal S}'
+maintainer: Tabula documentation
+source: /products/false-discovery-rate/downloads/simulation-results.csv
+sourceLabel: Download simulation results
+status: Preview
+---
+
+import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
+
+**Question:** Which features still tell us about the response after accounting for the other features?
+
+## Results
+
+The target FDR is **10%**, shown by the dashed line. Switch views to see empirical FDR and power for all six methods.
+
+<ResearchFigureSwitcher
+  base="/products/false-discovery-rate/downloads/figures"
+  controls={[
+    { label: 'Simulation', options: [
+      { value: 'nonlinear-100', label: 'Nonlinear · 100 features' },
+      { value: 'linear-100', label: 'Linear · 100 features' },
+      { value: 'nonlinear-200', label: 'Nonlinear · 200 features' },
+    ] },
+  ]}
+  views={{
+    'nonlinear-100': { file: 'nonlinear-100', height: 1557, alt: 'FDR and power for six methods across five nonlinear settings with 100 features.', caption: 'TFM–BGM’s reported FDR is at or below 10% in all five settings shown here.' },
+    'linear-100': { file: 'linear-100', height: 1557, alt: 'FDR and power for six methods across two linear settings with 100 features.', caption: 'TFM–BGM has 11% empirical FDR in both linear settings.' },
+    'nonlinear-200': { file: 'nonlinear-200', height: 1557, alt: 'FDR and power for six methods across two nonlinear settings with 200 features.', caption: 'TFM–BGM has 14% empirical FDR for block Gaussian features and 13% for Student’s t features.' },
+  }}
+/>
+
+The table shows **empirical FDR / power** for three methods in the main simulation. Power is the share of true signals recovered.
+
+| Covariates | TFM–BGM | Knockoff-RF | MDS-Lasso |
+| --- | ---: | ---: | ---: |
+| Block Gaussian | 0.09 / 0.94 | 0.21 / 0.91 | 0.03 / 0.49 |
+| AR(1) Gaussian | 0.08 / 0.91 | 0.22 / 0.89 | 0.09 / 0.50 |
+| Student’s t | 0.09 / 0.58 | 0.77 / 0.96 | 0.15 / 0.20 |
+| Gaussian mixture | 0.06 / 0.34 | 0.42 / 0.03 | 0.42 / 0.32 |
+| Skewed lognormal | 0.10 / 0.76 | 0.20 / 0.95 | 0.07 / 0.97 |
+
+## Walkthrough
+
+In the table, check which methods meet the 10% target, then compare their power. The [CSV](/products/false-discovery-rate/downloads/simulation-results.csv) includes all six methods and nine settings.
