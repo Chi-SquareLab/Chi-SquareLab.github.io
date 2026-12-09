@@ -1,16 +1,52 @@
 ---
 title: Playground
-description: Change a prediction and see how it affects the error within and across experimental batches.
+description: Explore how pretraining data changes a model’s predictions.
 ---
 
-## Compare errors across batches
+import PretrainingPlayground from '../../components/PretrainingPlayground';
 
-Two experiments measure yield. Batch A has two observations and a mean absolute error of 1 percentage point. Batch B has just one observation: a measured yield of 7%.
+## Pretraining with Different Data
 
-Move the slider to make batch B’s prediction match its measurement. What happens to the overall error when the two batches each get an equal vote?
+**How much does the choice of pretraining data matter?** We start TabICLv2 from the same weights, keep the training budget fixed, and change only the kinds of functions it sees. After training, we give each model the same observations and compare its predictions.
 
-import BatchErrorPlot from '../../components/BatchErrorPlot';
+### Why these three families?
 
-<BatchErrorPlot client:visible />
+- **Polynomials**, $\sum_\alpha a_\alpha x^\alpha$: smooth trends and interactions.
+- **Step functions**, $\sum_j b_j\mathbf 1_{A_j}(x)$: flat regions and jumps.
+- **Fourier sums**, built from $\sin(\pi k^\top x)$ and $\cos(\pi k^\top x)$: waves at different frequencies.
 
-At a predicted yield of 7%, batch B’s error falls to zero. The average across batches is still 0.5 percentage points because batch A’s error stays at 1.
+On $\Omega=[-1,1]^d$, each family is dense in $L^2$ when its complexity can grow:
+
+$$
+\overline{\mathcal P}^{\,L^2}=\overline{\mathcal S}^{\,L^2}=\overline{\mathcal F}^{\,L^2}=L^2(\Omega).
+$$
+
+So all three can approximate the same functions in principle, even though the examples they generate for pretraining look quite different.
+
+### Try the trained models
+
+Start with the step function. Compare the step-function and polynomial models at 25 and 200 observations. Which one keeps the jumps sharp?
+
+<PretrainingPlayground client:visible />
+
+### What changed after training?
+
+Test MAE on 288 held-out tasks, 96 per family. Each model trained for 8,192 steps. Mixed draws from all three families, one per training task.
+
+| Test family | Polynomial | Step | Fourier | Mixed |
+| --- | ---: | ---: | ---: | ---: |
+| Polynomial | **0.0468** | 0.1657 | 0.1756 | 0.0679 |
+| Step | 0.4994 | **0.1344** | 0.3764 | 0.1551 |
+| Fourier | 0.6115 | 0.4809 | **0.3025** | 0.3428 |
+| Equal-weight average | 0.3859 | 0.2604 | 0.2848 | **0.1886** |
+
+Each specialist did best on its own family. Mixed had the lowest average error across families. Training Mixed for twice and three times as many steps reduced its average MAE to 0.1748 and 0.1640 on the same test tasks.
+
+<details>
+<summary>2D examples and notes</summary>
+
+[Polynomial](/playground/pretraining/polynomial_2d.webp) · [Step function](/playground/pretraining/simple_2d.webp) · [Fourier](/playground/pretraining/fourier_2d.webp)
+
+The original TabICLv2 is a separate reference in the explorer. The noise toggle uses one saved Gaussian draw, shared by both models.
+
+</details>

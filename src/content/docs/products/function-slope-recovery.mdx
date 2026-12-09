@@ -1,0 +1,88 @@
+---
+title: Recovering Slopes from Function Values
+description: A curve can look right and still miss its slopes.
+collections: [heuristic-properties]
+maintainer: Chi-SquareLab
+source: /research/heuristic-properties/smoothness/function-and-slope-summary.csv
+sourceLabel: Download function and slope errors
+status: Preview
+---
+
+import ResearchFigure from '../../../components/ResearchFigure.astro';
+import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
+
+- **Data:** Clean observations from Cusp, Weierstrass, and Weak Harmonic. Models see only function values.
+- **Question:** Does a good curve fit also get the slopes right?
+- **Baselines:** Kernel ridge, boosted trees, splines, and wavelets, compared with Kumo Large.
+
+## The targets
+
+<ResearchFigure zoom path="/research/heuristic-properties/smoothness/benchmarks" height={538} alt="Clean Cusp, Weierstrass, and Weak Harmonic curves.">
+  <strong>Figure 1.</strong> A sharp point, waves at several scales, and a small ripple on a large wave.
+</ResearchFigure>
+
+## Fits at 1,000 rows
+
+Top: fitted values $\hat f(x)$. Bottom: slopes estimated with the same step $h$ for truth and fit:
+
+$$
+D_h f(x)=\frac{f(x+h)-f(x-h)}{2h}.
+$$
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/smoothness"
+  controls={[
+    { label: "Target function", options: [{ value: "cusp", label: "Cusp" }, { value: "weierstrass", label: "Weierstrass" }, { value: "weak-harmonic", label: "Weak Harmonic" }] },
+  ]}
+  views={{
+    "cusp": {
+      file: "cusp", height: 821,
+      alt: "Cusp: fitted values above and slopes below.",
+      caption: "Figure 2. Cusp: Look for the sharp turn at the center.",
+    },
+    "weierstrass": {
+      file: "weierstrass", height: 821,
+      alt: "Weierstrass: fitted values above and slopes below.",
+      caption: "Figure 3. Weierstrass: The small waves are easier to spot in the slopes.",
+    },
+    "weak-harmonic": {
+      file: "weak-harmonic", height: 821,
+      alt: "Weak Harmonic: fitted values above and slopes below.",
+      caption: "Figure 4. Weak Harmonic: A small ripple can cause a large change in slope.",
+    },
+  }}
+/>
+
+## Error as sample size grows
+
+$$
+\begin{aligned}
+\text{Value error}&=\|\hat f-f\|_{L^2([0,1])},\\
+\text{Slope error}&=\|D_h\hat f-D_h f\|_{L^2([h,1-h])}.
+\end{aligned}
+$$
+
+<ResearchFigureSwitcher
+  base="/research/heuristic-properties/smoothness"
+  controls={[
+    { label: "Error metric", options: [{ value: "value", label: "Function values" }, { value: "slope", label: "Slopes" }] },
+  ]}
+  views={{
+    "value": {
+      file: "value-error", height: 656,
+      alt: "Error in function values across sample sizes.",
+      caption: "Figure 5. Values: Kumo’s curve error stays around 0.001.",
+    },
+    "slope": {
+      file: "slope-error", height: 656,
+      alt: "Error in estimated slopes across sample sizes.",
+      caption: "Figure 6. Slopes: On Weak Harmonic, Kumo’s slope error grows from about 0.22 to 0.37.",
+    },
+  }}
+/>
+
+## Walkthrough
+
+In the [saved results](/research/heuristic-properties/smoothness/function-and-slope-summary.csv), compare Kumo’s value and slope errors for Weak Harmonic at 1,000 and 5,000 rows.
+
+[Back to function approximation](/products/nonparametric-function-approximation/).

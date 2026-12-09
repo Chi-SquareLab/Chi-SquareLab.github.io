@@ -1,0 +1,2 @@
+dataset,train,test,d,setting,brier_original,brier_distilled,brier_kumo,accuracy_original,accuracy_distilled,accuracy_kumo
+ionosphere,315,36,33,0.01,0.15944857328239842,0.159788213655075,0.07253601818298218,0.75,0.75,0.9166666666666666

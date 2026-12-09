@@ -1,0 +1,71 @@
+---
+const root = '/products/response-distillation/downloads/figures/synthetic';
+const defaultFigure = `${root}/gaussian_parameter_norm`;
+const metrics = [
+  { id: 'parameter_norm', label: 'Parameter norm', description: 'The dashed line marks the norm of the true coefficients, divided by the number of features.' },
+  { id: 'parameter_error', label: 'Parameter error', description: 'Lower means the estimated coefficients are closer to the truth.' },
+  { id: 'rmse', label: 'Test RMSE', description: 'Lower means better prediction of the clean test outcomes. Direct Kumo appears only in this comparison.' },
+];
+---
+
+<figure data-distillation-figures data-root={root}>
+  <div class="figure-controls not-content" aria-label="Select an experiment figure" role="group">
+    <div>
+      <label for="distillation-noise">Training noise</label>
+      <select id="distillation-noise" data-noise>
+        <option value="gaussian">Gaussian</option>
+        <option value="cauchy">Cauchy</option>
+      </select>
+    </div>
+    <div>
+      <label for="distillation-metric">Metric</label>
+      <select id="distillation-metric" data-metric>
+        {metrics.map(({ id, label, description }) => <option value={id} data-description={description}>{label}</option>)}
+      </select>
+    </div>
+  </div>
+  <a href={`${defaultFigure}.webp`} data-full-image target="_blank" rel="noopener">
+    <img src={`${defaultFigure}.webp`} width="1920" height="1155" loading="lazy" decoding="async" alt="Gaussian noise: parameter norm across training sizes for one and ten features and three true signals." />
+    <span class="sr-only">Open full-size figure in a new tab</span>
+  </a>
+  <figcaption>
+    <span data-description aria-live="polite">Gaussian · Parameter norm. {metrics[0].description}</span>{' '}
+    <a href={`${defaultFigure}.pdf`} data-pdf>Full-size PDF</a>
+  </figcaption>
+</figure>
+
+<script>
+  for (const figure of document.querySelectorAll<HTMLElement>('[data-distillation-figures]')) {
+    const noise = figure.querySelector<HTMLSelectElement>('select[data-noise]');
+    const metric = figure.querySelector<HTMLSelectElement>('select[data-metric]');
+    const image = figure.querySelector('img');
+    const fullImage = figure.querySelector<HTMLAnchorElement>('[data-full-image]');
+    const pdf = figure.querySelector<HTMLAnchorElement>('[data-pdf]');
+    const caption = figure.querySelector('figcaption [data-description]');
+    if (!noise || !metric || !image || !fullImage || !pdf || !caption) continue;
+
+    const update = () => {
+      const root = `${figure.dataset.root}/${noise.value}_${metric.value}`;
+      const name = noise.selectedOptions[0].text;
+      const item = metric.selectedOptions[0];
+      image.src = `${root}.webp`;
+      image.alt = `${name} noise: ${item.text.toLowerCase()} across training sizes for one and ten features and three true signals.`;
+      fullImage.href = `${root}.webp`;
+      pdf.href = `${root}.pdf`;
+      caption.textContent = `${name} · ${item.text}. ${item.dataset.description ?? ''}`;
+    };
+    noise.addEventListener('change', update);
+    metric.addEventListener('change', update);
+    update();
+  }
+</script>
+
+<style>
+  figure { margin-inline: 0; }
+  .figure-controls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: .8rem; }
+  .figure-controls > div { flex: 1 1 9.5rem; }
+  .figure-controls label { display: block; margin-bottom: .2rem; color: var(--tabula-ink); font-size: .875rem; font-weight: 650; }
+  .figure-controls select { display: block; width: 100%; min-height: 2.5rem; padding: .25rem .5rem; border: 1px solid var(--tabula-line-strong); border-radius: .35rem; background: var(--tabula-surface); color: inherit; font: inherit; font-weight: 400; }
+  img { display: block; width: 100%; height: auto; background: white; }
+  a[data-full-image] { display: block; }
+</style>

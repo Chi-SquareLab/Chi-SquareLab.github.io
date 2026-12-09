@@ -131,7 +131,7 @@
 
 .tabula-directory {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 0.75rem 1rem;
 }
 
@@ -146,6 +146,19 @@
   font-size: 1.0625rem;
   font-weight: 680;
   line-height: 1.25;
+}
+
+.tabula-directory__section {
+  margin-block: 0.65rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--tabula-line);
+}
+
+.tabula-directory__section h4 {
+  margin-block-end: 0.25rem;
+  color: var(--tabula-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .tabula-directory__group ul,
@@ -169,16 +182,7 @@
   margin-block-start: 0.5rem;
 }
 
-.tabula-directory__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2rem 0.4rem;
-  margin-block: 0.25rem 0.2rem;
-  color: var(--tabula-technical);
-  font: 600 0.72rem / 1.4 var(--tabula-mono);
-}
-
-.tabula-directory__group p:not(.tabula-directory__meta) {
+.tabula-directory__group p {
   color: var(--tabula-muted);
   font-size: 0.875rem;
   line-height: 1.5;

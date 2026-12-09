@@ -1,0 +1,34 @@
+seed: 20261209
+sample_sizes: [200, 400, 600, 800, 1000]
+repetitions: 200
+synthetic:
+  dimensions: [1, 10]
+  coefficients: [-1, 0, 1]
+  noises: [gaussian, cauchy]
+  test_size: 1000
+real:
+  name: LARS Diabetes
+  dataset: data/lars-diabetes.tsv
+  url: https://web.stanford.edu/~hastie/Papers/LARS/diabetes.data
+  sha256: 4733febee697862c22139cdac87478a300ce0d101593deb07ed6c0f3328a99cd
+  format: lars_diabetes
+  feature_count: 64
+  response: Y
+  group_by_features: true
+  split_seed: 42
+  test_fraction: 0.10
+  sample_sizes: [397]
+  repetitions: 1
+kumo:
+  repo: nvidia/Kumo-Tabular
+  revision: 3c3e10bbdb590ace29e7026847f92db3c603096d
+  checkpoint: large/regressor.pt
+  sha256: 745e0e5d97e4256d8a24cb61c2eecbd1128da6c83938c196b7589ea6f62e7421
+  sdm_version: 0.2.1
+  num_estimators: 1
+  readout: q500
+kumo_classifier:
+  task: classification
+  checkpoint: large/classifier.pt
+  sha256: cc21484316949641cc3d65a7bb6c36cdea854cc569435755ff23b850018ec613
+  readout: "1"
