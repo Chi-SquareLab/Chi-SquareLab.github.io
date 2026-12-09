@@ -16,7 +16,9 @@ const roster: Contributor[] = [
   { surname: 'JIANG', givenName: 'Binyan', affiliation: 'PolyU' },
   { surname: 'TANG', givenName: 'Qiuhan', affiliation: 'PolyU' },
   { surname: 'TAO', givenName: 'Jiran', affiliation: 'PolyU' },
+  { surname: 'WANG', givenName: 'Chenyang', affiliation: 'PolyU' },
   { surname: 'WU', givenName: 'Yifan', affiliation: 'PolyU' },
+  { surname: 'YUAN', givenName: 'Panxu', affiliation: 'PolyU' },
   { surname: 'YAO', givenName: 'Qiwei', affiliation: 'LSE' },
 ];
 

@@ -84,6 +84,8 @@
 
 **用語調整（2026-12）**：歡迎頁進入文件區的入口（頂部導覽、首屏按鈕與頁腳）由 Tutorials 改為 Docs，首屏自述改為「Tabula is where we share our work on tabular foundation models」；`astro.config.mjs` 的網站描述與 Reading list、Overview Next steps 卡片的 evaluation guides 一併改為 evaluation references，站內不再以 guide 或 tutorial 自稱。產品頁的 `## Tutorial` 統一改為 `## Walkthrough`：`ProjectIntro.astro` 與 `ProductDetails.astro` 的按鈕及錨點改為 `#walkthrough`，`scripts/check-catalog.mjs` 依新標題檢查，產品範本同步；舊的 `#tutorial` 深連結不轉址，只會落在產品頁頂部。上文「Enter the tutorials」的敘述自此為歷史紀錄；外部網站專名（PyTorch Tutorials、TensorFlow Tutorials）與第 1 節對委託的記述維持原文。
 
+**首頁 GitHub 連結（2026-12）**：歡迎頁的 GitHub 連結（頂部導覽、首屏次要按鈕與頁腳，共用 `src/pages/index.astro` 的 `github` 常數）改指向 About-Us 倉庫 <https://github.com/Chi-SquareLab/About-Us>，不再連往組織頁 <https://github.com/Chi-SquareLab>；文案維持「GitHub ↗」與「Chi-SquareLab on GitHub」。上文「並連往 GitHub 組織頁」的敘述自此為歷史紀錄；第 4 節登記的對外組織頁網址不變。
+
 ## 9. 維護守則
 
 若首頁、文章、產品或 Notebook 的編輯位置改變，一併更新[網站編輯指南](docs/code-map.md)中的路徑與操作範例。舊首頁書籤的網址對照由 `src/navigation/legacy-bookmarks.ts` 維護；互動圖的專用樣式與元件並列。
