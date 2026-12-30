@@ -78,7 +78,7 @@ const single = group.products.length === 1;
   .single a { justify-content: flex-start; }
   .single p { max-width: 64ch; font-size: 1.1rem; color: var(--tabula-ink); }
   .single .scope { margin-top: 1rem; font-size: 1rem; color: var(--tabula-muted); }
-  .single img { aspect-ratio: 1.44; }
+  .single img, [data-module="models"] img { aspect-ratio: 1.44; }
   .single :global(.showcase) { margin: .25rem 0 0; }
   @container (min-width: 41rem) {
     ul:not(.single) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

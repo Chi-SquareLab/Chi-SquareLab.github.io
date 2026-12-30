@@ -54,6 +54,7 @@
 | 三個研究方向及入口 | 委託、`src/data/collection-groups.json`（models、tasks、applications；標籤 Models、Tools、Scientific Tasks） | observed：介面範圍；初版以 `src/content/docs/collections/` 定義頁實作，屬歷史紀錄 |
 | 首頁歡迎頁與研究動態 | `src/pages/index.astro`、`src/components/welcome/`、`src/data/research-news.json` | observed：現行實作；Chi-SquareLab 名稱與組織頁由委託確認，已發布首則 SurvTFM 動態 |
 | 首個正式模型產品（SurvTFM） | `src/content/docs/products/survtfm.mdx`、`TAO-Joker/survival-tfm-system` | observed：取代初版佔位示範 `Cooling Context`，權重 `SurvTFM.pt` 依上游授權管道取得 |
+| 第二個模型 Neu（Preview） | [Neu 頁面](src/content/docs/products/neu.mdx)、[原始說明](https://github.com/MiyagiHazuki/Neu/tree/0015c89790d9eac50d997351f80e2ff608a2aa04)、[技術報告](https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf#page=6) | observed：兩份 Hugging Face 模型卡分別提供 3.78M 分類與 4.40M 回歸權重，2026-12-29 為分開發布的預覽更新日。表 3 的參數效率分數取前五名重繪於 `public/products/neu/parameter-efficiency.svg`；母集為兩榜同時前 25 的 18 個模型。排名是技術報告重算的非官方估計。 |
 | 跨域、區間、批次教學 | `src/data/notebook-articles.ts` 各章節、程式與 sources | derived：合成案例設計 |
 | 模型資訊流 | `public/assets/context.svg` 與 Model architecture | schematic：輸入輸出，非特定 checkpoint 層級架構 |
 | 學習成效 | 第 5 節待執行實驗 | planned |
@@ -87,6 +88,8 @@
 **首頁 GitHub 連結（2026-12）**：歡迎頁的 GitHub 連結（頂部導覽、首屏次要按鈕與頁腳，共用 `src/pages/index.astro` 的 `github` 常數）改指向 About-Us 倉庫 <https://github.com/Chi-SquareLab/About-Us>，不再連往組織頁 <https://github.com/Chi-SquareLab>；文案維持「GitHub ↗」與「Chi-SquareLab on GitHub」。上文「並連往 GitHub 組織頁」的敘述自此為歷史紀錄；第 4 節登記的對外組織頁網址不變。
 
 **研究導覽與首頁精簡**：首頁以「Explore Tabula」進入文件，News 只顯示一次日期，`cta` 預設為 Read more。Research Vision 的三項內容由 `mission.json` 管理。研究模組總覽為 `/research/models/`、`/research/properties/`、`/research/tools/` 與 `/research/applications/`；Properties 的短標題只用於目錄和導覽，四篇產品頁保留完整研究題名。所有產品網址、下載檔與資料來源沿用原設定。以上更新取代先前無分組頁、Collections 導覽與 Docs 按鈕的設計。
+
+**Neu 預覽**：在 Models 以 `sidebar.order` 固定 SurvTFM、Neu 的順序。模型卡的 `model.weights` 可列多個具名權重頁面，`model.paper` 也可指定技術報告標籤。範例使用實作版本 `c9d4097` 與頁內指定的兩個 Hugging Face 修訂；在 CPU 驗證合成範例輸出，沒有重跑兩套基準。權重不隨站提供。
 
 **全站導覽**：Overview 介紹整個平台，Iris 例由 Reading List 和 Model Architecture 進入。舊首頁與 Overview 的 Quickstart 書籤由 `src/navigation/legacy-bookmarks.ts` 維護，`src/pages/quickstart.astro` 轉到獨立範例。Properties 模組名稱本身為總覽入口（`showOverviewItem: false`），子選單僅列四項研究。
 

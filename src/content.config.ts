@@ -17,12 +17,13 @@ const showcaseContent = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('study'), question: nonEmpty, evidence: nonEmpty, interpretation: nonEmpty }),
 ]);
 
+const modelLink = z.object({ label: nonEmpty, href: httpUrl });
 const modelMetaSchema = z.object({
   domain: nonEmpty,
   tasks: z.array(nonEmpty).min(1),
   baseModel: nonEmpty,
-  weights: httpUrl.optional(),
-  paper: httpUrl.optional(),
+  weights: z.union([httpUrl, z.array(modelLink).min(1)]).optional(),
+  paper: z.union([httpUrl, modelLink]).optional(),
 });
 
 // Product pages and selected worked examples can introduce their research visually.

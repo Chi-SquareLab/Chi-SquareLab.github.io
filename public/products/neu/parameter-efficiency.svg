@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="316.8pt" viewBox="0 0 460.8 316.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Normalized Elo gain per million parameters</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Normalized Elo gain per million parameters</dc:title>
+    <dc:description>Top five by efficiency score among the 18 models in the top 25 of both reconstructed all-task leaderboards.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:source>https://github.com/MiyagiHazuki/Neu/blob/0015c89790d9eac50d997351f80e2ff608a2aa04/report/Neu-Technical-Report.pdf</dc:source>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 316.8
+L 460.8 316.8
+L 460.8 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 138.24 257.8752
+L 438.2208 257.8752
+L 438.2208 82.6848
+L 138.24 82.6848
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 138.24 257.8752
+L 138.24 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #e2e4e4; stroke-width: 0.85; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: middle; fill: #526069" x="138.24" y="273.975542" transform="rotate(-0 138.24 273.975542)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 209.664 257.8752
+L 209.664 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #e2e4e4; stroke-width: 0.85; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: middle; fill: #526069" x="209.664" y="273.975542" transform="rotate(-0 209.664 273.975542)">4</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 281.088 257.8752
+L 281.088 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #e2e4e4; stroke-width: 0.85; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: middle; fill: #526069" x="281.088" y="273.975542" transform="rotate(-0 281.088 273.975542)">8</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 352.512 257.8752
+L 352.512 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #e2e4e4; stroke-width: 0.85; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 12.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: middle; fill: #526069" x="352.512" y="273.975542" transform="rotate(-0 352.512 273.975542)">12</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 423.936 257.8752
+L 423.936 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #e2e4e4; stroke-width: 0.85; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 12.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: middle; fill: #526069" x="423.936" y="273.975542" transform="rotate(-0 423.936 273.975542)">16</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11"/>
+     <g id="text_6">
+      <text style="font-weight: 700; font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #951f36" x="131.24" y="106.240178" transform="rotate(-0 131.24 106.240178)">Neu Preview</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_12"/>
+     <g id="text_7">
+      <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #24262b" x="131.24" y="140.862787" transform="rotate(-0 131.24 140.862787)">TabPFN-2.6</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13"/>
+     <g id="text_8">
+      <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #24262b" x="131.24" y="175.485396" transform="rotate(-0 131.24 175.485396)">EXAONE-Tabular</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #24262b" x="131.24" y="210.108004" transform="rotate(-0 131.24 210.108004)">Kumo Tabular-S</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15"/>
+     <g id="text_10">
+      <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #24262b" x="131.24" y="244.730613" transform="rotate(-0 131.24 244.730613)">Seldon-Mini</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 138.24 257.8752
+L 138.24 82.6848
+" clip-path="url(#pc2bd0ab555)" style="fill: none; stroke: #869098; stroke-width: 1.3; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 138.24 92.206017
+L 374.724864 92.206017
+L 374.724864 109.863548
+L 138.24 109.863548
+z
+" clip-path="url(#pc2bd0ab555)" style="fill: #951f36"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 138.24 126.828626
+L 208.646208 126.828626
+L 208.646208 144.486157
+L 138.24 144.486157
+z
+" clip-path="url(#pc2bd0ab555)" style="fill: #547b81"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 138.24 161.451235
+L 192.129408 161.451235
+L 192.129408 179.108765
+L 138.24 179.108765
+z
+" clip-path="url(#pc2bd0ab555)" style="fill: #547b81"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 138.24 196.073843
+L 186.058368 196.073843
+L 186.058368 213.731374
+L 138.24 213.731374
+z
+" clip-path="url(#pc2bd0ab555)" style="fill: #547b81"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 138.24 230.696452
+L 185.576256 230.696452
+L 185.576256 248.353983
+L 138.24 248.353983
+z
+" clip-path="url(#pc2bd0ab555)" style="fill: #547b81"/>
+   </g>
+   <g id="text_11">
+    <g id="patch_8">
+     <path d="M 380.759584 108.31689
+L 425.637006 108.31689
+L 425.637006 93.752675
+L 380.759584 93.752675
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-weight: 700; font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #951f36" x="381.331584" y="104.735466" transform="rotate(-0 381.331584 104.735466)">13.244</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_9">
+     <path d="M 214.680928 142.939499
+L 251.606209 142.939499
+L 251.606209 128.375284
+L 214.680928 128.375284
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #24262b" x="215.252928" y="139.358075" transform="rotate(-0 215.252928 139.358075)">3.943</text>
+   </g>
+   <g id="text_13">
+    <g id="patch_10">
+     <path d="M 198.164128 177.562107
+L 235.089409 177.562107
+L 235.089409 162.997893
+L 198.164128 162.997893
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #24262b" x="198.736128" y="173.980684" transform="rotate(-0 198.736128 173.980684)">3.018</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_11">
+     <path d="M 192.093088 212.184716
+L 229.018369 212.184716
+L 229.018369 197.620501
+L 192.093088 197.620501
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #24262b" x="192.665088" y="208.603292" transform="rotate(-0 192.665088 208.603292)">2.678</text>
+   </g>
+   <g id="text_15">
+    <g id="patch_12">
+     <path d="M 191.610976 246.807325
+L 228.536257 246.807325
+L 228.536257 232.24311
+L 191.610976 232.24311
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 14.3px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #24262b" x="192.182976" y="243.225901" transform="rotate(-0 192.182976 243.225901)">2.651</text>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 18.5px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #24262b" x="22.5792" y="35.7984" transform="rotate(-0 22.5792 35.7984)">Normalized Elo gain per million parameters</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 14.4px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #526069" x="23.04" y="62.7264" transform="rotate(-0 23.04 62.7264)">Top 5 of 18 qualifying models across both benchmarks</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 12.4px; font-family: 'Arimo', Arial, sans-serif; text-anchor: start; fill: #526069" x="23.04" y="301.9104" transform="rotate(-0 23.04 301.9104)">TabArena v0.1  /  BeyondArena core2k</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 12.4px; font-family: 'Arimo', Arial, sans-serif; text-anchor: end; fill: #526069" x="438.6816" y="301.9104" transform="rotate(-0 438.6816 301.9104)">Neu report, Table 3</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc2bd0ab555">
+   <rect x="138.24" y="82.6848" width="299.9808" height="175.1904"/>
+  </clipPath>
+ </defs>
+</svg>

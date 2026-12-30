@@ -61,8 +61,8 @@ Properties 直接列出四個研究頁：函數逼近、點預測收斂、條件
 | `model.domain` | **必填** | 適用領域，例如 `General`、`Materials`、`Biomedical`、`Building energy` |
 | `model.tasks` | **必填** | 支援任務的非空陣列，例如 `["Classification", "Regression"]`、`["Quantile"]` |
 | `model.baseModel` | **必填** | 模型來源或基底，例如 `From scratch`、`TabPFN v2`、`TabICL`（無特定基底的輔助範例可填 `Model-agnostic`） |
-| `model.weights` | 選填 | 權重頁面連結（例如 Hugging Face `https://huggingface.co/...`） |
-| `model.paper` | 選填 | 對應論文連結（arXiv / DOI） |
+| `model.weights` | 選填 | 權重頁面網址；多個檢查點可用非空的 `{ label, href }` 清單，例如 [Neu](../src/content/docs/products/neu.mdx) |
+| `model.paper` | 選填 | 論文網址（預設標籤 Paper），或 `{ label, href }`，可標為 Technical report |
 
 `tasks` 與 `applications` 的大類專屬元信息待對應產品開發完成後再行約定。
 

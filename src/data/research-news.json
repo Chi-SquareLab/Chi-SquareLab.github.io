@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-29",
+    "kind": "Model Preview",
+    "title": "Neu: Tabular Prediction on Edge Devices",
+    "summary": "Neu reuses three Transformer blocks for up to eight passes, with 3.78M parameters for classification and 4.40M for quantile regression.",
+    "cta": "Explore Neu",
+    "url": "/products/neu/",
+    "cover": {
+      "src": "/products/neu/parameter-efficiency.svg",
+      "alt": "Neu has the highest normalized Elo gain per million parameters among 18 models in the top 25 on both benchmarks.",
+      "caption": "Neu Preview · Parameter efficiency",
+      "fit": "contain"
+    }
+  },
+  {
     "date": "2026-11-25",
     "kind": "Model Release",
     "title": "SurvTFM for Survival Analysis",

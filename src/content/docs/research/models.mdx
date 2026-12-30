@@ -1,13 +1,13 @@
 ---
 title: Models
-description: We develop models for specific domains, starting with survival prediction and inference.
+description: SurvTFM estimates survival curves. Neu brings classification and quantile regression to small devices.
 tableOfContents: false
 ---
 
 import ModuleProjects from '../../../components/ModuleProjects.astro';
 
-<p class="module-question">What does a model need to learn when some outcomes are only partially observed?</p>
+<p class="module-question">Which model fits your prediction task?</p>
 
-In a survival study, follow-up may end before an event occurs. A model must use both the observed time and the event indicator to distinguish an event from a censored observation.
+Both models use labeled rows as context without updating their weights. **SurvTFM** handles time-to-event data with censoring. **Neu** predicts class probabilities, means, and quantiles with fewer than five million parameters per checkpoint.
 
 <ModuleProjects />
