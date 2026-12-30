@@ -2,8 +2,8 @@
   {
     "date": "2026-12-29",
     "kind": "Model Preview",
-    "title": "Neu: Tabular Prediction on Edge Devices",
-    "summary": "Neu reuses three Transformer blocks for up to eight passes, with 3.78M parameters for classification and 4.40M for quantile regression.",
+    "title": "Neu for Edge Devices",
+    "summary": "A compact model for classification and quantile regression with adjustable inference depth.",
     "cta": "Explore Neu",
     "url": "/products/neu/",
     "secondaryLink": {
@@ -21,7 +21,7 @@
     "date": "2026-11-25",
     "kind": "Model Release",
     "title": "SurvTFM for Survival Analysis",
-    "summary": "An in-context foundation model for continuous-time survival prediction, statistical inference, and study design.",
+    "summary": "Continuous-time survival prediction, population inference, and study design.",
     "cta": "Explore SurvTFM",
     "url": "/products/survtfm/",
     "cover": {

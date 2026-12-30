@@ -4,17 +4,17 @@
     {
       "id": "foundational-understanding",
       "title": "Understanding Tabular Models",
-      "summary": "We study how tabular models represent data and how their inductive biases shape what they learn from examples in context."
+      "summary": "How do model representations and inductive biases shape learning from examples?"
     },
     {
       "id": "universal-tabular-transfer",
       "title": "Generalization Across Tables",
-      "summary": "We ask how well models adapt to new tasks when columns change and only a few labeled examples are available."
+      "summary": "Can models adapt to new columns and tasks with only a few labeled rows?"
     },
     {
       "id": "data-driven-scientific-discovery",
       "title": "Scientific Discovery",
-      "summary": "We explore how models can use domain knowledge to identify patterns worth testing when new measurements are costly."
+      "summary": "When measurements are costly, how can domain knowledge help identify patterns worth testing?"
     }
   ]
 }

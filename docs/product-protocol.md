@@ -54,7 +54,7 @@ Properties 直接列出四個研究頁：函數逼近、點預測收斂、條件
 
 ### `models` 專屬元信息（`model:` 區塊）
 
-凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。產品頁頂部的 **Model card** 只呈現這組身份卡欄位（`Domain`、`Base model`、`Maintainer`、`Release`、`Tasks`、狀態標籤與跳轉按鈕，不顯示 `Delivery`／`Access`；僅跨多個大類時才顯示 `Research areas`）：
+凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。頁首直接顯示狀態、維護者及取得模型、閱讀報告和操作範例的入口；**Model details** 展開後列出 `Domain`、`Base model`、`Tasks` 和選填的 `Release`。僅跨多個大類時顯示 `Research areas`，不顯示 `Delivery`／`Access`。
 
 | 欄位 | 必要性 | 說明與範例 |
 | --- | --- | --- |

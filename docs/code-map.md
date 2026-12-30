@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 歡迎頁的標語、首屏文案或 GitHub 連結 | [index.astro](../src/pages/index.astro) | 找畫面上的原句，例如 `Learning from tables.` 或「Explore Tabula」按鈕；版面樣式在 [welcome.css](../src/styles/welcome.css)，捲動與視差動效在 [welcome-motion.ts](../src/scripts/welcome-motion.ts)。 |
 | 歡迎頁 Research Vision | [mission.json](../src/data/mission.json) | 編輯 `sectionTitle` 和三項 `pillars` 的 `id`、`title`、`summary`；版面在 [MissionSection.astro](../src/components/welcome/MissionSection.astro)。 |
-| 歡迎頁的團隊名單 | [team.ts](../src/data/team.ts) | 在 `roster` 內填大寫姓氏 `surname`、名字 `givenName` 和學校代碼 `affiliation`。首頁統一在 Contributors 下按姓氏列出所有人，學校全名取自同檔的 `institutions`。`/#team` 的版面與排序註記在 [TeamSection.astro](../src/components/welcome/TeamSection.astro)。 |
+| 歡迎頁的團隊名單 | [team.ts](../src/data/team.ts) | 在 `roster` 內填大寫姓氏 `surname`、名字 `givenName` 和學校代碼 `affiliation`。首頁依姓氏排序，按機構首次出現順序自動編上標；下方校名取自同檔的 `institutions`，每校列一次。`/#team` 的版面與排序註記在 [TeamSection.astro](../src/components/welcome/TeamSection.astro)。 |
 | 歡迎頁的輸入表格、預測示意圖與循環動畫 | [ForwardDiagram.astro](../src/components/welcome/ForwardDiagram.astro) | SVG 和 9.6 秒循環的關鍵影格在同一檔。調整圖與標題在桌面、手機上的相對位置，改 [ForwardFigure.astro](../src/components/welcome/ForwardFigure.astro)。 |
 | 研究動態的新聞內容 | [research-news.json](../src/data/research-news.json) | 在陣列加一筆記錄，格式與排序約定見下方「新增一則研究動態」。 |
 | Tabula 全站導覽與各區入口 | [overview.mdx](../src/content/docs/overview.mdx) | 修改開頭的網站簡介、Playground 與 Reference。Research 目錄由 [ProductDirectory.astro](../src/components/ProductDirectory.astro) 依模組與專案資料產生。 |
@@ -19,7 +19,7 @@
 | Iris 預測程式碼，或三篇方法案例的步驟、程式碼、來源 | [notebook-articles.ts](../src/data/notebook-articles.ts) | Iris 的預測程式找 `quickstartCode`；跨域案例找 `domain`，預測區間找 `statistics`，新批次評估找 `science`。頁面與下載的 Notebook 共用這些資料。 |
 | Iris 範例頁與安裝指令 | [quickstart.mdx](../src/content/docs/reference/quickstart.mdx) | 在 `/examples/quickstart/` 使用共用的 [WorkedExample.astro](../src/components/WorkedExample.astro)，從 Reading List 與 Model Architecture 進入。 |
 
-Neu 的兩個檢查點分別在 [neu.mdx](../src/content/docs/products/neu.mdx) 的 `model.weights` 列出，`model.paper` 連到技術報告。首頁新聞、Models 預覽和正文共用 [參數效率圖](../public/products/neu/parameter-efficiency.svg)，數值取自該報告表 3。更新版本時一起核對圖表、評估條件、程式與權重的版本號以及範例輸出。
+模型頁的狀態和常用連結直接可見，完整規格由 [ProductDetails.astro](../src/components/ProductDetails.astro) 的 Model details 展開。Neu 的兩個檢查點分別在 [neu.mdx](../src/content/docs/products/neu.mdx) 的 `model.weights` 列出，`model.paper` 連到技術報告。首頁新聞、Models 預覽和正文共用 [參數效率圖](../public/products/neu/parameter-efficiency.svg)，數值取自該報告表 3。更新版本時一起核對圖表、評估條件、程式與權重的版本號以及範例輸出。
 
 例如，要改 CATE 的首屏，請打開 [treatment-effect-estimation.mdx](../src/content/docs/products/treatment-effect-estimation.mdx)：`description` 說明用途，`source` 可指向結果章節，`resources` 可列出該成果的其他資源，例如原始碼或論文。[ProjectIntro.astro](../src/components/ProjectIntro.astro) 將來源顯示為主要按鈕，旁列其他資源與 `#walkthrough`。研究展示由 [ResearchShowcase.astro](../src/components/ResearchShowcase.astro) 讀取該頁的 `showcase`：工具填 `kind: tool` 與三個步驟 (`input`、`method`、`output`)，科學應用填 `kind: study`、`question`、`evidence`、`interpretation`。兩者都可加 `figure`（本地圖片路徑 `src`、替代文字 `alt`、圖說 `caption`），或省略圖片。可分別參考 CATE 的工具範例及[新批次評估](../src/content/docs/reference/batch-generalization.mdx)的研究圖說。Scientific Applications 的[颱風預報案例](../src/content/docs/products/typhoon-lab.mdx)由 Typhoon Forecasting 自己的 MDX 提供。
 

@@ -1,71 +1,60 @@
 ---
 import { contributors, institutions } from '../../data/team';
+
+const affiliations = [...new Set(contributors.map(person => person.affiliation))];
 ---
 
 <section id="team" aria-labelledby="team-title">
-  <h2 id="team-title">Team</h2>
-  <header class="roster-heading">
-    <h3 id="team-contributor">Contributors</h3>
-    <small>Names are listed alphabetically by surname.</small>
+  <header>
+    <h2 id="team-title">Team</h2>
+    <span id="team-contributor">Contributors in surname order</span>
   </header>
   <ul class="people" aria-labelledby="team-contributor">
     {contributors.map(({ surname, givenName, affiliation }) => (
-      <li>
-        <span class="person-name">{surname} {givenName}</span>
-        <span class="affiliation">{institutions[affiliation]}</span>
+      <li aria-describedby={`institution-${affiliation}`}>
+        {surname} {givenName}<sup aria-hidden="true">{affiliations.indexOf(affiliation) + 1}</sup>
       </li>
+    ))}
+  </ul>
+  <ul class="affiliations" aria-label="Affiliations">
+    {affiliations.map((id, index) => (
+      <li><sup aria-hidden="true">{index + 1}</sup> <span id={`institution-${id}`}>{institutions[id]}</span></li>
     ))}
   </ul>
 </section>
 
 <style>
-  .roster-heading {
+  header, .affiliations {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 0.25rem 1.25rem;
-    margin-bottom: 1.35rem;
-  }
-
-  small {
-    color: var(--muted);
-    font-size: 0.84rem;
+    gap: .35rem 1.5rem;
+    font-size: .86rem;
     line-height: 1.5;
+    color: var(--muted);
   }
-
+  header { margin-bottom: 1rem; }
+  #team-title { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
   .people {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.6rem clamp(1rem, 2vw, 2rem);
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    gap: .75rem 1rem;
+    font: 500 clamp(1.08rem, 1.45vw, 1.25rem) / 1.35 var(--serif);
   }
-
-  .person-name {
-    display: block;
-    font: 600 clamp(1.1rem, 1.55vw, 1.35rem) / 1.25 var(--serif);
+  sup {
+    margin-left: .15em;
+    color: var(--crimson);
+    font: 500 .67rem / 0 var(--mono);
+    vertical-align: super;
   }
-
-  .affiliation {
-    display: block;
-    margin-top: 0.2rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.5;
-    text-wrap: balance;
+  .affiliations { margin-top: 1.1rem; }
+  .affiliations li { display: flex; gap: .35rem; align-items: baseline; }
+  .affiliations sup { margin: 0; transform: translateY(-.28rem); }
+  @media (max-width: 53rem) {
+    .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-
-  @media (max-width: 68rem) {
-    .people {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: 1.15rem;
-    }
-  }
-
-  @media (max-width: 23rem) {
-    .people {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 22rem) {
+    .people { column-gap: .4rem; font-size: 1rem; }
   }
 </style>

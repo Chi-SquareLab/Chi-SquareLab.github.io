@@ -18,10 +18,10 @@ import ForwardDiagram from './ForwardDiagram.astro';
 <style>
   .hero-stage {
     display: grid;
-    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
     align-items: center;
     gap: clamp(1.25rem, 3vw, 3rem);
-    padding-block: clamp(2.25rem, 4.5vw, 4rem);
+    padding-block: clamp(2rem, 3.75vw, 3.25rem);
   }
 
   /* Keep the original diagram inks and paper together in either theme. */
@@ -35,7 +35,8 @@ import ForwardDiagram from './ForwardDiagram.astro';
   @media (max-width: 48rem) {
     .hero-stage {
       grid-template-columns: 1fr;
-      padding-block: 2rem 1.5rem;
+      gap: .9rem;
+      padding-block: 1.75rem 1.25rem;
     }
 
     .stage-canvas {

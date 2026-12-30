@@ -1,134 +1,118 @@
 ---
-import { researchNews, type NewsStory } from '../../data/welcome-content';
+import { researchNews } from '../../data/welcome-content';
 import NewsCover from './NewsCover.astro';
 
-const [latest, ...archive] = researchNews;
 const formatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
-const displayDate = (date: string) => formatter.format(new Date(date));
-const storyLinks = (story: NewsStory) => story.secondaryLink ? [story, story.secondaryLink] : [story];
 const linkArrow = (url: string) =>
   url.startsWith('/') || new URL(url).origin === Astro.site?.origin ? '→' : '↗';
 ---
 
 <section id="news" aria-labelledby="news-title">
-  <div class="lead-story">
-    <div>
-      <h2 id="news-title">News</h2>
-      {latest ? (
-        <article>
-          <p class="story-meta">
-            <time datetime={latest.date}>{displayDate(latest.date)}</time> · {latest.kind}
-          </p>
-          <h3 class="lead-headline"><a href={latest.url}>{latest.title}</a></h3>
-          <p class="summary">{latest.summary}</p>
-          {storyLinks(latest).map(({ url, cta }) => (
-            <a class="story-link" href={url}>
-              {cta} <span aria-hidden="true">{linkArrow(url)}</span>
-            </a>
-          ))}
-        </article>
-      ) : (
-        <p class="summary">No research updates yet.</p>
-      )}
-    </div>
-    <NewsCover story={latest} />
-  </div>
-
-  {archive.length > 0 && (
-    <ol class="news-archive" aria-label="Earlier research news">
-      {archive.map((item) => (
-        <li>
-          <p class="story-meta">
-            <time datetime={item.date}>{displayDate(item.date)}</time> · {item.kind}
-          </p>
-          <div>
-            <h3><a href={item.url}>{item.title}</a></h3>
-            <p class="summary">{item.summary}</p>
-            {storyLinks(item).map(({ url, cta }) => (
-              <a class="story-link" href={url}>
-                {cta} <span aria-hidden="true">{linkArrow(url)}</span>
-              </a>
-            ))}
-          </div>
-        </li>
+  <h2 id="news-title">News</h2>
+  {researchNews.length ? (
+    <div class="news-list">
+      {researchNews.map((story, index) => (
+        <>
+          <article class={index === 0 ? 'lead-story' : 'news-archive'}>
+            <p class="story-meta">
+              <time datetime={story.date}>{formatter.format(new Date(story.date))}</time>
+              <span>{story.kind}</span>
+            </p>
+            <div>
+              <h3><a href={story.url}>{story.title}</a></h3>
+              <p class="summary">{story.summary}</p>
+              <div class="story-links">
+                {[story, story.secondaryLink].map(link => link && (
+                  <a class="story-link" href={link.url}>
+                    {link.cta} <span aria-hidden="true">{linkArrow(link.url)}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </article>
+          {index === 0 && <NewsCover story={story} />}
+        </>
       ))}
-    </ol>
+    </div>
+  ) : (
+    <p class="summary">No research updates yet.</p>
   )}
 </section>
 
 <style>
-  .lead-story {
+  .news-list {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(14rem, 28%);
-    align-items: start;
-    gap: 1.25rem 4vw;
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 28%);
+    gap: 1rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .news-list :global(.lead-plate) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  @media (min-width: 46.001rem) {
+    .news-list:has(article:only-of-type) :global(.lead-plate) { grid-row: 1; }
+  }
+
+  article {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: .55rem 2vw;
+  }
+
+  .news-archive {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.3rem;
   }
 
   .story-meta {
-    margin: 0 0 0.75rem;
+    margin: 0;
     color: var(--muted);
-    font: 500 0.8rem / 1.5 var(--mono);
+    font: 500 .8rem / 1.7 var(--mono);
   }
 
-  .lead-headline {
-    font-size: clamp(1.7rem, 2.75vw, 2.4rem);
-  }
-
-  h3 a {
-    text-decoration: none;
-  }
-
+  time { display: block; color: var(--ink); }
+  h3 a { text-decoration: none; }
   .summary {
-    max-width: 52ch;
-    margin: 0.55rem 0 0;
+    margin: .35rem 0 0;
+    max-width: 60ch;
     color: var(--muted);
-    line-height: 1.65;
+    font-size: .96rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .story-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    margin-top: .2rem;
   }
 
   .story-link {
-    display: inline-block;
-    padding-block: 0.4rem;
-    margin-top: 0.5rem;
+    padding-block: .45rem;
     color: var(--crimson);
-    font-size: 0.92rem;
+    font-size: .9rem;
     font-weight: 600;
     text-decoration: none;
   }
 
-  .story-link:not(:last-child) {
-    margin-inline-end: 1.25rem;
+  .story-link:hover, h3 a:hover { text-decoration: underline; }
+
+  @media (max-width: 60rem) {
+    article { grid-template-columns: 1fr; }
+    time { display: inline; }
+    .story-meta span::before { content: ' · '; }
   }
 
-  .story-link:hover,
-  h3 a:hover {
-    text-decoration: underline;
-  }
-
-  .news-archive {
-    display: grid;
-    gap: 1.25rem;
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .news-archive li {
-    display: grid;
-    grid-template-columns: minmax(12rem, 26%) minmax(0, 1fr);
-    gap: 0 1.5rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  @media (max-width: 42rem) {
-    .lead-story,
-    .news-archive li {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 46rem) {
+    .news-list { grid-template-columns: 1fr; gap: .85rem; }
+    .news-list :global(.lead-plate) { grid-area: 2 / 1; }
+    .story-link { padding-block: .65rem; }
   }
 </style>

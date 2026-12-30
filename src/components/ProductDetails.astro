@@ -105,58 +105,29 @@ const weightLinks = (typeof weights === 'string' ? [{ href: weights, label: unde
   )
 ) : (
 <section class="tabula-product not-content" aria-labelledby="tabula-product-title">
-  <div class="tabula-product__heading">
-    <h2 id="tabula-product-title">Model card</h2>
-    <div class="tabula-tags">
-      {data.demo && <span class="tabula-tag" data-tone="demo">Demo</span>}
-      {data.status && (
-        <span class="tabula-tag" data-tone={data.status.toLowerCase()}>
-          <span class="sr-only">Status: </span>{data.status}
-        </span>
-      )}
-    </div>
-  </div>
-
-    <dl class:list={['tabula-product__facts', { 'tabula-product__facts--triple': !data.release }]}>
-      <div>
-        <dt>Domain</dt>
-        <dd>{model.domain}</dd>
-      </div>
-      <div>
-        <dt>Base model</dt>
-        <dd>{model.baseModel}</dd>
-      </div>
-      {data.maintainer && (
-        <div>
-          <dt>Maintainer</dt>
-          <dd>{data.maintainer}</dd>
-        </div>
-      )}
-      {data.release && (
-        <div>
-          <dt>Release</dt>
-          <dd>{data.release}</dd>
-        </div>
-      )}
-      <div class="tabula-product__span">
-        <dt>Tasks</dt>
-        <dd>
-          <ul class="tabula-tags" role="list">
-            {model.tasks.map((task) => <li class="tabula-tag" data-tone="task">{task}</li>)}
-          </ul>
-        </dd>
-      </div>
+  <details class="tabula-product__specs">
+    <summary>
+      <span class="tabula-product__byline">
+        {data.status && (
+          <span class="model-status" data-tone={data.status.toLowerCase()}>
+            <span class="sr-only">Status: </span>{data.status}
+          </span>
+        )}
+        {data.demo && <span>Demo</span>}
+        {data.maintainer && <span><span class="sr-only">Maintainer: </span>{data.maintainer}</span>}
+      </span>
+      <span id="tabula-product-title">Model details <Icon name="right-caret" size="1rem" /></span>
+    </summary>
+    <dl class="tabula-product__facts">
+      <div><dt>Domain</dt><dd>{model.domain}</dd></div>
+      <div><dt>Base model</dt><dd>{model.baseModel}</dd></div>
+      {data.release && <div><dt>Release</dt><dd>{data.release}</dd></div>}
+      <div><dt>Tasks</dt><dd>{model.tasks.join(', ')}</dd></div>
       {showMemberships && (
-        <div class="tabula-product__memberships">
-          <dt>Research areas</dt>
-          <dd>
-            <ul class="tabula-tags" role="list">
-              {memberships.map(({ label }) => <li class="tabula-tag">{label}</li>)}
-            </ul>
-          </dd>
-        </div>
+        <div><dt>Research areas</dt><dd>{memberships.map(({ label }) => label).join(', ')}</dd></div>
       )}
     </dl>
+  </details>
 
   <div class="tabula-product__actions">
       <details class="tabula-menu" data-access-menu>

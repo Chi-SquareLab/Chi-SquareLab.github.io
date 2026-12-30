@@ -26,40 +26,55 @@ model:
     href: https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf
 ---
 
-**[Neu](https://github.com/MiyagiHazuki/Neu)** is a tabular foundation model for edge devices. With one checkpoint, you can run **one to eight passes** through the same three Transformer blocks. Each extra pass adds computation without adding parameters.
+**[Neu](https://github.com/MiyagiHazuki/Neu)** is a compact tabular foundation model for edge devices. It runs **one to eight passes** through the same three Transformer blocks without adding parameters.
 
-- [NeuClassifier](https://huggingface.co/Hazuk1/Neu-Classification) predicts probabilities for 2 to 10 classes with **3.78M parameters** (15.23 MB).
-- [NeuRegressor](https://huggingface.co/Hazuk1/Neu-Regression) estimates conditional means and quantiles with **4.40M parameters** (17.71 MB).
+- [NeuClassifier](https://huggingface.co/Hazuk1/Neu-Classification) · **3.78M** parameters (15.23 MB). Probabilities for 2–10 classes.
+- [NeuRegressor](https://huggingface.co/Hazuk1/Neu-Regression) · **4.40M** parameters (17.71 MB). Conditional means and quantiles.
 
 ## How the loop works
 
-Neu encodes the table once. On each pass, query rows attend to the labeled examples. Between passes, **EvokeAttention** combines seven states of that same row: its initial encoding and two intermediate outputs from each of the three blocks. This feedback gives the next pass access to earlier representations. The final pass sends its output directly to the prediction head.
-
-The feedback step always considers seven states per row, even as the table grows. The cost of attending to the labeled rows still depends on the size of the table. [Inspect the loop in the source code](https://github.com/MiyagiHazuki/Neu/blob/c9d409710d36eb718f89907c83410a9de496f413/src/model/icl.py#L113-L130)
+Neu encodes the table once. Each pass lets query rows attend to labeled rows. Between passes, [EvokeAttention](https://github.com/MiyagiHazuki/Neu/blob/c9d409710d36eb718f89907c83410a9de496f413/src/model/icl.py#L113-L130) combines each row’s initial state with six intermediate outputs, two per block. The final pass goes straight to the prediction head.
 
 ## Parameter efficiency
 
-Neu ranked **first in normalized Elo gain per million parameters** among the 18 models that placed in the top 25 on both all-task leaderboards. Its score was **13.244**, or **3.36 times** the score of the runner-up, TabPFN-2.6. Causilo 1.5 had the highest absolute Elo on both boards.
+Among the 18 models in the top 25 on both benchmarks, Neu ranked **first in normalized Elo gain per million parameters**. It scored 13.244, **3.36 times** the score of TabPFN-2.6, the runner-up. Causilo 1.5 led both benchmarks by absolute Elo.
 
 <figure>
   <img src="/products/neu/parameter-efficiency.svg" width="576" height="396" alt="Top five efficiency scores: Neu Preview 13.244, TabPFN-2.6 3.943, EXAONE-Tabular 3.018, Kumo Tabular-S 2.678, and Seldon-Mini 2.651." />
-  <figcaption><strong>Parameter efficiency.</strong> On each board, the 1,000 Elo baseline scores zero and the leader scores 100. We average the two gains and divide by the mean parameter count in millions (4.09 for Neu). This measure favors small models and does not measure latency or peak memory. <a href="https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf#page=6">Technical report, Table 3</a></figcaption>
+  <figcaption>This metric favors smaller models. It measures neither latency nor peak memory. <a href="https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf#page=6">Technical report, Table 3</a></figcaption>
 </figure>
+
+<details class="model-note">
+<summary>How we measure efficiency</summary>
+
+We scale each leaderboard’s Elo ratings from zero at the 1,000-point baseline to 100 at the leader. We average the two gains and divide by the mean parameter count in millions (4.09 for Neu).
+
+Across passes, Neu reuses the same weights. EvokeAttention considers seven states per row regardless of table size, but the cost of attending to labeled examples still grows with the table.
+
+</details>
 
 ## Benchmark results
 
-We trained both checkpoints for 500,000 steps. Across **2,816 official splits**, the evaluation used eight ensemble members with eight passes each. The all-task rankings below are **unofficial estimates**: we added Neu to a frozen leaderboard snapshot and refitted Elo separately for each benchmark.
+These **unofficial rankings** cover 2,816 official splits. We refitted Elo separately for each benchmark, so scores are comparable only within each leaderboard.
 
 | Benchmark | All-task rank | Elo |
 | --- | ---: | ---: |
 | BeyondArena core2k | 15 / 51 | 1225.3 |
 | TabArena v0.1 | 22 / 118 | 1594.5 |
 
-Compare Elo scores only within a benchmark. The evaluation used different preprocessing and ensembling from the public estimators, with a cap of 200,000 context rows per member for regression. [Full rankings and evaluation protocol](https://github.com/MiyagiHazuki/Neu/tree/0015c89790d9eac50d997351f80e2ff608a2aa04#benchmark-results)
+<details class="model-note">
+<summary>Evaluation protocol</summary>
+
+We added Neu to a frozen leaderboard snapshot. Both checkpoints had 500,000 training steps. Evaluation used eight ensemble members with eight passes each, different preprocessing and ensembling from the public estimators, and a cap of 200,000 context rows per member for regression. [Full rankings and protocol](https://github.com/MiyagiHazuki/Neu/tree/0015c89790d9eac50d997351f80e2ff608a2aa04#benchmark-results)
+
+</details>
 
 ## Walkthrough
 
-Run either example on CPU from the cloned repository. Each downloads one checkpoint, uses 256 synthetic rows as labeled context, and predicts four unseen rows. Calling `fit` prepares the context without updating the pretrained weights.
+Install Neu, then choose a CPU example. Each downloads one checkpoint and predicts four unseen rows from 256 synthetic examples. `fit` prepares the context without changing the weights.
+
+<details class="model-note">
+<summary>Install Neu</summary>
 
 ```sh
 git clone https://github.com/MiyagiHazuki/Neu.git
@@ -68,7 +83,11 @@ git checkout --detach c9d409710d36eb718f89907c83410a9de496f413
 python -m pip install "torch>=2.5" numpy pandas "scikit-learn>=1.6" huggingface_hub
 ```
 
-### Classification: compare one and eight passes
+</details>
+
+<details class="model-note">
+<summary>Classification: compare one and eight passes</summary>
+<div id="classification-compare-one-and-eight-passes">
 
 ```python
 from huggingface_hub import hf_hub_download
@@ -90,9 +109,14 @@ for depth in ("instant", "max"):
     print(depth, probabilities[0].round(3))
 ```
 
-The columns follow class order `[0, 1, 2]`. For the first query, the probability assigned to class 1 changes from **0.764** with one pass (`instant`) to **0.996** with eight (`max`). A more confident prediction on one row does not establish higher accuracy.
+The columns follow class order `[0, 1, 2]`. For the first query, the probability of class 1 rises from **0.764** with one pass (`instant`) to **0.996** with eight (`max`). Greater confidence on one row does not establish higher accuracy.
 
-### Regression: estimate a range
+</div>
+</details>
+
+<details class="model-note">
+<summary>Regression: estimate a range</summary>
+<div id="regression-estimate-a-range">
 
 ```python
 from huggingface_hub import hf_hub_download
@@ -111,4 +135,7 @@ quantiles = model.predict_quantiles(X[256:], quantiles=[0.1, 0.5, 0.9])
 print(mean[-1].round(2), quantiles[-1].round(2))
 ```
 
-For the last query, the estimated mean is **13.72** and the median is **13.78**. The 10th and 90th percentiles give a nominal 80% prediction interval of **[12.14, 15.21]**. Check coverage on held-out observations from your application before using these intervals for decisions.
+For the last query, the mean is **13.72** and the median is **13.78**. The 10th and 90th percentiles give a nominal 80% prediction interval of **[12.14, 15.21]**. Check coverage on held-out observations before using these intervals for decisions.
+
+</div>
+</details>

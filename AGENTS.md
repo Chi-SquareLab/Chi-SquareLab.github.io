@@ -41,7 +41,7 @@
 
 **預覽與部署**：使用 Node.js 22.23.4 以上版本，從根目錄執行 `npm ci`、`npm run dev`。`npm run build` 檢查產品資料並產生 `dist/`，`npm run preview` 可檢查成品與搜尋。Pages 工作流程只發布 `dist/`，首次切換需在儲存庫 Pages 設定選 GitHub Actions。
 
-**內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命及團隊區塊。`TeamSection.astro` 在 Research Vision 後方顯示團隊名單（`/#team`）。名單及所屬機構由委託提供，維護於 `src/data/team.ts`；名單標題為 Contributors，依姓氏排序並顯示學校全名。YAO Qiwei 的機構縮寫 LSE 依[校方資料](https://www.lse.ac.uk/people/qiwei-yao)核對。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示暫無動態的提示。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
+**內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命及團隊區塊。`TeamSection.astro` 在 Research Vision 後方顯示團隊名單（`/#team`）。名單及所屬機構由委託提供，維護於 `src/data/team.ts`；名單依姓氏排序，以學術署名的上標標示機構，學校全名按首次出現順序各列一次。YAO Qiwei 的機構縮寫 LSE 依[校方資料](https://www.lse.ac.uk/people/qiwei-yao)核對。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示暫無動態的提示。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
 
 全站導覽 `src/content/docs/overview.mdx`（`/overview/`）介紹網站、Research 目錄、Playground 和 Reference。`Header.astro` 和 `src/navigation/sections.ts` 提供 Overview、Research、Playground、Reference 導覽；Chi-SquareLab 連回首頁。四個模組總覽在 `src/content/docs/research/`，由 `ModuleProjects.astro` 依產品的 `sidebar.label`、`sidebar.order` 和 `preview` 顯示短題名、研究問題與既有代表圖。`astro.config.mjs` 依登記檔設定側欄，`Sidebar.astro` 填入子項目：名稱進入總覽，箭頭獨立開合，當前分組自動展開，External Links 預設收起。手機選單另列 Reference。`/playground/` 使用 `PretrainingPlayground` 比較不同預訓練資料的預測。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供獨立範例 `src/content/docs/reference/quickstart.mdx`（`/examples/quickstart/`）與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖與新聞封面；`public/research/` 與 `public/products/` 存放研究圖表與下載檔。
 
@@ -90,6 +90,8 @@
 **研究導覽與首頁精簡**：首頁以「Explore Tabula」進入文件，News 只顯示一次日期，`cta` 預設為 Read more。Research Vision 的三項內容由 `mission.json` 管理。研究模組總覽為 `/research/models/`、`/research/properties/`、`/research/tools/` 與 `/research/applications/`；Properties 的短標題只用於目錄和導覽，四篇產品頁保留完整研究題名。所有產品網址、下載檔與資料來源沿用原設定。以上更新取代先前無分組頁、Collections 導覽與 Docs 按鈕的設計。
 
 **Neu 預覽**：在 Models 以 `sidebar.order` 固定 SurvTFM、Neu 的順序。模型卡的 `model.weights` 可列多個具名權重頁面，`model.paper` 也可指定技術報告標籤。範例使用實作版本 `c9d4097` 與頁內指定的兩個 Hugging Face 修訂；在 CPU 驗證合成範例輸出，沒有重跑兩套基準。權重不隨站提供。
+
+**版面精簡**：News 按日期對齊，保留站內詳情與外部儲存庫兩個入口；Team 用上標對應學校全名。共用模型卡在 `Model details` 展開規格，Neu 另以原生 `details` 收納評估方法與 CPU 操作，沿用分類及回歸範例的錨點。
 
 **全站導覽**：Overview 介紹整個平台，Iris 例由 Reading List 和 Model Architecture 進入。舊首頁與 Overview 的 Quickstart 書籤由 `src/navigation/legacy-bookmarks.ts` 維護，`src/pages/quickstart.astro` 轉到獨立範例。Properties 模組名稱本身為總覽入口（`showOverviewItem: false`），子選單僅列四項研究。
 
