@@ -27,11 +27,14 @@ export default defineConfig({
       },
       sidebar: [
         { slug: 'overview' },
-        // Sidebar.astro fills each group from product frontmatter.
-        ...productGroups.map(({ label }) => ({ label, collapsed: true, items: [] })),
+        // Starlight resolves the module overview; Sidebar adds its projects from frontmatter.
+        ...productGroups.map(({ label, slug }) => ({
+          label, collapsed: true, items: [{ slug, label: 'Overview' }],
+        })),
         { slug: 'playground' },
         {
           label: 'External Links',
+          collapsed: true,
           items: [
             { label: 'TabPFN', link: 'https://github.com/PriorLabs/TabPFN' },
             { label: 'TabICL', link: 'https://github.com/soda-inria/tabicl' },

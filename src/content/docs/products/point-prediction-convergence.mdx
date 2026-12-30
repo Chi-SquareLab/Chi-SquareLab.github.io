@@ -1,6 +1,14 @@
 ---
-title: How Point Predictions Converge
-description: See how more training data changes a point prediction.
+title: Convergence of Point Predictions
+description: We measure point prediction error and its variation across samples as the number of training rows increases.
+sidebar:
+  label: Convergence
+  order: 2
+preview:
+  question: How quickly do predictions improve as the sample size grows?
+  figure:
+    src: /research/heuristic-properties/convergence/gaussian-mse.webp
+    alt: Mean squared error against sample size for three input dimensions under Gaussian noise.
 collections: [heuristic-properties]
 maintainer: Chi-SquareLab
 source: /research/heuristic-properties/convergence/exponents.csv
@@ -29,7 +37,7 @@ $$
 \mathrm{MSE} = \frac{1}{m}\sum_{j=1}^{m}\bigl(\hat y_j-f(x_j)\bigr)^2.
 $$
 
-Lines show the median MSE; shading shows the middle half of runs.
+Lines show the median MSE across runs. Shaded bands show the interquartile range.
 
 <ResearchFigureSwitcher
   base="/research/heuristic-properties/convergence"
@@ -57,7 +65,7 @@ Lines show the median MSE; shading shows the middle half of runs.
 
 ## Repeated predictions for one query
 
-Keep the query $x_0$ fixed at $f(x_0)=1$. Redraw the training noise and compare the resulting $\hat f(x_0)$ values.
+Fix a query $x_0$ for which $f(x_0)=1$. Redraw the training noise and compare the resulting $\hat f(x_0)$ values.
 
 <ResearchFigureSwitcher
   base="/research/heuristic-properties/convergence"
@@ -87,4 +95,4 @@ Keep the query $x_0$ fixed at $f(x_0)=1$. Redraw the training noise and compare 
 
 Use the [MSE summary](/research/heuristic-properties/convergence/mse-summary.csv) to compare methods at five features. The [large-sample table](/research/heuristic-properties/convergence/cauchy-large-n.csv) gives the Cauchy results up to 25,000 rows.
 
-[Next: predicting a whole distribution](/products/conditional-distribution-recovery/).
+[Next: Conditional Distributions](/products/conditional-distribution-recovery/).

@@ -1,10 +1,17 @@
 ---
 title: Response Distillation
-description: Replace training labels with predictions from a frozen tabular model, then refit a regression or classification model.
+description: A frozen Kumo model predicts new labels for the training rows. We refit the same regression or classification model using those predictions.
+sidebar:
+  order: 2
+preview:
+  question: Does replacing training labels with model predictions improve the fit of a simpler model?
+  figure:
+    src: /products/response-distillation/downloads/figures/synthetic/gaussian_rmse.webp
+    alt: Test RMSE across training sample sizes under Gaussian noise.
 collections: [tasks]
 showcase:
   kind: tool
-  eyebrow: Response distillation
+  eyebrow: Student model training
   input:
     title: Labeled training rows
     formula: '(X_i,Y_i)'
@@ -25,7 +32,7 @@ status: Preview
 
 import DistillationFigures from '../../../components/DistillationFigures.astro';
 
-**Question:** If a frozen model replaces the training labels, does the student estimate coefficients or predict new outcomes more accurately?
+**Question:** Does training on a frozen model’s predictions improve the student’s coefficient estimates or its predictions on new data?
 
 The median paired change in coefficient norm was negative in **all 60 synthetic settings**. With nonzero signals, coefficient error fell in **97.9%** of Cauchy runs and **49.8%** of Gaussian runs. In the three real cases, distillation lowered test RMSE by **11.1%** on College and changed the student’s scores little on Concrete and Ionosphere.
 

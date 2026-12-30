@@ -1,31 +1,20 @@
 {
-  "sectionTitle": "Our mission & scientific vision",
-  "statement": {
-    "lead": "Learning across tables. Discovering beyond",
-    "emphasis": "data."
-  },
-  "paragraphs": [
-    "Much of tabular learning focuses on prediction within a single task. We study how inductive bias, in-context learning, and representation shape what a model can learn across tables with different schemas and few labeled examples.",
-    "At Chi-SquareLab, our mission is to turn tabular foundation models into a general-purpose engine for data-driven scientific discovery. By combining machine learning with domain knowledge, we aim to help researchers carry insights across experiments where observations are scarce and new measurements are costly."
-  ],
+  "sectionTitle": "Research Vision",
   "pillars": [
     {
       "id": "foundational-understanding",
-      "kicker": "Foundational understanding",
-      "title": "Why tabular models work",
-      "summary": "We study which inductive biases and in-context learning mechanisms explain why models generalize from one table to another."
+      "title": "Understanding Tabular Models",
+      "summary": "We study how tabular models represent data and how their inductive biases shape what they learn from examples in context."
     },
     {
       "id": "universal-tabular-transfer",
-      "kicker": "Universal tabular transfer",
-      "title": "Generalizing with minimal supervision",
-      "summary": "We investigate how models adapt when columns change, tasks are new, and only a few labeled observations are available."
+      "title": "Generalization Across Tables",
+      "summary": "We ask how well models adapt to new tasks when columns change and only a few labeled examples are available."
     },
     {
       "id": "data-driven-scientific-discovery",
-      "kicker": "Data-driven scientific discovery",
-      "title": "Engines for real science",
-      "summary": "We explore how domain knowledge can help models identify patterns worth testing when each new experiment is costly."
+      "title": "Scientific Discovery",
+      "summary": "We explore how models can use domain knowledge to identify patterns worth testing when new measurements are costly."
     }
   ]
 }

@@ -43,7 +43,7 @@ const badge = content.kind === 'tool' ? content.badge ?? exampleLabel : exampleL
 </section>
 
 <style>
-  .showcase { container-type: inline-size; margin-block: 1.5rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--tabula-line); border-top: 3px solid var(--tabula-technical); border-radius: .2rem .2rem .7rem .7rem; background: var(--tabula-surface); color: var(--tabula-ink); }
+  .showcase { container-type: inline-size; margin-block: 1.5rem; padding: clamp(1rem, 3vw, 1.6rem); border: 1px solid var(--tabula-line); border-top: 2px solid var(--tabula-technical); border-radius: .25rem; background: var(--tabula-surface); color: var(--tabula-ink); }
   .showcase[data-kind='study'] { border-top-color: var(--tabula-accent); }
   .rubric { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1rem; }
   .rubric > span, .stage, dt, figcaption b { font: 650 .73rem/1.4 var(--tabula-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--tabula-technical); }
@@ -59,6 +59,7 @@ const badge = content.kind === 'tool' ? content.badge ?? exampleLabel : exampleL
   .flow li:not(:last-child) .stage::after { content: ''; flex: 1; height: 1px; background: var(--tabula-line-strong); }
   .flow strong { display: block; margin-top: .65rem; font-size: 1.125rem; line-height: 1.3; }
   .flow p, dd { margin: .35rem 0 0; color: var(--tabula-muted); font-size: .9375rem; line-height: 1.5; }
+  .flow p:has(:global(.katex)) { overflow-x: auto; padding-block: .2rem; }
   .question { margin: .7rem 0; max-width: 38ch; font: 500 clamp(1.35rem, 4.2cqi, 2rem)/1.2 Georgia, serif; text-wrap: balance; }
   figure { margin: 1.1rem 0 0; }
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--tabula-line); border-radius: .4rem; }

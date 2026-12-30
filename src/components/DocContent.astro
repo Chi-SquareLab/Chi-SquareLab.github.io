@@ -1,6 +1,7 @@
 ---
 import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
 import ProductDetails from './ProductDetails.astro';
+import { overviewRedirects } from '../navigation/legacy-bookmarks';
 
 const { entry } = Astro.locals.starlightRoute;
 ---
@@ -9,3 +10,14 @@ const { entry } = Astro.locals.starlightRoute;
   {entry.id.startsWith('products/') && <ProductDetails data={entry.data} />}
   <slot />
 </MarkdownContent>
+
+{entry.id === 'overview' && (
+  <script is:inline define:vars={{ redirects: Object.fromEntries(overviewRedirects) }}>
+    function followMovedSection() {
+      const section = location.hash.slice(1);
+      if (Object.hasOwn(redirects, section)) location.replace(redirects[section]);
+    }
+    followMovedSection();
+    window.addEventListener('hashchange', followMovedSection);
+  </script>
+)}

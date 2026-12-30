@@ -77,6 +77,14 @@ for (const id of records) {
       'collectionSection must belong to a collection listed on this page');
   }
 
+  const previewImage = meta.preview?.figure?.src;
+  if (previewImage !== undefined) {
+    const publicDir = resolve(root, 'public');
+    const image = resolve(publicDir, `.${previewImage}`);
+    require(image.startsWith(`${publicDir}${sep}`) && statSync(image, { throwIfNoEntry: false })?.isFile(),
+      'preview.figure.src must reference an existing image in public/');
+  }
+
   if (meta.source.startsWith('/')) {
     const publicDir = resolve(root, 'public');
     const source = resolve(publicDir, `.${meta.source}`);

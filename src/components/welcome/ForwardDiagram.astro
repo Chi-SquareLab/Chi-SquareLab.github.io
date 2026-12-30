@@ -2,12 +2,6 @@
 // Pure conceptual auto-playing TFM forward schematic (no numeric values, no live computation).
 // Single unified pass: Context & Query → TFM forward → Predictive curve, point estimate ŷ, and interval band.
 
-const ambientPaths = [
-  { d: 'M18 198 C206 118, 404 148, 608 242', pulseClass: '' },
-  { d: 'M36 330 C230 302, 424 276, 608 296', pulseClass: 'p-mid' },
-  { d: 'M18 468 C222 478, 412 390, 608 352', pulseClass: 'p-low' },
-];
-
 const attentionPaths = [
   { d: 'M842 252 C874 252, 886 270, 912 280', pulseClass: 'flow-tech p1' },
   { d: 'M842 286 C874 286, 886 296, 906 300', pulseClass: 'flow-tech p2' },
@@ -20,25 +14,8 @@ const densityPath =
   'M1130 310 C1164 310, 1186 296, 1208 266 C1226 242, 1238 232, 1251 232 C1264 232, 1276 242, 1294 266 C1316 296, 1338 310, 1372 310';
 ---
 
-<svg data-stage-svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid meet" focusable="false">
+<svg data-stage-svg viewBox="592 198 818 228" preserveAspectRatio="xMidYMid meet" focusable="false">
   <defs>
-    <radialGradient id="fg-scrim" cx="22%" cy="50%" r="36%">
-      <stop offset="0%" stop-color="#f9f7f4" stop-opacity="0.94" />
-      <stop offset="70%" stop-color="#f9f7f4" stop-opacity="0.54" />
-      <stop offset="100%" stop-color="#f9f7f4" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="tfm-aura" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#316b78" stop-opacity="0.16" />
-      <stop offset="65%" stop-color="#b8624d" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#316b78" stop-opacity="0" />
-    </radialGradient>
-
-    <radialGradient id="point-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#a02337" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#a02337" stop-opacity="0" />
-    </radialGradient>
-
     <linearGradient id="stream-tech" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#316b78" stop-opacity="0.16" />
       <stop offset="55%" stop-color="#316b78" stop-opacity="0.78" />
@@ -51,13 +28,6 @@ const densityPath =
       <stop offset="100%" stop-color="#b8624d" stop-opacity="0.95" />
     </linearGradient>
 
-    <linearGradient id="ambient-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#c3a16a" stop-opacity="0" />
-      <stop offset="45%" stop-color="#c3a16a" stop-opacity="0.48" />
-      <stop offset="85%" stop-color="#b8624d" stop-opacity="0.4" />
-      <stop offset="100%" stop-color="#b8624d" stop-opacity="0" />
-    </linearGradient>
-
     <linearGradient id="conformal-fill" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#316b78" stop-opacity="0.06" />
       <stop offset="50%" stop-color="#316b78" stop-opacity="0.24" />
@@ -68,29 +38,7 @@ const densityPath =
       <stop offset="0%" stop-color="#24262b" stop-opacity="0.13" />
       <stop offset="100%" stop-color="#24262b" stop-opacity="0" />
     </linearGradient>
-
-    <filter id="soft-bloom" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
   </defs>
-
-  <!-- Delicate silk threads weaving behind the left headline into the right forward pass -->
-  <g class="ambient-field" data-parallax="-5">
-    {ambientPaths.map(({ d }) => <path class="ambient-curve" d={d} />)}
-    {ambientPaths.map(({ d, pulseClass }) => (
-      <path class:list={['ambient-pulse', pulseClass]} pathLength="1" d={d} />
-    ))}
-    <circle class="ambient-node" cx="256" cy="146" r="2.8" />
-    <circle class="ambient-node" cx="468" cy="284" r="2.8" />
-    <circle class="ambient-node" cx="378" cy="436" r="3" />
-  </g>
-
-  <!-- Soft radial ivory scrim keeping foreground typography effortless to read -->
-  <rect class="headline-scrim" x="0" y="40" width="590" height="540" fill="url(#fg-scrim)" />
 
   <!-- Unified single-track connecting streams: Table → TFM → Prediction & Interval -->
   <g class="layer-streams" data-parallax="7">
@@ -145,7 +93,6 @@ const densityPath =
 
   <!-- 2. TFM Forward Manifold -->
   <g class="layer-forward" data-parallax="14">
-    <circle class="tfm-glow" cx="984" cy="310" r="112" fill="url(#tfm-aura)" />
     <circle class="tfm-orbit" cx="984" cy="310" r="88" />
     <circle class="tfm-orbit-inner" cx="984" cy="310" r="66" />
 
@@ -200,69 +147,22 @@ const densityPath =
 
     <!-- Point estimate ŷ -->
     <g class="point-estimate-group">
-      <circle class="point-aura" cx="1251" cy="310" r="24" fill="url(#point-glow)" />
       <circle class="point-ripple r1" cx="1251" cy="310" r="13" />
       <circle class="point-ripple r2" cx="1251" cy="310" r="21" />
       <line class="point-drop" x1="1251" y1="234" x2="1251" y2="310" />
-      <circle class="point-core" cx="1251" cy="310" r="6" filter="url(#soft-bloom)" />
+      <circle class="point-core" cx="1251" cy="310" r="6" />
       <text class="symbol-rust" x="1251" y="352" text-anchor="middle">ŷ</text>
     </g>
   </g>
 </svg>
 
-<script>
-  const svg = document.querySelector<SVGSVGElement>('[data-stage-svg]');
-  if (svg) {
-    const narrowMq = window.matchMedia('(max-width: 62rem)');
-    const syncViewBox = () => {
-      svg.setAttribute('viewBox', narrowMq.matches ? '592 198 818 228' : '0 0 1440 620');
-    };
-    syncViewBox();
-    narrowMq.addEventListener('change', syncViewBox);
-  }
-</script>
-
 <style>
   svg {
     --cycle: 9.6s;
-    width: min(100%, 94rem);
-    height: 100%;
+    width: 100%;
+    height: auto;
     display: block;
     overflow: visible;
-  }
-
-  /* ---- Ambient Left-to-Right Weave ---- */
-  .ambient-curve {
-    fill: none;
-    stroke: rgb(var(--brand-gold-rgb) / 0.32);
-    stroke-width: 1.25;
-    stroke-dasharray: 4 6;
-  }
-
-  .ambient-pulse {
-    fill: none;
-    stroke: url(#ambient-gold);
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-dasharray: 0.14 0.86;
-    stroke-dashoffset: 1;
-    opacity: 0.72;
-    animation: stream-loop 5.8s linear infinite;
-  }
-
-  .ambient-pulse.p-mid {
-    animation-delay: -1.9s;
-    animation-duration: 6.5s;
-  }
-
-  .ambient-pulse.p-low {
-    animation-delay: -3.6s;
-    animation-duration: 6.1s;
-  }
-
-  .ambient-node {
-    fill: var(--gold);
-    opacity: 0.5;
   }
 
   /* ---- Input Table ---- */
@@ -521,11 +421,6 @@ const densityPath =
      42–62%: Forward ray locks point estimate ŷ
      58–88%: Conformal band ŷ ± q̂ unfurls symmetrically & holds
      88–100%: Soft reset into next cycle */
-  @keyframes stream-loop {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: -0.25; }
-  }
-
   @keyframes orbit-spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -589,21 +484,6 @@ const densityPath =
     96%, 100% { transform: scaleX(0.14); opacity: 0; }
   }
 
-  @media (max-width: 62rem) {
-    svg {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 818 / 228;
-      border-radius: 0.9rem;
-      border: 1px solid var(--rule);
-      background: rgb(252 251 249 / 0.85);
-    }
-
-    .headline-scrim {
-      display: none;
-    }
-  }
-
   @media (prefers-reduced-motion: reduce) {
     svg,
     svg * {
@@ -619,8 +499,7 @@ const densityPath =
     }
     .point-ripple,
     .flow-pulse,
-    .projection-pulse,
-    .ambient-pulse {
+    .projection-pulse {
       opacity: 0 !important;
     }
   }

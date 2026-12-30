@@ -35,6 +35,7 @@ const storySchema = z.object({
   kind: field,
   title: field,
   summary: field,
+  cta: field.default('Read more'),
   url: hrefOrPath,
   cover: coverSchema.optional(),
 });
@@ -48,21 +49,15 @@ export const researchNews = z
 
 const missionSchema = z.object({
   sectionTitle: field,
-  statement: z.object({
-    lead: field,
-    emphasis: field,
-  }),
-  paragraphs: z.array(field).min(1),
   pillars: z
     .array(
       z.object({
         id: field,
-        kicker: field,
         title: field,
         summary: field,
       }),
     )
-    .min(1),
+    .length(3),
 });
 
 export const mission = missionSchema.parse(rawMission);

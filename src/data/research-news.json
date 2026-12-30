@@ -2,8 +2,9 @@
   {
     "date": "2026-11-25",
     "kind": "Model Release",
-    "title": "SurvTFM: In-context survival foundation model and local research workspace",
-    "summary": "Our first listed model pairs a frozen 27.6M-parameter continuous-time tabular survival model with a local workbench for survival prediction, bias-corrected population inference, evaluation, and study design.",
+    "title": "SurvTFM for Survival Analysis",
+    "summary": "An in-context foundation model for continuous-time survival prediction, statistical inference, and study design.",
+    "cta": "Explore SurvTFM",
     "url": "/products/survtfm/",
     "cover": {
       "src": "/assets/news/survtfm-workbench.png",

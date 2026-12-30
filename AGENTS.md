@@ -41,9 +41,9 @@
 
 **預覽與部署**：使用 Node.js 22.23.4 以上版本，從根目錄執行 `npm ci`、`npm run dev`。`npm run build` 檢查產品資料並產生 `dist/`，`npm run preview` 可檢查成品與搜尋。Pages 工作流程只發布 `dist/`，首次切換需在儲存庫 Pages 設定選 GitHub Actions。
 
-**內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命及團隊區塊。`TeamSection.astro` 在使命後方顯示團隊名單（`/#team`），實驗室簡介仍留白。名單及所屬機構由委託提供，維護於 `src/data/team.ts`；名單標題為 Contributors，依姓氏排序並顯示學校全名。YAO Qiwei 的機構縮寫 LSE 依[校方資料](https://www.lse.ac.uk/people/qiwei-yao)核對。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示預留預覽。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
+**內容維護**：首頁 `/` 由 `src/pages/index.astro` 組成。`src/components/welcome/` 負責首屏版面與動畫圖、新聞列表與封面、使命及團隊區塊。`TeamSection.astro` 在 Research Vision 後方顯示團隊名單（`/#team`）。名單及所屬機構由委託提供，維護於 `src/data/team.ts`；名單標題為 Contributors，依姓氏排序並顯示學校全名。YAO Qiwei 的機構縮寫 LSE 依[校方資料](https://www.lse.ac.uk/people/qiwei-yao)核對。編輯 `src/data/mission.json` 或 `src/data/research-news.json` 更新文案與各則新聞封面；`src/data/welcome-content.ts` 在建置時驗證兩者並依日期排序新聞，空清單顯示暫無動態的提示。共用首頁樣式在 `src/styles/welcome.css`，元件專用樣式跟隨元件。
 
-文件 Overview 在 `src/content/docs/overview.mdx`（網址 `/overview/`）：依序介紹 TFM、能力、內嵌 Quickstart（Iris 例，摺疊區塊）、「Our products」目錄與 Next steps 卡片，使用 Starlight 原生目錄；其餘英文頁面同在 `src/content/docs/`。分組的 id 與英文標籤登記在 `src/data/collection-groups.json`（`models`、`tasks`、`applications`，標籤為 Models、Tools、Scientific Tasks）：Overview 目錄由它加上產品 frontmatter 產生，側欄則在 `astro.config.mjs` 依登記檔列出三個頂層產品分組，再由 `src/components/Sidebar.astro` 填入產品。側欄頂層依序為 Overview、三個產品分組、Playground（`src/content/docs/playground.mdx`，網址 `/playground/`，以 `PretrainingPlayground` 比較不同預訓練資料的模型預測）與 External Links（`astro.config.mjs` 設定的外部連結，取自閱讀清單頁的資源）；Model architecture 與 Reading list 兩個內部參考頁不列於側欄，由頂部橫列的 Reference 與 Overview 的 Next steps 進入。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供 Overview 內嵌例與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖，`public/demos/` 存放可下載的教學腳本。
+全站導覽 `src/content/docs/overview.mdx`（`/overview/`）介紹網站、Research 目錄、Playground 和 Reference。`Header.astro` 和 `src/navigation/sections.ts` 提供 Overview、Research、Playground、Reference 導覽；Chi-SquareLab 連回首頁。四個模組總覽在 `src/content/docs/research/`，由 `ModuleProjects.astro` 依產品的 `sidebar.label`、`sidebar.order` 和 `preview` 顯示短題名、研究問題與既有代表圖。`astro.config.mjs` 依登記檔設定側欄，`Sidebar.astro` 填入子項目：名稱進入總覽，箭頭獨立開合，當前分組自動展開，External Links 預設收起。手機選單另列 Reference。`/playground/` 使用 `PretrainingPlayground` 比較不同預訓練資料的預測。`src/data/notebook-articles.ts` 的 Quickstart 紀錄供獨立範例 `src/content/docs/reference/quickstart.mdx`（`/examples/quickstart/`）與 `/downloads/quickstart.ipynb` 共用，三篇方法案例則供 `src/content/docs/reference/` 的工作範例頁（`WorkedExample` 元件渲染）與對應 Notebook 使用。`public/assets/` 存放向量示意圖與新聞封面；`public/research/` 與 `public/products/` 存放研究圖表與下載檔。
 
 **範例執行**：下載 Notebook 後在自己的 Python 環境執行。TabPFN 9.0.0 需要相應權重，首次使用請遵照上游的存取與授權程序。資料種子已固定；運算核心、套件與權重雜湊尚未全部固定，數值可能隨環境而異。
 
@@ -64,13 +64,13 @@
 
 **已確認的架構決策**：正式站採單一文件站，三個研究方向共用版型、元件與建置流程；教學頁與可下載 Notebook 共用範例來源。[內容架構](docs/architecture.md) 記錄內容歸屬與維護方式，[網站編輯指南](docs/code-map.md) 按編輯任務說明要改哪些檔案。第 6.2 節記錄現行 Astro 建置與預覽方式。
 
-**產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。分類僅供顯示：`src/data/collection-groups.json` 登記 `models`、`heuristic-properties`、`tasks`、`applications` 四組及選填的子目錄，沒有分類頁面；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
+**產品分類決策**：Collection 是可擴充的一級產品分類；同一產品直接列在所有適用分類，不設主分類。`src/data/collection-groups.json` 登記 `models`、`heuristic-properties`、`tasks`、`applications` 四組及選填的子目錄，`slug` 對應各組的獨立總覽頁；Overview `#collections` 目錄與側欄直接連到產品頁，產品頁上的分組以純文字顯示，舊 `/collections/<id>/` 網址轉址到 `/overview/#collections`。每個收錄產品的使用教學必須寫在產品頁內，跨類共用同一頁；版本與發布資訊維護在同一產品紀錄，詳見[研究產品定位與分類規範](docs/product-protocol.md)。
 
-**工具與應用頁**：Tools、Scientific Tasks 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。各成果可在 MDX 的 `showcase` 指定工具流程或科學研究版型，兩者都可配圖。Tools 收錄 CATE，Scientific Tasks 收錄 Typhoon Lab；`/examples/science/` 用既有模擬案例示範研究版型，不列為正式產品。跨組共用同一頁，模型產品保留模型卡。
+**工具與應用頁**：Tools、Scientific Applications 中未列入 `models` 的產品採單欄 README 版型，由 `ProjectIntro.astro` 顯示用途、來源與可選的資源連結，正文提供研究問題、可執行教學與判讀限制。各成果可在 MDX 的 `showcase` 指定工具流程或科學研究版型，兩者都可配圖。Tools 收錄 CATE，Scientific Applications 收錄 Typhoon Forecasting；`/examples/science/` 用既有模擬案例示範研究版型，不列為正式產品。跨組共用同一頁，模型產品保留模型卡。
 
 **側欄定位**：進入產品頁時展開並標示該產品所在的頂層分組。跨組產品由 Overview 或側欄連結的 `?group=` 保留讀者選擇的入口，值是分組 id（例如 `?group=tasks`），不是顯示標籤；沒有有效入口時取目錄中第一個符合的組。這個顯示順序不改變產品歸屬。
 
-**撰稿位置**：分組的 id 與英文標籤登記於 `src/data/collection-groups.json`。從[產品範本](docs/templates/product.mdx) 建立 `src/content/docs/products/<product-id>.mdx`，以該檔的 `collections` 欄位列出全部適用分組，並在同檔完成 `## Walkthrough`。教學腳本以 `demo: true` 標示；第三方模型及純方法案例保留原始歸屬。
+**撰稿位置**：分組的 id、英文標籤與總覽頁 slug 登記於 `src/data/collection-groups.json`。從[產品範本](docs/templates/product.mdx) 建立 `src/content/docs/products/<product-id>.mdx`，以該檔的 `collections` 欄位列出全部適用分組，並在同檔完成 `## Walkthrough`。教學腳本以 `demo: true` 標示；第三方模型及純方法案例保留原始歸屬。
 
 **重構紀錄（顯示分組）**：初版以三個 collection 定義頁（`src/content/docs/collections/` 的 domain、statistics、science）作為讀者入口；第 1–3、5 節的讀者實驗設計即以該入口為對象，相關敘述為歷史紀錄。現行網站改為純顯示分組（models、tasks、applications），舊分類網址當時轉址至 `/#collections`（現隨 Overview 移至 `/overview/#collections`）；Quickstart、參考案例頁與 Notebook 下載不受此重構影響。
 
@@ -85,6 +85,10 @@
 **用語調整（2026-12）**：歡迎頁進入文件區的入口（頂部導覽、首屏按鈕與頁腳）由 Tutorials 改為 Docs，首屏自述改為「Tabula is where we share our work on tabular foundation models」；`astro.config.mjs` 的網站描述與 Reading list、Overview Next steps 卡片的 evaluation guides 一併改為 evaluation references，站內不再以 guide 或 tutorial 自稱。產品頁的 `## Tutorial` 統一改為 `## Walkthrough`：`ProjectIntro.astro` 與 `ProductDetails.astro` 的按鈕及錨點改為 `#walkthrough`，`scripts/check-catalog.mjs` 依新標題檢查，產品範本同步；舊的 `#tutorial` 深連結不轉址，只會落在產品頁頂部。上文「Enter the tutorials」的敘述自此為歷史紀錄；外部網站專名（PyTorch Tutorials、TensorFlow Tutorials）與第 1 節對委託的記述維持原文。
 
 **首頁 GitHub 連結（2026-12）**：歡迎頁的 GitHub 連結（頂部導覽、首屏次要按鈕與頁腳，共用 `src/pages/index.astro` 的 `github` 常數）改指向 About-Us 倉庫 <https://github.com/Chi-SquareLab/About-Us>，不再連往組織頁 <https://github.com/Chi-SquareLab>；文案維持「GitHub ↗」與「Chi-SquareLab on GitHub」。上文「並連往 GitHub 組織頁」的敘述自此為歷史紀錄；第 4 節登記的對外組織頁網址不變。
+
+**研究導覽與首頁精簡**：首頁以「Explore Tabula」進入文件，News 只顯示一次日期，`cta` 預設為 Read more。Research Vision 的三項內容由 `mission.json` 管理。研究模組總覽為 `/research/models/`、`/research/properties/`、`/research/tools/` 與 `/research/applications/`；Properties 的短標題只用於目錄和導覽，四篇產品頁保留完整研究題名。所有產品網址、下載檔與資料來源沿用原設定。以上更新取代先前無分組頁、Collections 導覽與 Docs 按鈕的設計。
+
+**全站導覽**：Overview 介紹整個平台，Iris 例由 Reading List 和 Model Architecture 進入。舊首頁與 Overview 的 Quickstart 書籤由 `src/navigation/legacy-bookmarks.ts` 維護，`src/pages/quickstart.astro` 轉到獨立範例。Properties 模組名稱本身為總覽入口（`showOverviewItem: false`），子選單僅列四項研究。
 
 ## 9. 維護守則
 

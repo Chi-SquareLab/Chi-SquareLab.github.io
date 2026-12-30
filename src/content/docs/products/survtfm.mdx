@@ -1,6 +1,11 @@
 ---
-title: "SurvTFM"
-description: "Frozen 27.6M-parameter in-context tabular survival foundation model and local workspace for continuous-time survival prediction, bias-corrected population inference, evaluation, and study design."
+title: SurvTFM
+description: SurvTFM predicts survival in continuous time. Its local workspace supports bias-corrected population inference, model evaluation, and study design.
+preview:
+  question: How can we estimate a survival curve when follow-up ends before some events occur?
+  figure:
+    src: /assets/news/survtfm-workbench.png
+    alt: SurvTFM workspace showing individual survival curves and cohort summaries.
 collections: [models]
 maintainer: "Chi-SquareLab"
 source: "https://github.com/TAO-Joker/survival-tfm-system"
@@ -11,11 +16,13 @@ model:
   baseModel: "TabICL (v2.1.1)"
 ---
 
-**SurvTFM** is a frozen continuous-time tabular survival foundation model (27,593,401 parameters) paired with a local research workspace (**SurvTFM Agent**) for applied time-to-event and reliability analysis. Given labeled support rows (observed times and event indicators) and baseline query covariates, the model produces four frozen views across 64 finite log-time hazard bins plus one tail bin, averaging their survival curves over the declared follow-up window.
+**SurvTFM** is a frozen tabular foundation model for continuous-time survival analysis (27,593,401 parameters). It comes with a local workspace, **SurvTFM Agent**, for time-to-event and reliability studies.
 
-Alongside individual survival prediction, the local workspace provides separate statistical layers for continuous-time bias-corrected population inference (`paper_inference`), IPCW model evaluation, prespecified two-group comparisons, industrial reliability qualification, and study design.
+The model takes labeled support rows (observed times and event indicators) and baseline covariates for each query. It produces four frozen views across 64 finite log-time hazard bins plus one tail bin. It averages their survival curves over the specified follow-up window.
 
-**Scientific boundaries.** Per prediction call, the local adapter accepts 2–256 support rows, 1–64 query rows, and up to 256 raw features using support-only preprocessing. All outputs remain inside the declared finite follow-up horizon with no unobserved tail extrapolation. Competing risks, left truncation, longitudinal covariate histories, causal treatment-effect identification, simultaneous confidence bands, and clinical deployment are outside the current release.
+The workspace separates individual predictions from bias-corrected population inference in continuous time (`paper_inference`). It also supports IPCW model evaluation, prespecified two-group comparisons, industrial reliability qualification, and study design.
+
+**Scope and limits.** Each prediction call accepts 2–256 support rows, 1–64 query rows, and up to 256 raw features. The adapter fits preprocessing on the support rows alone. Predictions stop at the specified follow-up horizon, with no extrapolation into the unobserved tail. Competing risks, left truncation, longitudinal covariate histories, causal treatment-effect identification, simultaneous confidence bands, and clinical deployment are outside the current release.
 
 ## Walkthrough
 
@@ -31,7 +38,7 @@ python -m venv .venv
 pip install -e ".[model]"
 ```
 
-Obtain the verified frozen checkpoint `SurvTFM.pt` through an authorized distribution channel (no automatic weight download is performed; the backend verifies its full SHA256 digest before deserialization) and point `SURVIVAL_TFM_CHECKPOINT` to the file:
+Obtain the frozen checkpoint `SurvTFM.pt` through an authorized distribution channel. The backend does not download weights automatically. It verifies the full SHA-256 digest before deserialization. Set `SURVIVAL_TFM_CHECKPOINT` to the file path:
 
 ```sh
 # Linux / macOS

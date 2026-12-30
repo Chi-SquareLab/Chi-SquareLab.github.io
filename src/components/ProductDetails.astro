@@ -159,7 +159,7 @@ const otherWeights =
       </div>
       {showMemberships && (
         <div class="tabula-product__memberships">
-          <dt>Collections</dt>
+          <dt>Research areas</dt>
           <dd>
             <ul class="tabula-tags" role="list">
               {memberships.map(({ label }) => <li class="tabula-tag">{label}</li>)}
@@ -189,7 +189,7 @@ const otherWeights =
                 <span class="tabula-menu__label">GitHub</span>
                 <span class="tabula-menu__sub">{githubSub}</span>
               </span>
-              <Icon name="external" class="tabula-menu__arrow" />
+              <span class="tabula-menu__arrow" aria-hidden="true">↗︎</span>
             </a>
           ) : (
             <span class="tabula-menu__item tabula-menu__item--muted" aria-disabled="true">
@@ -223,7 +223,7 @@ const otherWeights =
                 <span class="tabula-menu__label">Hugging Face</span>
                 <span class="tabula-menu__sub">{hfSub}</span>
               </span>
-              <Icon name="external" class="tabula-menu__arrow" />
+              <span class="tabula-menu__arrow" aria-hidden="true">↗︎</span>
             </a>
           ) : (
             <span class="tabula-menu__item tabula-menu__item--muted" aria-disabled="true">
@@ -255,7 +255,7 @@ const otherWeights =
                 <span class="tabula-menu__label">Model weights</span>
                 <span class="tabula-menu__sub">{otherWeights.sub}</span>
               </span>
-              <Icon name="external" class="tabula-menu__arrow" />
+              <span class="tabula-menu__arrow" aria-hidden="true">↗︎</span>
             </a>
           )}
         </div>
@@ -263,11 +263,11 @@ const otherWeights =
 
     {paperUrl && (
       <a class="tabula-button tabula-button--secondary" href={paperUrl.href} target="_blank" rel="noopener noreferrer">
-        Paper <Icon name="external" />
+        Paper
       </a>
     )}
     <a class="tabula-button tabula-button--secondary" href="#walkthrough">
-      Go to walkthrough <Icon name="down-arrow" />
+      Walkthrough
     </a>
   </div>
 </section>

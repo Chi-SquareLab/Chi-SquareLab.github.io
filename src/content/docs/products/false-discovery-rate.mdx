@@ -1,10 +1,17 @@
 ---
-title: False Discovery Rate (FDR)
-description: See how TFM–BGM balances false discoveries and power when selecting variables.
+title: Variable Selection
+description: We compare TFM–BGM with five other variable selection methods using empirical false discovery rate (FDR) and statistical power.
+sidebar:
+  order: 1
+preview:
+  question: Which methods retain power while keeping the false discovery rate near its target?
+  figure:
+    src: /products/false-discovery-rate/downloads/figures/linear-100.webp
+    alt: Empirical FDR and power in the linear simulation with 100 features.
 collections: [tasks]
 showcase:
   kind: tool
-  eyebrow: Variable selection
+  eyebrow: TFM–BGM
   input:
     title: Features and response
     formula: '(X_i,Y_i)'
@@ -21,7 +28,7 @@ status: Preview
 
 import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
 
-**Question:** Which features still tell us about the response after accounting for the other features?
+**Question:** Which features remain informative about the response after accounting for the others?
 
 ## Results
 

@@ -1,12 +1,12 @@
 ---
-title: Model architecture
-description: How labelled context rows and new feature rows produce predictions in a tabular foundation model.
+title: Model Architecture
+description: How labeled context rows and new feature rows produce predictions in a tabular foundation model.
 ---
 
-Read an in-context prediction as a mapping from a labelled reference table and new feature rows to a predictive output.
+A **tabular foundation model (TFM)** learns from many prediction tasks during pretraining. With **in-context learning**, it uses labeled rows from a new dataset to predict outcomes for other rows, often without updating its weights.
 
 <figure>
-  <img src="/assets/context.svg" width="450" height="296" alt="Labelled context rows and unlabelled query features enter the model, which returns a prediction." />
+  <img src="/assets/context.svg" width="450" height="296" alt="Labeled context rows and unlabeled query features enter the model, which returns a prediction." />
   <figcaption>The highlighted column in the context table holds the known targets.</figcaption>
 </figure>
 
@@ -14,13 +14,13 @@ Read an in-context prediction as a mapping from a labelled reference table and n
 
 ## Context and query rows
 
-Each context row pairs feature values with a known target. Query rows have the same feature schema, with the target withheld. Feature units, order and categorical encodings must agree between the tables.
+Each context row pairs feature values with a known target. Query rows have the same feature schema, with the target withheld. Feature units, order, and categorical encodings must agree between the tables.
 
 <span id="s1" aria-hidden="true"></span>
 
 ## A shared predictor
 
-A pretrained tabular predictor uses the context to interpret the query. In a scikit-learn interface, `fit` supplies the labelled context and `predict` or `predict_proba` requests outputs. The diagram shows information flow; internal attention layouts depend on the model and version.
+A pretrained tabular predictor uses the context to interpret the query. In a scikit-learn interface, `fit` supplies the labeled context and `predict` or `predict_proba` requests outputs. The diagram shows information flow; internal attention layouts depend on the model and version.
 
 <span id="s2" aria-hidden="true"></span>
 
@@ -28,7 +28,7 @@ A pretrained tabular predictor uses the context to interpret the query. In a sci
 
 For classification, `predict_proba` returns one probability per class for each query row, in `model.classes_` order. For regression, `predict` returns a numerical response. Hold out data that match the intended deployment setting before evaluating either output.
 
-Follow the [Quickstart](/overview/#quickstart) to see the flow with Iris, or find evaluation designs in the [Reading list](/reference/reading-list/#worked-method-examples).
+Follow the [TabPFN quickstart](/examples/quickstart/) to see the flow with Iris, or find evaluation designs in the [Reading List](/reference/reading-list/#worked-method-examples).
 
 ## Sources
 

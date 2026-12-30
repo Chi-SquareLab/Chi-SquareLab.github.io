@@ -6,6 +6,7 @@ import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 const nonEmpty = z.string().trim().min(1);
 const httpUrl = z.url({ protocol: /^https?$/ });
 
+const publicPath = z.string().regex(/^\/(?![/\\])[^\s\\]*$/);
 const sectionFragment = z.string().regex(/^#[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const workflowStep = z.object({ title: nonEmpty, detail: nonEmpty.optional(), formula: nonEmpty.optional() });
 const showcaseContent = z.discriminatedUnion('kind', [
@@ -37,6 +38,10 @@ export const collections = {
         showcase: showcaseContent.and(z.object({
           figure: z.object({ src: image(), alt: nonEmpty, caption: nonEmpty }).optional(),
         })).optional(),
+        preview: z.object({
+          question: nonEmpty,
+          figure: z.object({ src: publicPath, alt: nonEmpty }).optional(),
+        }).optional(),
         collections: z.array(z.string()).optional(),
         collectionSection: nonEmpty.optional(),
         delivery: z.array(z.string()).optional(),
@@ -45,7 +50,7 @@ export const collections = {
         sourceLabel: nonEmpty.optional(),
         resources: z.array(z.object({
           label: nonEmpty,
-          href: z.union([httpUrl, sectionFragment, z.string().regex(/^\/(?![\/\\])[^\s\\]*$/)]),
+          href: z.union([httpUrl, sectionFragment, publicPath]),
         })).optional(),
         status: z.enum(['Preview', 'Released', 'Archived']).optional(),
         release: z.string().optional(),

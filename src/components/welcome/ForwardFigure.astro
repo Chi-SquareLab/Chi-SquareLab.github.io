@@ -2,96 +2,45 @@
 import ForwardDiagram from './ForwardDiagram.astro';
 ---
 
-<div class="hero-stage" data-forward-stage>
-  <div class="stage-atmosphere" aria-hidden="true"></div>
-
-  <div class="stage-canvas" aria-hidden="true">
-    <ForwardDiagram />
+<div class="hero-stage shell" data-forward-stage>
+  <div class="hero-copy">
+    <slot />
   </div>
-
-  <!-- Interwoven foreground hero content -->
-  <div class="stage-foreground shell">
-    <div class="hero-copy">
-      <slot />
-    </div>
+  <div
+    class="stage-canvas"
+    role="img"
+    aria-label="A tabular foundation model uses context rows to predict a value and an interval for a query row."
+  >
+    <ForwardDiagram />
   </div>
 </div>
 
 <style>
   .hero-stage {
-    position: relative;
-    isolation: isolate;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
     align-items: center;
-    min-height: clamp(34rem, calc(86svh - 4.5rem), 48rem);
-    overflow: hidden;
-    border-bottom: 1px solid var(--rule);
-    background-color: var(--paper);
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding-block: clamp(2.25rem, 4.5vw, 4rem);
   }
 
-  .stage-atmosphere {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background-image:
-      radial-gradient(640px circle at var(--hx, 70%) var(--hy, 46%), rgb(var(--brand-brick-rgb) / 0.075), transparent 62%),
-      radial-gradient(520px circle at 84% 72%, rgb(var(--brand-cyan-rgb) / 0.075), transparent 58%),
-      linear-gradient(90deg, rgb(var(--brand-graphite-rgb) / 0.038) 1px, transparent 1px),
-      linear-gradient(rgb(var(--brand-graphite-rgb) / 0.038) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
-    background-position: center;
-  }
-
+  /* Keep the original diagram inks and paper together in either theme. */
   .stage-canvas {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
+    color-scheme: light;
+    background: var(--brand-ivory);
+    border-radius: 0.3rem;
+    padding-block: 0.5rem;
   }
 
-  .stage-foreground {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    padding-block: clamp(3rem, 7vh, 5.25rem);
-    pointer-events: none;
-  }
-
-  .hero-copy {
-    max-width: min(32.5rem, 41%);
-    pointer-events: auto;
-  }
-
-  /* ---- Responsive Adaptation ---- */
-  @media (max-width: 62rem) {
+  @media (max-width: 48rem) {
     .hero-stage {
-      min-height: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-    }
-
-    .stage-foreground {
-      order: 1;
-      padding-top: clamp(2.25rem, 5.5vw, 3.25rem);
-      padding-bottom: 1.5rem;
-    }
-
-    .hero-copy {
-      max-width: 40rem;
+      grid-template-columns: 1fr;
+      padding-block: 2rem 1.5rem;
     }
 
     .stage-canvas {
-      order: 2;
-      position: relative;
-      inset: auto;
-      z-index: 1;
-      padding: 0 clamp(1.15rem, 4.8vw, 4.5rem) clamp(2rem, 5vw, 3rem);
+      width: min(100%, 38rem);
+      margin-inline: auto;
     }
   }
 </style>

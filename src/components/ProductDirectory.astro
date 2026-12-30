@@ -1,28 +1,36 @@
 ---
+import { getCollection } from 'astro:content';
 import { getProductGroups } from '../data/product-groups';
 
 const groups = await getProductGroups();
+const overviews = await getCollection('docs', ({ id }) => id.startsWith('research/'));
 ---
 
 <div class="tabula-directory not-content">
-  {groups.map(({ id, label, branches, standalone }) => (
-    <section class="tabula-directory__group" aria-labelledby={`tabula-directory-${id}`}>
-      <h3 id={`tabula-directory-${id}`}>{label}</h3>
-      {[...branches, { id: '', label: '', products: standalone }]
-        .filter(({ products }) => products.length)
-        .map(({ id: sectionId, label: sectionLabel, products }) => (
-          <div class:list={{ 'tabula-directory__section': sectionId }}>
-            {sectionId && <h4 id={`tabula-directory-${sectionId}`}>{sectionLabel}</h4>}
-            <ul role="list">
-              {products.map(({ href, data }) => (
-                <li>
-                  <a href={href}>{data.title}</a>
-                  <p>{data.description}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+  {groups.map(({ id, slug, label, href, products }) => (
+    <section aria-labelledby={`tabula-directory-${id}`}>
+      <h3 id={`tabula-directory-${id}`}><a href={href}>{label}</a></h3>
+      <p>{overviews.find(page => page.id === slug)?.data.description}</p>
+      <ul role="list">
+        {products.map(product => <li><a href={product.href}>{product.label}</a></li>)}
+      </ul>
     </section>
   ))}
 </div>
+
+<style>
+  .tabula-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem 2rem;
+  }
+  section { padding-top: 1rem; border-top: 1px solid var(--tabula-line-strong); }
+  h3 { font-size: 1.13rem; letter-spacing: -.02em; font-weight: 650; line-height: 1.35; }
+  h3 a { color: var(--tabula-ink); text-decoration: none; }
+  h3 a::after { color: var(--tabula-accent); }
+  p { color: var(--tabula-muted); margin-block: .35rem .6rem; font-size: .95rem; line-height: 1.55; }
+  ul { list-style: none; padding: 0; }
+  li a { display: inline-block; font-size: .93rem; padding-block: .12rem; }
+  a { color: var(--tabula-accent); text-decoration: none; }
+  a:hover { color: var(--tabula-accent-hover); text-decoration: underline; }
+</style>

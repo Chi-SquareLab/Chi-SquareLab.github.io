@@ -1,18 +1,31 @@
 // These retired category IDs still appear in both /collections/<id>/ URLs
 // and the prototype's /#<id> and /#<id>/<section> bookmarks.
 export const legacyCollectionIds: readonly string[] = ['domain', 'statistics', 'science'];
-export const quickstartSectionIds: readonly string[] = ['s0', 's1', 's2', 'sources'];
 export const overviewPath = '/overview/';
+export const quickstartPath = '/examples/quickstart/';
+const architecturePath = '/reference/model-architecture/';
+
+// Sections that moved off the site overview.
+export const overviewRedirects = new Map([
+  ['quickstart', quickstartPath],
+  ['example', quickstartPath],
+  ...['s0', 's1', 's2', 'sources'].map(id => [id, `${quickstartPath}#${id}`] as const),
+  ['what-is-a-tfm', architecturePath],
+  ['what-can-a-tfm-do', `${architecturePath}#read-the-prediction`],
+  ['core-capabilities', `${architecturePath}#read-the-prediction`],
+]);
 
 // Content anchors from the Overview that previously lived at /.
 const overviewAnchors = new Set([
   '_top',
-  'what-is-a-tfm',
-  'what-can-a-tfm-do',
-  ...quickstartSectionIds,
+  'research',
+  'playground',
+  'reference',
   'our-products',
   'collections',
+  'research-stack',
   'tabula-directory-models',
+  'tabula-directory-heuristic-properties',
   'tabula-directory-tasks',
   'tabula-directory-applications',
   'next-steps',
@@ -20,16 +33,16 @@ const overviewAnchors = new Set([
 
 const pages: Record<string, string> = {
   overview: overviewPath,
-  architecture: '/reference/model-architecture/',
+  architecture: architecturePath,
   references: '/reference/reading-list/',
 };
 
 export function legacyBookmarkTarget(route: string, section?: string): string | undefined {
   if (route === 'quickstart') {
-    const anchor = section && quickstartSectionIds.includes(section) ? section : 'quickstart';
-    return `${overviewPath}#${anchor}`;
+    return section ? `${quickstartPath}#${encodeURIComponent(section)}` : quickstartPath;
   }
-  if (route === 'overview' && section === 'example') return `${overviewPath}#quickstart`;
+  const moved = overviewRedirects.get(route === 'overview' && section ? section : route);
+  if (moved) return moved;
   if (legacyCollectionIds.includes(route)) {
     return section ? `/examples/${route}/#${encodeURIComponent(section)}` : `${overviewPath}#collections`;
   }

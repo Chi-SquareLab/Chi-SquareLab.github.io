@@ -1,94 +1,40 @@
 ---
 title: Overview
-description: Explore tabular foundation models, try a downstream prediction, and follow our research from foundational theory to direct applications.
-template: doc
+description: Explore Chi-SquareLab’s research on tabular foundation models, compare predictions in the Playground, and find methods, code, and references.
 tableOfContents:
   maxHeadingLevel: 2
 ---
 
-import { CardGrid, Code, LinkCard } from '@astrojs/starlight/components';
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductDirectory from '../../components/ProductDirectory.astro';
-import { notebookArticles, quickstartCode } from '../../data/notebook-articles';
 
-export const iris = notebookArticles.quickstart;
-export const notebookUrl = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/downloads/quickstart.ipynb`;
-
-**Learning across tables. Discovering beyond data.** Use Tabula to explore tabular foundation models, [try a downstream prediction](#quickstart), and [navigate our research stack](#research-stack).
-
-## What is a TFM?
-
-A **tabular foundation model (TFM)** is pretrained across diverse prediction tasks to learn generalizable statistical reasoning across heterogeneous tables.
-
-Given labeled rows from a study (**context**) and unseen rows sharing the same schema (**query**), some TFMs can predict outcomes for the query rows in a single forward pass, using only the context labels as supervision for the new task.
-
-## <span id="what-can-a-tfm-do" aria-hidden="true" />Core capabilities
-
-- **General-purpose prediction:** Classification and regression across heterogeneous schemas without task-specific training.
-- **Calibrated uncertainty:** Some TFMs estimate predictive distributions or quantiles. Calibrate the resulting intervals on a separate split when needed, then check coverage on held-out data.
-- **Statistical & scientific reasoning:** Extend beyond point predictions to low-sample, high-stakes scientific inference.
-
-<details id="quickstart" class="tabula-quickstart">
-  <summary>Quickstart: a downstream example (Iris with TabPFN)</summary>
-  <p id="s0">Install TabPFN and scikit-learn with Python 3.10 or later.</p>
-  <Code lang="sh" code="python -m pip install tabpfn==9.0.0 scikit-learn" />
-  <p>On first use, TabPFN downloads its model weights. Sign in with Prior Labs and accept the <a href="https://github.com/PriorLabs/TabPFN/tree/v9.0.0#license">model weight terms</a> to get access.</p>
-  <p id="s1">Supply the training rows to <code>fit</code>, then predict class probabilities for the held-out rows.</p>
-  <Code lang="python" title="Iris classification" code={`${quickstartCode}\n\n${iris.sections[2].code}`} />
-  <p id="s2">The example prints the class order, the shape of the probability matrix, and the probabilities for the first held-out iris.</p>
-  <p id="sources">
-    <a href={notebookUrl} download="tabula-quickstart.ipynb">Download the Iris notebook (.ipynb)</a>
-    {' · '}
-    <a href={iris.sources[0].url}>TabPFN docs</a>
-    {' · '}
-    <a href={iris.sources[1].url}>Iris dataset</a>
-  </p>
-</details>
+**Tabula** brings together Chi-SquareLab’s research on tabular foundation models. Alongside our models and studies, you’ll find an interactive Playground and a collection of methods, software, and notebooks.
 
 <div class="overview-destinations" id="research-stack">
 
-## <span id="our-products" aria-hidden="true" /><span id="collections" aria-hidden="true" />How we structure TFM research
-
-We develop models and test how they behave, then use them in statistical tools and scientific applications.
+## <span id="our-products" aria-hidden="true" /><span id="collections" aria-hidden="true" /><span id="how-we-structure-tfm-research" aria-hidden="true" />Research
 
 <ProductDirectory />
 
-## Next steps
+## Playground
+
+How does pretraining affect predictions? Choose two models and vary the sample size or noise level while keeping the observations identical for both. [Compare predictions](/playground/)
+
+## <span id="next-steps" aria-hidden="true" />Reference
 
 <CardGrid>
   <LinkCard
-    title="Model architecture"
-    description="Trace how context rows and query features interact inside a TFM."
+    title="Model Architecture"
+    description="Follow a prediction from labeled examples to a new row."
     href="/reference/model-architecture/"
   />
   <LinkCard
-    title="Reading list"
-    description="Find upstream foundation papers, theoretical insights, and evaluation references."
+    title="Reading List"
+    description="Find software, evaluation methods, and worked examples with Python notebooks."
     href="/reference/reading-list/"
   />
 </CardGrid>
 
+For lab news, research priorities, and contributors, visit [Chi-SquareLab](/).
+
 </div>
-
-<script>
-  {`
-    (() => {
-      const quickstart = document.getElementById('quickstart');
-
-      function revealQuickstart() {
-        let id;
-        try {
-          id = decodeURIComponent(window.location.hash.slice(1));
-        } catch {
-          return;
-        }
-        const target = document.getElementById(id);
-        if (!target || !quickstart?.contains(target)) return;
-        quickstart.open = true;
-        target.scrollIntoView();
-      }
-
-      revealQuickstart();
-      window.addEventListener('hashchange', revealQuickstart);
-    })();
-  `}
-</script>

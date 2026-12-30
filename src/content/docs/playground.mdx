@@ -5,7 +5,7 @@ description: Explore how pretraining data changes a model’s predictions.
 
 import PretrainingPlayground from '../../components/PretrainingPlayground';
 
-## Pretraining with Different Data
+## Pretraining with different data
 
 **How much does the choice of pretraining data matter?** We start TabICLv2 from the same weights, keep the training budget fixed, and change only the kinds of functions it sees. After training, we give each model the same observations and compare its predictions.
 
@@ -31,7 +31,7 @@ Start with the step function. Compare the step-function and polynomial models at
 
 ### What changed after training?
 
-Test MAE on 288 held-out tasks, 96 per family. Each model trained for 8,192 steps. Mixed draws from all three families, one per training task.
+The table reports mean absolute error (MAE) on 288 held-out tasks, 96 per family. Each model trained for 8,192 steps. The Mixed model draws from all three families, one per training task.
 
 | Test family | Polynomial | Step | Fourier | Mixed |
 | --- | ---: | ---: | ---: | ---: |

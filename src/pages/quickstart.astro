@@ -1,20 +1,17 @@
 ---
-import { overviewPath, quickstartSectionIds } from '../navigation/legacy-bookmarks';
-
-const quickstartTarget = `${overviewPath}#quickstart`;
+import { quickstartPath } from '../navigation/legacy-bookmarks';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Quickstart moved to Overview | Tabula</title>
+    <title>TabPFN quickstart | Tabula</title>
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={new URL(overviewPath, Astro.site)} />
-    <script define:vars={{ overviewPath, quickstartTarget, quickstartSectionIds }}>
-      const section = location.hash.slice(1);
-      location.replace(quickstartSectionIds.includes(section) ? `${overviewPath}#${section}` : quickstartTarget);
+    <link rel="canonical" href={new URL(quickstartPath, Astro.site)} />
+    <script define:vars={{ quickstartPath }}>
+      location.replace(quickstartPath + location.hash);
     </script>
-    <noscript><meta http-equiv="refresh" content={`0;url=${quickstartTarget}`} /></noscript>
+    <noscript><meta http-equiv="refresh" content={`0;url=${quickstartPath}`} /></noscript>
   </head>
-  <body><p>The Quickstart is now part of <a href={quickstartTarget}>Overview</a>.</p></body>
+  <body><p><a href={quickstartPath}>Open the TabPFN quickstart →</a></p></body>
 </html>

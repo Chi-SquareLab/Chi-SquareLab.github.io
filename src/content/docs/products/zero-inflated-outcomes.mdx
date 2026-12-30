@@ -1,6 +1,13 @@
 ---
 title: Zero-Inflated Outcomes
-description: Predict whether a result is positive, or how large it is, when many observations are zero.
+description: When zeros are common, we use the number of trials to predict both the chance of any success and the fraction of successful trials.
+sidebar:
+  order: 4
+preview:
+  question: Does a zero reflect an impossible outcome or too few trials to observe a success?
+  figure:
+    src: /products/zero-inflated-outcomes/downloads/synthetic-support.webp
+    alt: Simulated observations and the boundary of the region where success is possible.
 collections: [tasks]
 showcase:
   kind: tool
@@ -48,7 +55,7 @@ $$
 
 ### Synthetic data: A boundary we can check
 
-The slide experiment uses 5,000 observations and the same five folds for both models. Weighted AUC measures how well a score ranks positive outcomes above zeros.
+The simulation uses 5,000 observations and the same five folds for both models. Weighted AUC measures how well a score ranks positive outcomes above zeros.
 
 | Positivity score | TabICL | Kumo |
 | --- | ---: | ---: |
