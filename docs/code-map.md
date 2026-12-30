@@ -81,7 +81,7 @@ Playground 是獨立文件頁 [playground.mdx](../src/content/docs/playground.md
 歡迎頁的 **News** 讀 [research-news.json](../src/data/research-news.json)。記錄依日期新到舊排序，最新一筆成為頭條，其餘列入下方清單（若陣列為空，畫面顯示暫無動態的提示）。
 
 1. 若該則頭條要配專屬封面圖，先把圖片放進 `public/assets/news/`（例如 `public/assets/news/my-paper.png`，支援 PNG、JPG、WebP、SVG）。
-2. 打開 [research-news.json](../src/data/research-news.json)，在陣列加一筆（`cta` 預設為 `Read more`，`cover` 為選填）：
+2. 打開 [research-news.json](../src/data/research-news.json)，在陣列加一筆（`cta` 預設為 `Read more`，`cover` 為選填；如需並列儲存庫入口，可加 `secondaryLink`，例如 Neu 的 `{"cta": "Neu on GitHub", "url": "https://github.com/MiyagiHazuki/Neu"}`）：
 
    ```json
    [

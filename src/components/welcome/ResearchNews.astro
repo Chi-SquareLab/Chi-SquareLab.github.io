@@ -1,5 +1,5 @@
 ---
-import { researchNews } from '../../data/welcome-content';
+import { researchNews, type NewsStory } from '../../data/welcome-content';
 import NewsCover from './NewsCover.astro';
 
 const [latest, ...archive] = researchNews;
@@ -10,6 +10,7 @@ const formatter = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'UTC',
 });
 const displayDate = (date: string) => formatter.format(new Date(date));
+const storyLinks = (story: NewsStory) => story.secondaryLink ? [story, story.secondaryLink] : [story];
 const linkArrow = (url: string) =>
   url.startsWith('/') || new URL(url).origin === Astro.site?.origin ? '→' : '↗';
 ---
@@ -25,9 +26,11 @@ const linkArrow = (url: string) =>
           </p>
           <h3 class="lead-headline"><a href={latest.url}>{latest.title}</a></h3>
           <p class="summary">{latest.summary}</p>
-          <a class="story-link" href={latest.url}>
-            {latest.cta} <span aria-hidden="true">{linkArrow(latest.url)}</span>
-          </a>
+          {storyLinks(latest).map(({ url, cta }) => (
+            <a class="story-link" href={url}>
+              {cta} <span aria-hidden="true">{linkArrow(url)}</span>
+            </a>
+          ))}
         </article>
       ) : (
         <p class="summary">No research updates yet.</p>
@@ -46,9 +49,11 @@ const linkArrow = (url: string) =>
           <div>
             <h3><a href={item.url}>{item.title}</a></h3>
             <p class="summary">{item.summary}</p>
-            <a class="story-link" href={item.url}>
-              {item.cta} <span aria-hidden="true">{linkArrow(item.url)}</span>
-            </a>
+            {storyLinks(item).map(({ url, cta }) => (
+              <a class="story-link" href={url}>
+                {cta} <span aria-hidden="true">{linkArrow(url)}</span>
+              </a>
+            ))}
           </div>
         </li>
       ))}
@@ -93,6 +98,10 @@ const linkArrow = (url: string) =>
     font-size: 0.92rem;
     font-weight: 600;
     text-decoration: none;
+  }
+
+  .story-link:not(:last-child) {
+    margin-inline-end: 1.25rem;
   }
 
   .story-link:hover,

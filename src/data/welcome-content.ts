@@ -37,6 +37,7 @@ const storySchema = z.object({
   summary: field,
   cta: field.default('Read more'),
   url: hrefOrPath,
+  secondaryLink: z.object({ cta: field, url: hrefOrPath }).optional(),
   cover: coverSchema.optional(),
 });
 
