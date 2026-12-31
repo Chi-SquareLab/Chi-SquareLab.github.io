@@ -169,6 +169,13 @@ const inReference = /^\/(reference|examples)\//.test(Astro.url.pathname);
     box-shadow: inset 3px 0 0 var(--tabula-accent);
     font-weight: 650;
   }
+  /* Highlight the whole row while keeping navigation and expansion separate. */
+  [data-product-group] > .section-label[aria-current='page'] { border-radius: .3rem 0 0 .3rem; }
+  .section-label[aria-current='page'] + details > .toggle {
+    border-radius: 0 .3rem .3rem 0;
+    background-color: var(--tabula-sidebar-active-bg);
+  }
+  .section-label[aria-current='page'] + details > .toggle:hover .caret { color: var(--tabula-accent); }
   .sidebar-list > .external { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--tabula-line); }
   .external summary { color: var(--tabula-muted); font-size: .94rem; }
   .external .sidebar-branch :global(a) { padding-inline-end: .25rem; }
