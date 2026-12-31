@@ -1,6 +1,14 @@
 ---
-title: Recovering Slopes from Function Values
-description: A curve can look right and still miss its slopes.
+title: Derivative Estimation from Function Values
+description: We use finite differences to compare the local slopes of fitted curves with those of the target functions.
+sidebar:
+  label: Derivative Estimation
+  order: 4
+preview:
+  question: A curve can look right and still miss its slopes.
+  figure:
+    src: /research/heuristic-properties/smoothness/weak-harmonic.webp
+    alt: Fitted curves and their finite-difference slopes for the Weak Harmonic example.
 collections: [heuristic-properties]
 maintainer: Chi-SquareLab
 source: /research/heuristic-properties/smoothness/function-and-slope-summary.csv
@@ -12,7 +20,7 @@ import ResearchFigure from '../../../components/ResearchFigure.astro';
 import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
 
 - **Data:** Clean observations from Cusp, Weierstrass, and Weak Harmonic. Models see only function values.
-- **Question:** Does a good curve fit also get the slopes right?
+- **Question:** How well does an accurate curve fit recover local slopes?
 - **Baselines:** Kernel ridge, boosted trees, splines, and wavelets, compared with Kumo Large.
 
 ## The targets
@@ -85,4 +93,4 @@ $$
 
 In the [saved results](/research/heuristic-properties/smoothness/function-and-slope-summary.csv), compare Kumo’s value and slope errors for Weak Harmonic at 1,000 and 5,000 rows.
 
-[Back to function approximation](/products/nonparametric-function-approximation/).
+[Related study: Function Approximation](/products/nonparametric-function-approximation/).

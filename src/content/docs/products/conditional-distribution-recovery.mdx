@@ -1,6 +1,14 @@
 ---
-title: Recovering Conditional Distributions
-description: See whether a model can predict the shape of an outcome, not just one value.
+title: Conditional Distribution Estimation
+description: We compare estimated and true conditional distributions under several noise patterns, including noise that varies with the input.
+sidebar:
+  label: Conditional Distributions
+  order: 3
+preview:
+  question: How much information is lost when we predict only a single value?
+  figure:
+    src: /research/heuristic-properties/distribution/independent-densities.webp
+    alt: Estimated and true densities for a Gaussian mixture, Cauchy, exponential, and uniform noise.
 collections: [heuristic-properties]
 maintainer: Chi-SquareLab
 source: /research/heuristic-properties/distribution/wasserstein-risks.csv
@@ -24,7 +32,7 @@ $$
 $$
 
 <ResearchFigure zoom path="/research/heuristic-properties/distribution/gaussian-convergence" height={689} alt="Distribution error for three methods under Gaussian noise.">
-  <strong>Figure 1.</strong> When the noise really is Gaussian, GLR has the lowest error at 5,000 rows.
+  <strong>Figure 1.</strong> Under Gaussian noise, GLR has the lowest error at 5,000 rows.
 </ResearchFigure>
 
 ## 2. What if the noise isn’t Gaussian?

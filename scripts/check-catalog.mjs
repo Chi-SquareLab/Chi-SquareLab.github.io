@@ -41,6 +41,8 @@ const isHttpUrl = (value) => {
   }
 };
 
+const isModelLink = link => isNonEmptyString(link?.label) && isHttpUrl(link?.href);
+
 for (const id of records) {
   const require = (ok, message) => { if (!ok) throw new Error(`products/${id}: ${message}`); };
   require(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id), 'use a stable, lowercase product ID');
@@ -77,6 +79,14 @@ for (const id of records) {
       'collectionSection must belong to a collection listed on this page');
   }
 
+  const previewImage = meta.preview?.figure?.src;
+  if (previewImage !== undefined) {
+    const publicDir = resolve(root, 'public');
+    const image = resolve(publicDir, `.${previewImage}`);
+    require(image.startsWith(`${publicDir}${sep}`) && statSync(image, { throwIfNoEntry: false })?.isFile(),
+      'preview.figure.src must reference an existing image in public/');
+  }
+
   if (meta.source.startsWith('/')) {
     const publicDir = resolve(root, 'public');
     const source = resolve(publicDir, `.${meta.source}`);
@@ -97,11 +107,13 @@ for (const id of records) {
       'model.tasks must be a non-empty list of strings',
     );
     require(isNonEmptyString(meta.model.baseModel), 'model.baseModel is required for models products');
-    if (meta.model.weights !== undefined) {
-      require(isHttpUrl(meta.model.weights), 'model.weights must be an HTTP(S) URL');
+    const { weights, paper } = meta.model;
+    if (weights !== undefined) {
+      require(isHttpUrl(weights) || (Array.isArray(weights) && weights.length && weights.every(isModelLink)),
+        'model.weights must be an HTTP(S) URL or a non-empty list of labeled links');
     }
-    if (meta.model.paper !== undefined) {
-      require(isHttpUrl(meta.model.paper), 'model.paper must be an HTTP(S) URL');
+    if (paper !== undefined) {
+      require(isHttpUrl(paper) || isModelLink(paper), 'model.paper must be an HTTP(S) URL or a labeled link');
     }
   }
 

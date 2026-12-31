@@ -1,10 +1,12 @@
 ---
-title: Typhoon Lab
-description: Test whether past forecast errors improve typhoon tracks and narrow uncertainty regions.
+title: Typhoon Forecasting
+description: We replay archived forecasts for four typhoons to test whether errors available at forecast time help correct predicted storm positions.
+preview:
+  question: Can past forecast errors improve typhoon tracks or narrow prediction regions without reducing coverage?
 collections: [applications]
 showcase:
   kind: tool
-  eyebrow: Scientific application
+  eyebrow: Forecast evaluation
   badge: Residual ICL
   input:
     title: Paired track forecasts
@@ -19,14 +21,14 @@ maintainer: Qiuhan99
 source: https://qiuhan99.github.io/typhoon-lab/
 sourceLabel: Open live archive
 resources:
-  - label: View GitHub repo
+  - label: GitHub
     href: https://github.com/Qiuhan99/typhoon-lab
 status: Preview
 ---
 
 <span id="when-does-residual-feedback-actually-help" aria-hidden="true"></span>
 
-## Scientific Question
+## Scientific question
 
 Do residuals available at issue time reduce typhoon track error or shrink 90% prediction regions without reducing coverage?
 
@@ -40,7 +42,7 @@ Availability timestamps are proxies. The snapshot omits inference code, weights,
 
 ## Approach
 
-Match by issue, valid time, and lead; keep replays separate. Given observed center $p_i$ and base forecast $\hat p_i^B$, a second frozen TabPFN predicts $\hat r_i$ from residuals available by issue time $t_i$ ($a_j$ is availability time):
+Match forecasts by issue time, valid time, and lead time. Analyze replays separately. Given observed center $p_i$ and base forecast $\hat p_i^B$, a second frozen TabPFN predicts $\hat r_i$ from residuals available by issue time $t_i$ ($a_j$ is availability time):
 
 $$
 \begin{aligned}
@@ -62,7 +64,7 @@ $$
 
 <span id="interpret-the-output" aria-hidden="true"></span>
 
-## Results and Findings
+## Results and findings
 
 | Paired evaluation | Pairs | Base | + Feedback |
 | --- | ---: | ---: | ---: |

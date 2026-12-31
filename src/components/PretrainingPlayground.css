@@ -18,6 +18,10 @@
 }
 
 .pretraining-controls > div { min-width: 0; }
+@media (max-width: 30rem) {
+  .pretraining-controls { grid-template-columns: 1fr; }
+  .pretraining-panel .pretraining-plot text { font-size: 22px; }
+}
 .pretraining-controls label { font-size: .875rem; font-weight: 650; }
 .pretraining-controls select {
   display: block;

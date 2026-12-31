@@ -1,6 +1,14 @@
 ---
-title: Approximating Functions from Noisy Data
-description: See which methods recover jumps, narrow peaks, and fast waves from noisy observations.
+title: Function Approximation from Noisy Data
+description: Five methods estimate curves with jumps, narrow peaks, and rapid oscillations under different noise conditions.
+sidebar:
+  label: Function Approximation
+  order: 1
+preview:
+  question: Can models recover sharp peaks and sudden jumps from noisy observations?
+  figure:
+    src: /research/heuristic-properties/approximation/benchmarks.webp
+    alt: HeaviSine, Bumps, and Doppler illustrate jumps, peaks, and oscillations.
 collections: [heuristic-properties]
 maintainer: Chi-SquareLab
 source: /research/heuristic-properties/approximation/l2-summary.csv
@@ -11,8 +19,8 @@ status: Preview
 import ResearchFigure from '../../../components/ResearchFigure.astro';
 import ResearchFigureSwitcher from '../../../components/ResearchFigureSwitcher.astro';
 
-- **Data:** $y_i=f(x_i)+\varepsilon_i$ at equally spaced points $x_i\in[0,1]$. We use clean, Gaussian, and Cauchy observations.
-- **Question:** Can the model recover the clean curve?
+- **Data:** $y_i=f(x_i)+\varepsilon_i$ at equally spaced points $x_i\in[0,1]$. We compare noiseless observations with observations subject to Gaussian or Cauchy noise.
+- **Question:** Can the model recover the underlying function?
 - **Baselines:** Kernel ridge (KRR), boosted trees (LightGBM), splines (MARS), and wavelets (SureShrink), compared with Kumo Large.
 
 ## The targets
@@ -116,4 +124,4 @@ $$
 
 In the [saved results](/research/heuristic-properties/approximation/l2-summary.csv), filter to Bumps at 5,000 rows. Compare the rankings with and without noise.
 
-[Next: checking whether the fitted slopes are right](/products/function-slope-recovery/).
+[Related study: Derivative Estimation](/products/function-slope-recovery/).

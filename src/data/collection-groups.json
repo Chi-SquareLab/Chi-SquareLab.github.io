@@ -1,6 +1,6 @@
 [
-  { "id": "models", "label": "Models" },
-  { "id": "heuristic-properties", "label": "Properties" },
-  { "id": "tasks", "label": "Tools" },
-  { "id": "applications", "label": "Scientific Tasks" }
+  { "id": "models", "label": "Models", "slug": "research/models", "showOverviewItem": false },
+  { "id": "heuristic-properties", "label": "Properties", "slug": "research/properties", "showOverviewItem": false },
+  { "id": "tasks", "label": "Tools", "slug": "research/tools", "showOverviewItem": false },
+  { "id": "applications", "label": "Scientific Applications", "slug": "research/applications", "showOverviewItem": false }
 ]

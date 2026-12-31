@@ -12,8 +12,8 @@ export interface NotebookArticle {
   }[];
 }
 
-// Overview and the downloadable Iris notebook share this prediction code.
-export const quickstartCode = `from sklearn.datasets import load_iris
+// The worked example and the downloadable Iris notebook share this prediction code.
+const quickstartCode = `from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
 from tabpfn import TabPFNClassifier
 

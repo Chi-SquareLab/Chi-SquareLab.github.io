@@ -5,12 +5,13 @@ import { Code, LinkButton } from '@astrojs/starlight/components';
 import { notebookArticles, type NotebookArticle, type NotebookArticleId } from '../data/notebook-articles.ts';
 
 interface Props {
-  id: Exclude<NotebookArticleId, 'quickstart'>;
+  id: NotebookArticleId;
 }
 
 const { id } = Astro.props;
 const { showcase } = Astro.locals.starlightRoute.entry.data;
 const article: NotebookArticle = notebookArticles[id];
+const exampleLabel = id === 'quickstart' ? 'Worked example · Iris dataset' : 'Worked example · Simulated data';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const filename = `tabula-${id}.ipynb`;
 // Keep the section fragments used by the prototype's links.
@@ -24,14 +25,14 @@ const sections = article.sections.map((section, index) => ({
 
 {showcase ? (
   <>
-    <ResearchShowcase content={showcase} exampleLabel="Worked example · Simulated data">
+    <ResearchShowcase content={showcase} exampleLabel={exampleLabel}>
       <LinkButton slot="action" href={`${base}/downloads/${id}.ipynb`} download={filename} icon="download" variant="secondary">Download notebook</LinkButton>
     </ResearchShowcase>
     <p>{article.intro}</p>
   </>
 ) : (
   <>
-    <p><strong>Worked method example · Simulated data.</strong> This walkthrough is part of the reference library and is outside the product catalog.</p>
+    <p><strong>{exampleLabel}</strong></p>
     <p>{article.intro}</p>
     <LinkButton href={`${base}/downloads/${id}.ipynb`} download={filename} icon="download" variant="secondary">Download notebook (.ipynb)</LinkButton>
   </>
@@ -50,7 +51,7 @@ const sections = article.sections.map((section, index) => ({
   sections.map(({ anchor, title, text, code, cell }) => (
     <>
       <AnchorHeading level={2} id={anchor}>{title}</AnchorHeading>
-      <p>{text}</p>
+      {anchor === 's0' ? <slot name="setup"><p>{text}</p></slot> : <p>{text}</p>}
       {code && <Code lang="python" code={code} title={`In [${cell}] · Python`} />}
     </>
   ))

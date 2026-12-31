@@ -1,7 +1,17 @@
 @import './palette.css';
 
 :root {
-  --sl-sidebar-width: 15.5rem;
+  --sl-sidebar-width: 18.5rem;
+  --sl-sidebar-pad-x: .875rem;
+  --sl-content-width: 49rem;
+  --sl-content-pad-x: clamp(1.15rem, 3.2vw, 2.75rem);
+  --sl-text-h1: clamp(1.9rem, 2.7vw, 2.5rem);
+  --sl-text-h2: clamp(1.45rem, 1.9vw, 1.7rem);
+  --sl-text-h3: clamp(1.15rem, 1.5vw, 1.3rem);
+  --sl-text-h4: 1.08rem;
+  --sl-line-height: 1.7;
+  --sl-line-height-headings: 1.24;
+  --sl-content-gap-y: 1rem;
   --tabula-mono: var(--sl-font-system-mono);
   --tabula-ink: var(--brand-graphite);
   --tabula-muted: var(--brand-gray);
@@ -19,12 +29,7 @@
   --tabula-technical: var(--brand-cyan);
   --tabula-positive: var(--brand-sage);
   --tabula-gold: var(--brand-gold);
-  --tabula-released: #edf3ef;
   --tabula-released-ink: #3c594d;
-  --tabula-preview: #eaf1f3;
-  --tabula-preview-ink: var(--brand-cyan);
-  --tabula-demo: #f6efe3;
-  --tabula-demo-ink: #6d5224;
 }
 
 :root[data-theme='light'] {
@@ -82,113 +87,134 @@
   --tabula-fill-accent: var(--brand-crimson);
   --tabula-fill-accent-hover: var(--brand-burgundy);
   --tabula-button-text: var(--brand-ivory);
-  --tabula-sidebar-active-bg: rgb(var(--brand-crimson-rgb) / 0.24);
+  --tabula-sidebar-active-bg: rgb(231 146 158 / .13);
   --tabula-sidebar-active-ink: var(--brand-ivory);
   --tabula-technical: #7db4c1;
   --tabula-positive: #8eb3a3;
   --tabula-gold: #d4b885;
-  --tabula-released: #263630;
   --tabula-released-ink: #9cc1b2;
-  --tabula-preview: #21343a;
-  --tabula-preview-ink: #8ec6d2;
-  --tabula-demo: #3a3225;
-  --tabula-demo-ink: #e4caa0;
 }
 
-/* Give the product heading enough scroll range to land below the fixed header,
-   even on tall screens where the directory is near the end of Overview. */
+/* Starlight uses one width for both rails. Give the local outline less space
+   than the research navigation, leaving room for full-width experiment plots. */
+@media (min-width: 72rem) {
+  [data-has-toc] :is(.right-sidebar-container, .main-pane) { --sl-sidebar-width: 15rem; }
+  .right-sidebar-panel { padding: 2rem 1.25rem; }
+  .right-sidebar-panel .sl-container { width: 12.5rem; max-width: 100%; }
+  .right-sidebar-panel h2 { font-size: .95rem; margin: 0 0 .75rem; }
+  .right-sidebar-panel a {
+    padding-block: .38rem;
+    border-inline-start: 2px solid var(--tabula-line);
+    border-radius: 0;
+    font-size: .875rem;
+    line-height: 1.4;
+    color: var(--tabula-muted);
+  }
+  .right-sidebar-panel a[aria-current] {
+    border-color: var(--tabula-accent);
+    color: var(--tabula-accent);
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 49.999rem) {
+  .sidebar-pane { background: var(--sl-color-bg-sidebar); }
+  mobile-starlight-toc .display-current { color: var(--tabula-accent); font-weight: 550; }
+}
+@media (max-width: 39rem) {
+  html[data-has-toc] { --sl-mobile-toc-height: 3.5rem; }
+  mobile-starlight-toc .display-current { white-space: normal; line-height: 1.25; }
+}
+
+.main-pane { min-width: 0; }
+.main-pane:has(.module-projects) { --sl-content-width: 58rem; }
+.content-panel .sl-container { margin-inline: var(--sl-content-margin-inline, auto); }
+.content-panel:has(h1) { padding-block: clamp(1.65rem, 3.3vw, 3rem) 0; }
+.content-panel + .content-panel { padding-block-start: 1rem; border-top: 0; }
+main h1 {
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: -.035em;
+  font-weight: 670;
+}
+.sl-markdown-content {
+  color: var(--tabula-ink);
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content > :is(p, ul, ol) { max-width: 76ch; }
+.sl-markdown-content > p { text-wrap: pretty; }
+.sl-markdown-content .module-question {
+  font-size: clamp(1.1rem, 1.45vw, 1.26rem);
+  line-height: 1.45;
+  letter-spacing: -.012em;
+}
+.module-question + p { margin-top: .55rem; color: var(--tabula-muted); }
+.sl-markdown-content .sl-heading-wrapper { padding-inline-end: .5rem; letter-spacing: -.023em; text-wrap: pretty; }
+.sl-markdown-content * + .level-h2, .overview-destinations { margin-top: 2.25rem; }
+.sl-markdown-content * + .level-h3 { margin-top: 1.6rem; }
+.sl-markdown-content .sl-heading-wrapper + :is(p, ul, ol) { margin-top: .7rem; }
+.sl-markdown-content :is(ul, ol):not(.not-content, .not-content *) { padding-inline-start: 1.35rem; }
+.sl-markdown-content li + li:not(.not-content *) { margin-top: .45rem; }
+.sl-markdown-content :is(figure, table, research-figure-switcher):not(.not-content *, .expressive-code *) {
+  margin-block: 1.45rem;
+  margin-inline: 0;
+}
+.sl-markdown-content figure:not(.not-content *, .expressive-code *) img {
+  margin-inline: auto;
+  border-radius: .2rem;
+}
+.sl-markdown-content figcaption:not(.not-content *, .expressive-code *) {
+  margin-top: .75rem;
+  color: var(--tabula-muted);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.sl-markdown-content figcaption strong { color: var(--tabula-ink); }
+.sl-markdown-content table {
+  max-width: 100%;
+  font-variant-numeric: tabular-nums;
+  font-size: .94rem;
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+.sl-markdown-content :is(th, td) { padding: .65rem .9rem; vertical-align: top; }
+.sl-markdown-content :is(th, td)[align="right"] { white-space: nowrap; }
+.sl-markdown-content thead th { border-bottom-color: var(--sl-color-gray-4); }
+.sl-markdown-content .katex-display { margin-block: 1.25rem; padding-block: .2rem; overflow-x: auto; }
+.sl-markdown-content .katex { font-size: 1.08em; }
+.sl-markdown-content .katex svg { display: inline; max-width: none; height: inherit; }
+.sl-markdown-content code { overflow-wrap: anywhere; }
+.sl-markdown-content a { text-underline-offset: .17em; text-decoration-thickness: 1px; }
+:where(a, summary, select, button):focus-visible {
+  outline: 2px solid var(--tabula-accent);
+  outline-offset: 3px;
+}
+
+/* Mark link destinations in copy and calls to action. Leave navigation,
+   downloads with icons, heading permalinks and linked figures uncluttered. */
+:where(.sl-markdown-content :is(p, li, td, figcaption) a:not(.not-content *, [download], :has(img, svg)),
+  .project-intro a:not([download]), .tabula-product__actions > a, .tabula-directory a,
+  .topbar .dropdown a, .external a)::after {
+  content: '\a0→' / '';
+  font-size: .95em;
+  line-height: 1;
+}
+:where(.sl-markdown-content, .external) a[href^="http"]:not(.tabula-menu__item, :has(img, svg))::after {
+  content: '\a0↗\fe0e' / '';
+}
+
 .overview-destinations:has(#our-products:target, #collections:target) {
   min-block-size: calc(100vh - var(--sl-nav-height));
 }
-
-/* Keep Overview compact within Starlight's standard doc layout. */
-.sl-markdown-content:has(> .tabula-quickstart) {
-  --sl-content-gap-y: 0.75rem;
-  --sl-text-h2: var(--sl-text-2xl);
+.sl-markdown-content .sl-link-card {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
 }
+.sl-link-card:hover .title, .sl-link-card .icon { color: var(--tabula-accent); }
+.sl-link-card:hover { background: transparent; }
 
-.sl-markdown-content:has(> .tabula-quickstart) > .sl-heading-wrapper + :is(p, ul) {
-  margin-block-start: 0.5rem;
-}
-
-.sl-markdown-content:has(> .tabula-quickstart) > * + .level-h2 {
-  margin-block-start: 1.5rem;
-}
-
-.tabula-quickstart {
-  --sl-details-border-color: var(--tabula-line-strong);
-  --sl-details-border-color--hover: var(--tabula-accent);
-
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--sl-details-border-color);
-  border-radius: 0.5rem;
-  background: var(--tabula-surface);
-}
-
-.tabula-quickstart[open] > summary {
-  margin-block-end: 0.5rem;
-}
-
-.tabula-directory {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 0.75rem 1rem;
-}
-
-.tabula-directory__group {
-  padding-block-start: 0.5rem;
-  border-block-start: 1px solid var(--tabula-line);
-}
-
-.tabula-directory__group h3 {
-  margin-block-end: 0.25rem;
-  color: var(--tabula-ink);
-  font-size: 1.0625rem;
-  font-weight: 680;
-  line-height: 1.25;
-}
-
-.tabula-directory__section {
-  margin-block: 0.65rem;
-  padding-inline-start: 0.75rem;
-  border-inline-start: 1px solid var(--tabula-line);
-}
-
-.tabula-directory__section h4 {
-  margin-block-end: 0.25rem;
-  color: var(--tabula-ink);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.tabula-directory__group ul,
-.tabula-product__facts ul {
-  padding: 0;
-  list-style: none;
-}
-
-.tabula-directory__group a {
-  color: var(--tabula-accent);
-  font-weight: 660;
-  text-decoration: underline;
-  text-underline-offset: 0.19em;
-}
-
-.tabula-directory__group a:hover {
-  color: var(--tabula-accent-hover);
-}
-
-.tabula-directory__group li + li {
-  margin-block-start: 0.5rem;
-}
-
-.tabula-directory__group p {
-  color: var(--tabula-muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.tabula-quickstart > summary:focus-visible,
 :where(.tabula-directory, .tabula-product) a:focus-visible {
   outline: 3px solid var(--tabula-accent);
   outline-offset: 3px;
@@ -222,14 +248,14 @@
 }
 
 .tabula-button--secondary {
-  border-color: var(--tabula-line-strong);
-  background: var(--tabula-surface);
-  color: var(--tabula-ink);
+  color: var(--tabula-accent);
+  padding-inline: 0;
+  gap: 0;
+  border: 0;
 }
 
 .tabula-button--secondary:hover {
-  border-color: var(--tabula-accent);
-  color: var(--tabula-accent);
+  text-decoration: underline;
 }
 
 .tabula-button svg {
@@ -241,128 +267,87 @@
   outline-offset: 3px;
 }
 
-/* Product identity card sits immediately before the authored MDX. */
+/* Keep status and access links in view; specifications expand in place. */
 .tabula-product {
-  padding: clamp(1rem, 2.25vw, 1.5rem);
-  border: 1px solid var(--tabula-line);
-  border-inline-start: 3.5px solid var(--tabula-fill-accent);
-  border-radius: 0.875rem;
-  background: var(--tabula-surface);
-  color: var(--tabula-ink);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tabula-line);
 }
 
-.tabula-product__heading,
-.tabula-product__actions,
-.tabula-tags {
+.tabula-product__specs summary,
+.tabula-product__byline,
+.tabula-product__actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: .25rem 1rem;
 }
 
-.tabula-product__heading {
+.tabula-product__specs summary {
+  min-height: 2.5rem;
+  list-style: none;
+  cursor: pointer;
   justify-content: space-between;
-  margin-block-end: 1rem;
+  color: var(--tabula-muted);
+  font-size: .9rem;
+  line-height: 1.5;
 }
 
-.tabula-product__heading h2 {
-  font-size: 1.25rem;
-  font-weight: 680;
-  line-height: 1.2;
-}
-
-.tabula-tag {
+.tabula-product__specs summary::-webkit-details-marker { display: none; }
+.tabula-product__byline { gap: .65rem; }
+.tabula-product__specs :is(.model-status, #tabula-product-title) {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--tabula-line);
-  border-radius: 999px;
-  background: var(--tabula-soft);
-  color: var(--tabula-muted);
-  font-size: 0.75rem;
-  font-weight: 660;
-  line-height: 1.4;
+  gap: .3rem;
+  font-weight: 600;
 }
 
-.tabula-tag[data-tone]::before {
-  width: 0.36rem;
-  height: 0.36rem;
-  border-radius: 100%;
-  background: currentColor;
-  content: '';
+.tabula-product__specs summary:hover #tabula-product-title { color: var(--tabula-accent); }
+.tabula-product__specs[open] svg { transform: rotate(90deg); }
+.tabula-product__byline > span + span {
+  padding-inline-start: .65rem;
+  border-inline-start: 1px solid var(--tabula-line-strong);
 }
-
-.tabula-tag[data-tone='demo'] {
-  border-color: rgb(var(--brand-gold-rgb) / 0.45);
-  background: var(--tabula-demo);
-  color: var(--tabula-demo-ink);
-}
-
-.tabula-tag[data-tone='demo']::before {
-  background: var(--tabula-gold);
-}
-
-.tabula-tag[data-tone='preview'] {
-  border-color: transparent;
-  background: var(--tabula-preview);
-  color: var(--tabula-preview-ink);
-}
-
-.tabula-tag[data-tone='released'] {
-  border-color: transparent;
-  background: var(--tabula-released);
-  color: var(--tabula-released-ink);
-}
-
-.tabula-tag[data-tone='task'] {
-  border-color: rgb(var(--brand-cyan-rgb) / 0.25);
-  background: var(--tabula-preview);
-  color: var(--tabula-preview-ink);
-}
-
-.tabula-tag[data-tone='task']::before {
-  display: none;
-}
+.model-status[data-tone='preview'] { color: var(--tabula-technical); }
+.model-status[data-tone='released'] { color: var(--tabula-released-ink); }
 
 .tabula-product__facts {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem 1.25rem;
-}
-
-.tabula-product__facts--triple {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.tabula-product__span {
-  grid-column: 1 / -1;
-}
-
-.tabula-product__facts dt {
-  margin-block-end: 0.3rem;
-  color: var(--tabula-muted);
-  font: 650 0.71875rem / 1.35 var(--tabula-mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-
-.tabula-product__facts dd {
-  font-size: 0.9375rem;
+  gap: .35rem;
+  margin-block: .5rem 1rem;
+  font-size: .93rem;
   line-height: 1.5;
-  overflow-wrap: anywhere;
 }
 
-.tabula-product__memberships {
-  grid-column: 1 / -1;
-  padding-block-start: 0.85rem;
-  border-block-start: 1px solid var(--tabula-line);
+.tabula-product__facts > div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: .5rem;
 }
 
-.tabula-product__actions {
-  gap: 0.625rem;
-  margin-block-start: 1rem;
+.tabula-product__facts dt { color: var(--tabula-muted); }
+.tabula-product__actions { margin-block-start: .65rem; gap: .15rem clamp(.9rem, 1.5vw, 1.4rem); }
+
+/* The report and examples share native disclosures, including keyboard controls. */
+.sl-markdown-content details.model-note {
+  padding: 0;
+  margin-block: 1rem 0;
+  border: 0;
+  border-top: 1px solid var(--tabula-line);
 }
+.sl-markdown-content .model-note + .model-note { margin-block-start: 0; }
+.sl-markdown-content .model-note[open] { padding-bottom: 1rem; }
+.sl-markdown-content .model-note > summary {
+  margin: 0;
+  padding: .72rem 0;
+  color: var(--tabula-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.sl-markdown-content .model-note[open] > summary { margin-bottom: 0; }
+.sl-markdown-content .model-note > summary:hover,
+.sl-markdown-content .model-note > summary::before { color: var(--tabula-accent); }
+.sl-markdown-content .model-note > summary + * { margin-top: .35rem; }
+.model-note > [id] { scroll-margin-top: 3.5rem; }
 
 .tabula-menu {
   position: relative;
@@ -391,13 +376,12 @@
   inset-block-start: calc(100% + 0.45rem);
   inset-inline-start: 0;
   z-index: 20;
-  min-width: 16.5rem;
-  max-width: min(21rem, calc(100vw - 3rem));
+  width: min(21rem, calc(100vw - 4.75rem));
   padding: 0.35rem;
   border: 1px solid var(--tabula-line-strong);
   border-radius: 0.65rem;
   background: var(--tabula-surface);
-  box-shadow: 0 18px 36px -20px rgb(var(--brand-graphite-rgb) / 0.38);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .07);
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -453,13 +437,13 @@ a.tabula-menu__item:hover {
 .tabula-menu__sub {
   color: var(--tabula-muted);
   font: 500 0.7rem / 1.3 var(--tabula-mono);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tabula-menu__arrow {
   color: var(--tabula-muted);
+  font-size: 1rem;
+  line-height: 1;
   flex: none;
 }
 
@@ -467,17 +451,11 @@ a.tabula-menu__item:hover .tabula-menu__arrow {
   color: var(--tabula-accent);
 }
 
-@media (max-width: 36rem) {
-  .tabula-product__facts--triple {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 29rem) {
-  .tabula-product__facts,
-  .tabula-product__facts--triple {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@media (max-width: 25rem) {
+  .tabula-product__actions .tabula-menu__trigger { padding-inline: .6rem; }
+  .sl-markdown-content:has(.tabula-product) :is(th, td) { padding-inline: .4rem; }
+  .tabula-product__specs summary { font-size: .83rem; column-gap: .5rem; }
+  .tabula-product__facts > div { grid-template-columns: 6.5rem 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

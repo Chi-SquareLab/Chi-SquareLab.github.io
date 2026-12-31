@@ -12,7 +12,7 @@ Tabula 收錄團隊能交到使用者手中的研究成果。**分類的單位�
 
 | 層級 | 管理的對象 | 判斷方式 |
 | --- | --- | --- |
-| 一級：Collection | 一類研究需求的顯示分組，可容納多個產品 | 說清楚這一類服務哪些任務，讓維護者能判斷下一個產品是否適用。分組只登記 id 與英文標籤（`src/data/collection-groups.json`），沒有分類頁面；側欄與 Overview 目錄顯示標籤，產品的 `collections` 與 `?group=` 網址只用 id。 |
+| 一級：Collection | 一類研究需求的顯示分組，可容納多個產品 | 說清楚這一類服務哪些任務，讓維護者能判斷下一個產品是否適用。分組登記 id、英文標籤與總覽頁 slug（`src/data/collection-groups.json`）；側欄與 Overview 目錄顯示標籤，產品的 `collections` 與 `?group=` 網址只用 id。 |
 | 二級：Product | 有明確用途、可獨立取得與使用、有人負責維護的具名成果 | 使用者能選擇這項成果完成一件事，維護者能指出交付物、使用方法及官方來源。每個產品有一個穩定識別碼。 |
 
 產品之下記錄各次**發布**（哪個版本或日期）及其**交付物**（使用者實際取得的套件、權重、CLI 或網頁應用）。版本與交付形式都可增加，不必另設產品類別。論文、資料與評估報告提供依據，可分別關聯到相關產品或版本。
@@ -21,18 +21,18 @@ Tabula 收錄團隊能交到使用者手中的研究成果。**分類的單位�
 
 ## 如何判定分組
 
-分組識別碼為 `models`、`heuristic-properties`、`tasks`、`applications`，側欄與 Overview 目錄顯示的標籤依序為 Models、Properties、Tools、Scientific Tasks（標籤見登記檔，順序即顯示順序）。標籤只是顯示文字：產品 frontmatter 的 `collections`、跨組產品連結的 `?group=` 一律寫識別碼，改名不影響歸屬。判準如下：
+分組識別碼為 `models`、`heuristic-properties`、`tasks`、`applications`，側欄與 Overview 目錄顯示的標籤依序為 Models、Properties、Tools、Scientific Applications（標籤見登記檔，順序即顯示順序）。標籤只是顯示文字：產品 frontmatter 的 `collections`、跨組產品連結的 `?group=` 一律寫識別碼，改名不影響歸屬。判準如下：
 
 | Collection | 收錄判準 | 邊界例子 |
 | --- | --- | --- |
 | **models**（Models） | 產品交付或適配表格基礎模型，或支援其推論與工作台流程（例如現行收錄的 **SurvTFM**，交付凍結連續時間生存表格模型與本地工作台）。應清楚說明目標領域、支援任務與模型基底。 | 領域適配或自研的表格基礎模型與其推論系統可收錄；與表格基礎模型無特定關聯的一般資料整理工具，不因同樣處理表格而收錄。 |
 | **heuristic-properties**（Properties） | 檢驗輸入或設定改變時，模型的輸出如何變化。每頁對應一個可檢驗的性質，列出公式、條件、結果和限制，並提供可核對的 Walkthrough。 | TabICL 的特徵縮放實驗；區分標準化管線的效果與模型本身的對稱性。不同模型對同一性質的比較可共用一頁。 |
 | **tasks**（Tools） | 提供可重用的統計計算或方法，說明結果的計算方式與單位。 | CATE 使用不同資料集檢驗同一項通用的處理效應估計方法。 |
-| **applications**（Scientific Tasks） | 產品把分析能力用於具體的實驗或觀測工作：處理實測批次、比較條件、決定下一步量測。應指出對應的實驗或觀測問題。 | Typhoon Lab 用歷史颱風路徑比較預報修正前後的位置誤差與預測區域涵蓋率；僅採用科學資料集做通用效能測試，則記為測試資料來源。 |
+| **applications**（Scientific Applications） | 產品把分析能力用於具體的實驗或觀測工作：處理實測批次、比較條件、決定下一步量測。應指出對應的實驗或觀測問題。 | Typhoon Forecasting 用歷史颱風路徑比較預報修正前後的位置誤差與預測區域涵蓋率；僅採用科學資料集做通用效能測試，則記為測試資料來源。 |
 
-每個產品至少屬於一組；逐組按其實際支援的任務判定。**符合兩組就直接列在兩組，沒有主次，共用同一份產品紀錄及網址。** 新的使用者需求超出既有範圍時，可新增一個分組：先寫出該組的收錄判準與邊界例子，在登記檔加入 id 與標籤（側欄與 Overview 目錄會自動列出這一組），再指定適用產品。分組變更不改產品識別碼；跨組統計產品總數時只計一次。
+每個產品至少屬於一組；逐組按其實際支援的任務判定。**符合兩組就直接列在兩組，沒有主次，共用同一份產品紀錄及網址。** 新的使用者需求超出既有範圍時，可新增一個分組：先寫出該組的收錄判準與邊界例子，在登記檔加入 id、標籤與 slug，並在 `src/content/docs/research/` 撰寫模組總覽，再指定適用產品。分組變更不改產品識別碼；跨組統計產品總數時只計一次。
 
-Properties 直接列出四個研究頁：點預測收斂、條件分布恢復、函數逼近與斜率恢復。各頁以 `collections: [heuristic-properties]` 登記，Overview 和側欄共用這份資料。研究頁提供圖說、完整 PDF 與可檢查結果的資料表。
+Properties 直接列出四個研究頁：函數逼近、點預測收斂、條件分布估計與導數估計。各頁以 `collections: [heuristic-properties]` 登記，Overview 和側欄共用這份資料。研究頁提供圖說、完整 PDF 與可檢查結果的資料表。
 
 ## 如何決定是一個產品、另一個產品，或配套材料
 
@@ -40,28 +40,29 @@ Properties 直接列出四個研究頁：點預測收斂、條件分布恢復、
 
 - **跨類的一個產品**：上述跨批次區間套件既提供統計區間，也服務實驗決策，列入 tasks 與 applications 兩組。若網頁應用只是讓使用者上傳同一份輸入、取得同一結果，它是同一產品的另一個入口。
 - **共用技術的兩個產品**：假設團隊另行交付一套實驗排程應用，研究者輸入預算與可用儀器，取得下一輪實驗排程。即使內部調用了上述套件，只要排程應用可獨立採用、維護與發布，就另列一個產品，並記錄其依賴。
-- **配套材料**：教讀者調用套件的 Notebook 歸為教學；其中的批次切分、指標與結果歸為該版本的評估紀錄。教學引用的第三方套件標明上游歸屬。Scientific Tasks 的資源連結指向該研究的資料、程式碼或論文。Playground 的互動練習從側欄的獨立入口（`/playground/`）開啟。
+- **配套材料**：教讀者調用套件的 Notebook 歸為教學；其中的批次切分、指標與結果歸為該版本的評估紀錄。教學引用的第三方套件標明上游歸屬。Scientific Applications 的資源連結指向該研究的資料、程式碼或論文。Playground 的互動練習從側欄的獨立入口（`/playground/`）開啟。
 
 ## 產品元信息協議（身份卡）
 
-每份產品 MDX 都保留 frontmatter 與 `## Walkthrough`。**Models** 顯示模型卡；**Properties**、**Tools** 與 **Scientific Tasks** 的非模型產品採用學術專案 README 版型，一開始用 `description` 說明用途，再以主要按鈕提供 `source`，旁列選填的 `resources`（`label`、`href`）與教學入口。作品可選用 `showcase.kind: tool` 或 `study`：前者用「輸入 → 方法 → 輸出」介紹能力，後者用研究問題、主圖與圖說、證據與解讀介紹應用。主圖可用方法圖、軟體截圖或有來源的結果圖；示意圖與模擬案例須註明性質，沒有圖時仍可用文字呈現。工具從可執行的最小範例帶入，應用從研究問題帶入；結果旁寫出資料量與判讀限制。跨分類共用一頁，版型不隨側欄入口而改變。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
+每份產品 MDX 都保留 frontmatter 與 `## Walkthrough`。**Models** 顯示模型卡；**Properties**、**Tools** 與 **Scientific Applications** 的非模型產品採用學術專案 README 版型，一開始用 `description` 說明用途，再以主要按鈕提供 `source`，旁列選填的 `resources`（`label`、`href`）與教學入口。作品可選用 `showcase.kind: tool` 或 `study`：前者用「輸入 → 方法 → 輸出」介紹能力，後者用研究問題、主圖與圖說、證據與解讀介紹應用。主圖可用方法圖、軟體截圖或有來源的結果圖；示意圖與模擬案例須註明性質，沒有圖時仍可用文字呈現。工具從可執行的最小範例帶入，應用從研究問題帶入；結果旁寫出資料量與判讀限制。跨分類共用一頁，版型不隨側欄入口而改變。詳細的授權條款、推論硬體需求、參數與輸入輸出細部規格留在 GitHub 或 Hugging Face 頁面維護，不在網站重複抄寫。
 
 ### 共通欄位（所有大類）
 
 - **必填**：`title`、`description`（一句話定位）、`collections`、`status`（`Preview`／`Released`／`Archived`）、`maintainer`、`source`（GitHub／主頁網址或站內檔案；非模型產品若程式尚未公開，可指向本頁已呈現的結果章節，如 `#interpret-the-output`）。
+- **總覽與導覽**：`sidebar.label` 和 `sidebar.order` 可設定短標題及順序；`preview.question` 說明研究問題，`preview.figure` 可引用已發布的代表圖（`src` 是 `public/` 下的站內絕對路徑，`alt` 為替代文字）。
 - **選填**：`release`（獨立的產品版本標記；程式碼版本號留在 GitHub 維護，不強制填入）、`demo`（教學範例標記）、`delivery`（交付形式）、`access`（有特殊申請或存取條件時才填）。
 
 ### `models` 專屬元信息（`model:` 區塊）
 
-凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。產品頁頂部的 **Model card** 只呈現這組身份卡欄位（`Domain`、`Base model`、`Maintainer`、`Release`、`Tasks`、狀態標籤與跳轉按鈕，不顯示 `Delivery`／`Access`；僅跨多個大類時才顯示 `Collections`）：
+凡列入 `models` 的產品，除共通必填欄位外，frontmatter 必須提供 `model:` 區塊，由 `scripts/check-catalog.mjs` 與 `src/content.config.ts` 於建置時驗證。頁首直接顯示狀態、維護者及取得模型、閱讀報告和操作範例的入口；**Model details** 展開後列出 `Domain`、`Base model`、`Tasks` 和選填的 `Release`。僅跨多個大類時顯示 `Research areas`，不顯示 `Delivery`／`Access`。
 
 | 欄位 | 必要性 | 說明與範例 |
 | --- | --- | --- |
 | `model.domain` | **必填** | 適用領域，例如 `General`、`Materials`、`Biomedical`、`Building energy` |
 | `model.tasks` | **必填** | 支援任務的非空陣列，例如 `["Classification", "Regression"]`、`["Quantile"]` |
 | `model.baseModel` | **必填** | 模型來源或基底，例如 `From scratch`、`TabPFN v2`、`TabICL`（無特定基底的輔助範例可填 `Model-agnostic`） |
-| `model.weights` | 選填 | 權重頁面連結（例如 Hugging Face `https://huggingface.co/...`） |
-| `model.paper` | 選填 | 對應論文連結（arXiv / DOI） |
+| `model.weights` | 選填 | 權重頁面網址；多個檢查點可用非空的 `{ label, href }` 清單，例如 [Neu](../src/content/docs/products/neu.mdx) |
+| `model.paper` | 選填 | 論文網址（預設標籤 Paper），或 `{ label, href }`，可標為 Technical report |
 
 `tasks` 與 `applications` 的大類專屬元信息待對應產品開發完成後再行約定。
 

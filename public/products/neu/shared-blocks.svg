@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="396" viewBox="0 0 576 396" role="img" aria-labelledby="title desc">
+  <title id="title">Neu: three shared Transformer blocks</title>
+  <desc id="desc">Each checkpoint runs the same three blocks one to eight times. EvokeAttention combines seven states per row between passes. The classifier has 3.77 million parameters and the regressor has 4.40 million.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#395e66"/>
+    </marker>
+    <marker id="return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#962338"/>
+    </marker>
+  </defs>
+  <rect width="576" height="396" fill="white"/>
+  <g font-family="Arial, sans-serif" fill="#24262b">
+    <text x="32" y="53" font-family="Georgia, serif" font-size="38" font-weight="bold">Neu</text>
+    <text x="544" y="51" text-anchor="end" font-size="22" fill="#962338">1–8 passes</text>
+    <path d="M32 75H544 M32 292H544 M288 313V372" fill="none" stroke="#d8d2ce" stroke-width="1.5"/>
+    <g text-anchor="middle">
+      <g fill="#edf4f5" stroke="#395e66" stroke-width="1.8">
+        <rect x="71" y="107" width="116" height="60" rx="7"/>
+        <rect x="230" y="107" width="116" height="60" rx="7"/>
+        <rect x="389" y="107" width="116" height="60" rx="7"/>
+      </g>
+      <g font-size="22" font-weight="bold" fill="#294f59">
+        <text x="129" y="145">Block 1</text>
+        <text x="288" y="145">Block 2</text>
+        <text x="447" y="145">Block 3</text>
+      </g>
+      <g fill="none" stroke="#395e66" stroke-width="2.5" marker-end="url(#arrow)">
+        <path d="M23 137H66"/><path d="M188 137H225"/><path d="M347 137H384"/><path d="M506 137H552"/>
+      </g>
+      <path d="M525 137V213Q525 229 509 229H67Q51 229 51 213V142" fill="none" stroke="#962338" stroke-width="2.5" marker-end="url(#return)"/>
+      <rect x="160" y="197" width="256" height="67" rx="8" fill="#faf0f2"/>
+      <text x="288" y="225" fill="#922039" font-size="23" font-weight="bold">EvokeAttention</text>
+      <text x="288" y="250" fill="#702437" font-size="19">7 states per row</text>
+      <g font-weight="bold" font-size="30">
+        <text x="151" y="335">3.77M</text><text x="425" y="335">4.40M</text>
+      </g>
+      <g fill="#545962" font-size="20">
+        <text x="151" y="364">Classification</text><text x="425" y="364">Quantile regression</text>
+      </g>
+    </g>
+  </g>
+</svg>

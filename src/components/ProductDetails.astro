@@ -78,29 +78,18 @@ const intro = {
   resources: data.resources,
 };
 const exampleLabel = data.demo ? 'Instructional example' : undefined;
-const weightsUrl = parseHttpUrl(model?.weights);
-const paperUrl = parseHttpUrl(model?.paper);
+const paper = typeof model?.paper === 'string' ? { label: 'Paper', href: model.paper } : model?.paper;
 
 const githubHref = source?.kind === 'github' ? source.href : undefined;
 const githubSub = source?.kind === 'github' ? source.sub : 'Not linked yet';
 
-const hfHref =
-  weightsUrl && isHost(weightsUrl, 'huggingface.co')
-    ? weightsUrl.href
-    : source?.kind === 'huggingface'
-      ? source.href
-      : undefined;
-const hfSub =
-  weightsUrl && isHost(weightsUrl, 'huggingface.co')
-    ? shortPath(weightsUrl)
-    : source?.kind === 'huggingface'
-      ? source.sub
-      : 'Not linked yet';
-
-const otherWeights =
-  weightsUrl && !isHost(weightsUrl, 'huggingface.co')
-    ? { href: weightsUrl.href, sub: shortPath(weightsUrl) }
-    : undefined;
+const weights = model?.weights ?? (source?.kind === 'huggingface' ? source.href : []);
+const weightLinks = (typeof weights === 'string' ? [{ href: weights, label: undefined }] : weights)
+  .map(({ href, label }) => {
+    const url = new URL(href);
+    const onHub = isHost(url, 'huggingface.co');
+    return { href, onHub, sub: shortPath(url), label: label ?? (onHub ? 'Hugging Face' : 'Model weights') };
+  });
 ---
 
 {!model ? (
@@ -116,58 +105,29 @@ const otherWeights =
   )
 ) : (
 <section class="tabula-product not-content" aria-labelledby="tabula-product-title">
-  <div class="tabula-product__heading">
-    <h2 id="tabula-product-title">Model card</h2>
-    <div class="tabula-tags">
-      {data.demo && <span class="tabula-tag" data-tone="demo">Demo</span>}
-      {data.status && (
-        <span class="tabula-tag" data-tone={data.status.toLowerCase()}>
-          <span class="sr-only">Status: </span>{data.status}
-        </span>
-      )}
-    </div>
-  </div>
-
-    <dl class:list={['tabula-product__facts', { 'tabula-product__facts--triple': !data.release }]}>
-      <div>
-        <dt>Domain</dt>
-        <dd>{model.domain}</dd>
-      </div>
-      <div>
-        <dt>Base model</dt>
-        <dd>{model.baseModel}</dd>
-      </div>
-      {data.maintainer && (
-        <div>
-          <dt>Maintainer</dt>
-          <dd>{data.maintainer}</dd>
-        </div>
-      )}
-      {data.release && (
-        <div>
-          <dt>Release</dt>
-          <dd>{data.release}</dd>
-        </div>
-      )}
-      <div class="tabula-product__span">
-        <dt>Tasks</dt>
-        <dd>
-          <ul class="tabula-tags" role="list">
-            {model.tasks.map((task) => <li class="tabula-tag" data-tone="task">{task}</li>)}
-          </ul>
-        </dd>
-      </div>
+  <details class="tabula-product__specs">
+    <summary>
+      <span class="tabula-product__byline">
+        {data.status && (
+          <span class="model-status" data-tone={data.status.toLowerCase()}>
+            <span class="sr-only">Status: </span>{data.status}
+          </span>
+        )}
+        {data.demo && <span>Demo</span>}
+        {data.maintainer && <span><span class="sr-only">Maintainer: </span>{data.maintainer}</span>}
+      </span>
+      <span id="tabula-product-title">Model details <Icon name="right-caret" size="1rem" /></span>
+    </summary>
+    <dl class="tabula-product__facts">
+      <div><dt>Domain</dt><dd>{model.domain}</dd></div>
+      <div><dt>Base model</dt><dd>{model.baseModel}</dd></div>
+      {data.release && <div><dt>Release</dt><dd>{data.release}</dd></div>}
+      <div><dt>Tasks</dt><dd>{model.tasks.join(', ')}</dd></div>
       {showMemberships && (
-        <div class="tabula-product__memberships">
-          <dt>Collections</dt>
-          <dd>
-            <ul class="tabula-tags" role="list">
-              {memberships.map(({ label }) => <li class="tabula-tag">{label}</li>)}
-            </ul>
-          </dd>
-        </div>
+        <div><dt>Research areas</dt><dd>{memberships.map(({ label }) => label).join(', ')}</dd></div>
       )}
     </dl>
+  </details>
 
   <div class="tabula-product__actions">
       <details class="tabula-menu" data-access-menu>
@@ -189,7 +149,7 @@ const otherWeights =
                 <span class="tabula-menu__label">GitHub</span>
                 <span class="tabula-menu__sub">{githubSub}</span>
               </span>
-              <Icon name="external" class="tabula-menu__arrow" />
+              <span class="tabula-menu__arrow" aria-hidden="true">↗︎</span>
             </a>
           ) : (
             <span class="tabula-menu__item tabula-menu__item--muted" aria-disabled="true">
@@ -205,27 +165,29 @@ const otherWeights =
             </span>
           )}
 
-          {hfHref ? (
-            <a class="tabula-menu__item" href={hfHref} target="_blank" rel="noopener noreferrer">
-              <span class="tabula-menu__logo tabula-menu__logo--hf" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="18" height="18">
-                  <circle cx="12" cy="11.5" r="8.5" fill="#f0c351" stroke="#24262b" stroke-width="1.35" />
-                  <circle cx="9.1" cy="10.1" r="1.15" fill="#24262b" />
-                  <circle cx="14.9" cy="10.1" r="1.15" fill="#24262b" />
-                  <circle cx="7.4" cy="12.2" r="1.15" fill="#b8624d" opacity="0.55" />
-                  <circle cx="16.6" cy="12.2" r="1.15" fill="#b8624d" opacity="0.55" />
-                  <path d="M9.1 13.5c.75 1.35 1.75 1.95 2.9 1.95s2.15-.6 2.9-1.95" fill="none" stroke="#24262b" stroke-width="1.35" stroke-linecap="round" />
-                  <path d="M5.4 16.4c-.9-.9-1.4-2.1-.6-2.9.6-.6 1.5-.1 2.1.7.4-.6 1.1-.6 1.5 0 .4.6.2 1.6-.5 2.4-.7.8-1.8.6-2.5-.2Z" fill="#f0c351" stroke="#24262b" stroke-width="1.2" stroke-linejoin="round" />
-                  <path d="M18.6 16.4c.9-.9 1.4-2.1.6-2.9-.6-.6-1.5-.1-2.1.7-.4-.6-1.1-.6-1.5 0-.4.6-.2 1.6.5 2.4.7.8 1.8.6 2.5-.2Z" fill="#f0c351" stroke="#24262b" stroke-width="1.2" stroke-linejoin="round" />
-                </svg>
+          {weightLinks.length ? weightLinks.map(({ label, href, sub, onHub }) => (
+            <a class="tabula-menu__item" href={href} target="_blank" rel="noopener noreferrer">
+              <span class="tabula-menu__logo" aria-hidden="true">
+                {onHub ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18">
+                    <circle cx="12" cy="11.5" r="8.5" fill="#f0c351" stroke="#24262b" stroke-width="1.35" />
+                    <circle cx="9.1" cy="10.1" r="1.15" fill="#24262b" />
+                    <circle cx="14.9" cy="10.1" r="1.15" fill="#24262b" />
+                    <circle cx="7.4" cy="12.2" r="1.15" fill="#b8624d" opacity="0.55" />
+                    <circle cx="16.6" cy="12.2" r="1.15" fill="#b8624d" opacity="0.55" />
+                    <path d="M9.1 13.5c.75 1.35 1.75 1.95 2.9 1.95s2.15-.6 2.9-1.95" fill="none" stroke="#24262b" stroke-width="1.35" stroke-linecap="round" />
+                    <path d="M5.4 16.4c-.9-.9-1.4-2.1-.6-2.9.6-.6 1.5-.1 2.1.7.4-.6 1.1-.6 1.5 0 .4.6.2 1.6-.5 2.4-.7.8-1.8.6-2.5-.2Z" fill="#f0c351" stroke="#24262b" stroke-width="1.2" stroke-linejoin="round" />
+                    <path d="M18.6 16.4c.9-.9 1.4-2.1.6-2.9-.6-.6-1.5-.1-2.1.7-.4-.6-1.1-.6-1.5 0-.4.6-.2 1.6.5 2.4.7.8 1.8.6 2.5-.2Z" fill="#f0c351" stroke="#24262b" stroke-width="1.2" stroke-linejoin="round" />
+                  </svg>
+                ) : <Icon name="external" />}
               </span>
               <span class="tabula-menu__text">
-                <span class="tabula-menu__label">Hugging Face</span>
-                <span class="tabula-menu__sub">{hfSub}</span>
+                <span class="tabula-menu__label">{label}</span>
+                <span class="tabula-menu__sub">{sub}</span>
               </span>
-              <Icon name="external" class="tabula-menu__arrow" />
+              <span class="tabula-menu__arrow" aria-hidden="true">↗︎</span>
             </a>
-          ) : (
+          )) : (
             <span class="tabula-menu__item tabula-menu__item--muted" aria-disabled="true">
               <span class="tabula-menu__logo tabula-menu__logo--hf" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="18" height="18">
@@ -241,33 +203,20 @@ const otherWeights =
               </span>
               <span class="tabula-menu__text">
                 <span class="tabula-menu__label">Hugging Face</span>
-                <span class="tabula-menu__sub">{hfSub}</span>
+                <span class="tabula-menu__sub">Not linked yet</span>
               </span>
             </span>
-          )}
-
-          {otherWeights && (
-            <a class="tabula-menu__item" href={otherWeights.href} target="_blank" rel="noopener noreferrer">
-              <span class="tabula-menu__logo" aria-hidden="true">
-                <Icon name="external" />
-              </span>
-              <span class="tabula-menu__text">
-                <span class="tabula-menu__label">Model weights</span>
-                <span class="tabula-menu__sub">{otherWeights.sub}</span>
-              </span>
-              <Icon name="external" class="tabula-menu__arrow" />
-            </a>
           )}
         </div>
       </details>
 
-    {paperUrl && (
-      <a class="tabula-button tabula-button--secondary" href={paperUrl.href} target="_blank" rel="noopener noreferrer">
-        Paper <Icon name="external" />
+    {paper && (
+      <a class="tabula-button tabula-button--secondary" href={paper.href} target="_blank" rel="noopener noreferrer">
+        {paper.label}
       </a>
     )}
     <a class="tabula-button tabula-button--secondary" href="#walkthrough">
-      Go to walkthrough <Icon name="down-arrow" />
+      Walkthrough
     </a>
   </div>
 </section>

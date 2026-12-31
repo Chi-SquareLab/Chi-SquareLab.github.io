@@ -1,0 +1,153 @@
+---
+title: Neu
+description: A compact tabular foundation model for classification and quantile regression. Neu runs one to eight passes through the same three Transformer blocks.
+sidebar:
+  order: 2
+preview:
+  question: Can a model run more layers at inference time without storing more weights?
+  figure:
+    src: /products/neu/shared-blocks.svg
+    alt: Neu reuses three Transformer blocks for one to eight passes. The classifier has 3.77M parameters and the regressor has 4.40M.
+collections: [models]
+maintainer: Chi-SquareLab
+source: https://github.com/MiyagiHazuki/Neu
+status: Released
+release: "500K · 31 Dec 2026"
+model:
+  domain: General tabular data
+  baseModel: Looped Transformer
+  tasks: [Classification, Regression, Quantile estimation]
+  weights:
+    - label: Classification weights
+      href: https://huggingface.co/Hazuk1/Neu-Classification
+    - label: Regression weights
+      href: https://huggingface.co/Hazuk1/Neu-Regression
+  paper:
+    label: Preview report
+    href: https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf
+---
+
+**[Neu](https://github.com/MiyagiHazuki/Neu)** is a compact tabular foundation model for edge devices. It runs **one to eight passes** through the same three Transformer blocks without adding parameters.
+
+- [NeuClassifier](https://huggingface.co/Hazuk1/Neu-Classification) · **3.77M** parameters (15.19 MB). Probabilities for two or more classes.
+- [NeuRegressor](https://huggingface.co/Hazuk1/Neu-Regression) · **4.40M** parameters (17.71 MB). Conditional means and quantiles.
+
+Both checkpoints were trained for 500,000 steps. The new classifier uses Neu’s own preprocessing and handles more than ten classes through error-correcting output codes. It requires the new classification weights. The regressor is unchanged.
+
+## How the loop works
+
+Neu encodes the table once. Each pass lets query rows attend to labeled rows. Between passes, [EvokeAttention](https://github.com/MiyagiHazuki/Neu/blob/b94a3ce631cb37a0c8a2f07404252c854d9f6653/src/model/attention.py#L260) combines each row’s initial state with six intermediate outputs, two per block. The final pass goes straight to the prediction head.
+
+## Parameter efficiency
+
+Eight passes through three blocks give 24 block evaluations with just three sets of weights. EvokeAttention considers seven states per row at every transition. More passes still cost computation, and attending to more labeled rows can increase memory use.
+
+<figure>
+  <img src="/products/neu/shared-blocks.svg" width="576" height="396" alt="Neu reuses three Transformer blocks for one to eight passes. The classifier has 3.77M parameters and the regressor has 4.40M." />
+  <figcaption>Neu uses the feedback path only between passes. <a href="https://github.com/MiyagiHazuki/Neu/tree/b94a3ce631cb37a0c8a2f07404252c854d9f6653#inside-the-loop">Inside the loop</a></figcaption>
+</figure>
+
+<details class="model-note">
+<summary>Earlier preview: parameter efficiency</summary>
+
+The [preliminary report, Table 3](https://huggingface.co/Hazuk1/Neu-Regression/resolve/ff7a44de1c6c38949ca374d63e7291604884fedc/report/Neu-Technical-Report.pdf#page=6) evaluated a different, 3.78M-parameter classifier. Its classification weights are incompatible with the current release.
+
+In that comparison, Neu Preview ranked first in normalized Elo gain per million parameters among the 18 models in the top 25 on both boards. Its score of 13.244 was 3.36 times that of TabPFN-2.6. Causilo 1.5 led both boards by absolute Elo.
+
+<figure>
+  <img src="/products/neu/parameter-efficiency.svg" width="576" height="396" alt="Preview efficiency scores: Neu Preview 13.244, TabPFN-2.6 3.943, EXAONE-Tabular 3.018, Kumo Tabular-S 2.678, and Seldon-Mini 2.651." />
+  <figcaption>The report scaled each board from zero at 1,000 Elo to 100 at the leader, then divided the average gain by the mean parameter count in millions (4.09 for Neu Preview). This metric favors small models and does not measure latency or peak memory.</figcaption>
+</figure>
+
+</details>
+
+## Benchmark results
+
+The 500K checkpoints completed **2,816 official splits**. These [unofficial rankings](https://github.com/MiyagiHazuki/Neu/tree/b94a3ce631cb37a0c8a2f07404252c854d9f6653#benchmark-results) exclude imputed entries. Compare Elo scores only within the same leaderboard.
+
+| Benchmark | All-task rank | Elo |
+| --- | ---: | ---: |
+| BeyondArena core2k | 14 / 44 | 1232.8 |
+| TabArena v0.1 | 23 / 109 | 1671.5 |
+
+<details class="model-note">
+<summary>Evaluation protocol</summary>
+
+We reproduced the [published leaderboard snapshot](https://huggingface.co/spaces/TabArena/leaderboard/tree/97c2070a61f36fdd1ab0dfbabefd9784554904fa) before adding Neu and refitting Elo on each board. Each dataset had equal weight. We recomputed 49 BeyondArena splits after a group aggregation fix.
+
+The replay used eight ensemble members, eight passes and seed 0. Classification used all labeled rows. Regression used up to 200,000 rows per member. The benchmarks applied additional preprocessing before inference and retained all test rows.
+
+</details>
+
+## Walkthrough
+
+Install Neu, then choose a CPU example. Each downloads its matching checkpoint and predicts four unseen rows from 256 synthetic examples. `fit` prepares the context without changing the weights.
+
+Both estimators accept `max_context_size` (default: 200,000 labeled rows per ensemble member). Pass `None` to use every training row. The limit does not apply to query rows.
+
+<details class="model-note">
+<summary>Install Neu</summary>
+
+Use Python 3.11 or later with Git installed. The examples pin the [implementation](https://github.com/MiyagiHazuki/Neu/tree/b94a3ce631cb37a0c8a2f07404252c854d9f6653) and both checkpoint revisions.
+
+```sh
+python -m pip install huggingface_hub \
+  "git+https://github.com/MiyagiHazuki/Neu.git@b94a3ce631cb37a0c8a2f07404252c854d9f6653"
+```
+
+</details>
+
+<details class="model-note">
+<summary>Classification: compare one and eight passes</summary>
+<div id="classification-compare-one-and-eight-passes">
+
+```python
+from huggingface_hub import hf_hub_download
+from sklearn.datasets import make_classification
+from neu import NeuClassifier
+
+weights = hf_hub_download(
+    "Hazuk1/Neu-Classification", "neu-classification.pt",
+    revision="0e346c8899a1835f417fc2bcd011d38c0409318d",
+)
+X, y = make_classification(
+    n_samples=260, n_features=8, n_informative=5, n_classes=3, random_state=0
+)
+model = NeuClassifier(model_path=weights, device="cpu")
+model.fit(X[:256], y[:256])
+print(model.classes_)
+for depth in ("instant", "max"):
+    probabilities = model.predict_proba(X[256:], thinking=depth)
+    print(depth, probabilities[0].round(3))
+```
+
+With the default eight ensemble members, the columns follow class order `[0, 1, 2]`. For the first query, the probability of class 1 rises from **0.685** with one pass (`instant`) to **0.995** with eight (`max`). Greater confidence on one row does not establish higher accuracy.
+
+</div>
+</details>
+
+<details class="model-note">
+<summary>Regression: estimate a range</summary>
+<div id="regression-estimate-a-range">
+
+```python
+from huggingface_hub import hf_hub_download
+from sklearn.datasets import make_friedman1
+from neu import NeuRegressor
+
+weights = hf_hub_download(
+    "Hazuk1/Neu-Regression", "neu-regression.pt",
+    revision="c6fafb586a91c6c87c6f88c410b6bf29c35624c9",
+)
+X, y = make_friedman1(n_samples=260, noise=1.0, random_state=0)
+model = NeuRegressor(model_path=weights, n_estimators=1, device="cpu")
+model.fit(X[:256], y[:256])
+mean = model.predict(X[256:])
+quantiles = model.predict_quantiles(X[256:], quantiles=[0.1, 0.5, 0.9])
+print(mean[-1].round(2), quantiles[-1].round(2))
+```
+
+For the last query, the mean is **13.72** and the median is **13.78**. The 10th and 90th percentiles give a nominal 80% prediction interval of **[12.14, 15.21]**. Check coverage on held-out observations before using these intervals for decisions.
+
+</div>
+</details>

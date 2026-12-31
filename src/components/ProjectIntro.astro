@@ -12,7 +12,7 @@ interface Props {
 const { description, source, resources = [] } = Astro.props;
 const links: ResourceLink[] = [
   ...resources,
-  { label: 'Jump to walkthrough', href: '#walkthrough' },
+  { label: 'Walkthrough', href: '#walkthrough' },
 ];
 ---
 
@@ -22,7 +22,7 @@ const links: ResourceLink[] = [
     <ul role="list">
       {source && <li>
         <a class="tabula-button tabula-button--primary" href={source.href} download={source.download || undefined}>
-          <Icon name={source.download ? 'download' : source.href.startsWith('#') ? 'down-arrow' : 'external'} size="1rem" />{source.label}
+          {source.download && <Icon name="download" size="1rem" />}{source.label}
         </a>
       </li>}
       {links.map((link) => (
@@ -35,8 +35,8 @@ const links: ResourceLink[] = [
 </header>
 
 <style>
-  .project-intro { padding-block-end: 0.2rem; }
-  p { margin: 0; max-width: 64ch; font-size: 1.125rem; line-height: 1.55; color: var(--sl-color-white); }
+  .project-intro { padding-block-end: .35rem; }
+  p { margin: 0; max-width: 64ch; font-size: 1.09rem; line-height: 1.6; color: var(--sl-color-gray-2); text-wrap: pretty; }
   ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; margin: 0.85rem 0 0; padding: 0; list-style: none; }
   a:not(.tabula-button) { display: inline-block; padding-block: 0.2rem; color: var(--sl-color-text-accent); font-size: 0.9375rem; font-weight: 600; text-underline-offset: 0.2em; }
   a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -1,56 +1,110 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import Search from '@astrojs/starlight/components/Search.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import { overviewPath } from '../navigation/legacy-bookmarks';
+import { researchLinks, referenceLinks } from '../navigation/sections';
 
+const path = Astro.url.pathname;
 const links = [
-  ['Overview', overviewPath],
-  ['Collections', `${overviewPath}#our-products`],
-  ['Reference', '/reference/model-architecture/'],
+  { label: 'Overview', href: overviewPath },
+  { label: 'Research', items: researchLinks, active: /^\/(products|research)\//.test(path) },
+  { label: 'Playground', href: '/playground/' },
+  { label: 'Reference', items: referenceLinks, active: /^\/(examples|reference)\//.test(path) },
 ];
-
-function currentSection(path: string) {
-  if (/^\/(products|collections)\//.test(path)) return 'Collections';
-  if (/^\/(examples|reference)\//.test(path)) return 'Reference';
-}
-
-const isOverview = Astro.locals.starlightRoute.id === 'overview';
-const section = isOverview ? 'Overview' : currentSection(Astro.url.pathname);
 ---
-<div class="topbar flex items-center">
-  <a class="brand" href="/"><img src="/assets/atlas.svg" alt="" width="32" height="32"/>Tabula</a>
-  <nav aria-label="Main navigation" data-overview-nav={isOverview ? '' : undefined}>
-    {links.map(([label, href]) => (
-      <a href={href} aria-current={label === section ? 'location' : undefined}>{label}</a>
+<div class="topbar">
+  <div class="identity">
+    <a class="lab" href="/" aria-label="Chi-SquareLab home">
+      <img src="/assets/chi-squarelab.svg" alt="" width="30" height="30" />
+      Chi-SquareLab
+    </a>
+    <span aria-hidden="true">/</span>
+    <a class="brand" href={overviewPath}>Tabula</a>
+  </div>
+  <nav aria-label="Main navigation">
+    {links.map(link => link.items ? (
+      <details name="tabula-navigation">
+        <summary aria-current={link.active ? 'location' : undefined}>
+          {link.label}<Icon name="right-caret" size="1rem" />
+        </summary>
+        <div class="dropdown">
+          {link.items.map(({ href, label }) => (
+            <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </div>
+      </details>
+    ) : (
+      <a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a>
     ))}
   </nav>
   <div class="tools"><Search /><span class="appearance"><ThemeSelect /></span></div>
 </div>
 <script>
-  import { overviewPath } from '../navigation/legacy-bookmarks';
-
-  function syncOverviewNavigation() {
-    const nav = document.querySelector('nav[data-overview-nav]');
-    if (!nav) return;
-    const inDirectory = location.hash === '#collections' || location.hash === '#our-products';
-    for (const link of nav.querySelectorAll<HTMLAnchorElement>('a')) {
-      const active = inDirectory
-        ? link.hash === '#our-products'
-        : link.pathname === overviewPath && !link.hash;
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
+  for (const menu of document.querySelectorAll<HTMLDetailsElement>('details[name="tabula-navigation"]')) {
+    const closeOutside = (event: Event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+    window.addEventListener('pagehide', () => { menu.open = false; });
   }
-  syncOverviewNavigation();
-  window.addEventListener('hashchange', syncOverviewNavigation);
-  window.addEventListener('pageshow', syncOverviewNavigation);
 </script>
 <style>
-  .topbar {height:100%; gap:clamp(.75rem,3vw,2.4rem)}
-  .brand {display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--sl-color-white);font-size:1.35rem;font-weight:720;letter-spacing:-.04em}
-  nav,.tools {display:flex;align-items:center;gap:1.3rem}
-  nav {height:100%} nav a {display:inline-flex;align-items:center;height:100%;text-decoration:none;font-size:.9rem;color:var(--sl-color-text);border-bottom:2px solid transparent}
-  nav a[aria-current],nav a:hover {color:var(--sl-color-text-accent);border-color:currentColor}
-  .tools {margin-inline-start:auto;gap:.6rem}
-  @media(max-width:49.99rem){nav,.appearance {display:none}}
+  .topbar, .identity, .lab, nav, nav > a, summary, .tools {
+    display: flex;
+    align-items: center;
+  }
+  .topbar { height: 100%; gap: clamp(1.25rem, 3.5vw, 4rem); }
+  .identity { gap: .7rem; color: var(--sl-color-gray-4); }
+  a { color: inherit; text-decoration: none; }
+  .lab { gap: .55rem; font: 600 1.08rem/1.2 Georgia, serif; letter-spacing: -.035em; color: var(--tabula-ink); }
+  .brand { color: var(--tabula-ink); font-size: 1.22rem; font-weight: 700; letter-spacing: -.04em; }
+  nav { height: 100%; gap: clamp(1rem, 2vw, 2rem); font-size: .9375rem; font-weight: 500; }
+  nav > a, summary { height: 100%; border-bottom: 2px solid transparent; padding-top: 2px; }
+  nav > a[aria-current], summary[aria-current], details[open] summary {
+    color: var(--tabula-accent); border-color: currentColor;
+  }
+  details { position: relative; height: 100%; }
+  summary { gap: .2rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { transform: rotate(90deg); }
+  details[open] summary :global(svg) { transform: rotate(270deg); }
+  .dropdown {
+    position: absolute;
+    inset: calc(100% + var(--sl-nav-pad-y)) auto auto -.9rem;
+    padding: .375rem;
+    width: max-content;
+    min-width: 13rem;
+    border: 1px solid var(--tabula-line-strong);
+    border-radius: .5rem;
+    background: var(--tabula-surface);
+    box-shadow: 0 6px 16px rgb(0 0 0 / .07);
+  }
+  .dropdown a { display: block; padding: .48rem .65rem; border-radius: .25rem; }
+  .dropdown a[aria-current], .dropdown a:hover { background: var(--tabula-sidebar-active-bg); color: var(--tabula-sidebar-active-ink); }
+  a:hover, summary:hover { color: var(--tabula-accent); }
+  .tools { margin-inline-start: auto; gap: .65rem; }
+  .appearance { padding-inline-end: .5rem; }
+  @media (min-width: 50rem) and (max-width: 67rem) {
+    .topbar { gap: .8rem; }
+    nav { gap: .85rem; font-size: .9rem; }
+    .tools :global(button[data-open-modal]) { width: 2.5rem; padding: 0; justify-content: center; }
+    .tools :global(button[data-open-modal] :is(span, kbd)) { display: none !important; }
+  }
+  @media (max-width: 49.999rem) {
+    nav, .appearance { display: none; }
+    .topbar, .identity { gap: .45rem; }
+    .lab { font-size: 1rem; gap: .4rem; }
+    .brand { font-size: 1.08rem; }
+    .lab img { width: 1.6rem; height: 1.6rem; }
+  }
+  @media (max-width: 22rem) {
+    .lab img { display: none; }
+  }
 </style>

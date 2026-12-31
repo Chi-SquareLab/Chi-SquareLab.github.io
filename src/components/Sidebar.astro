@@ -5,36 +5,25 @@ import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.ast
 import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
 import { getProductGroups } from '../data/product-groups';
-import { overviewPath } from '../navigation/legacy-bookmarks';
+import { referenceLinks } from '../navigation/sections';
 
 const { sidebar, id: currentId } = Astro.locals.starlightRoute;
 const groups = await getProductGroups();
-// For a direct visit, show the first matching group in directory order.
-const defaultGroup = groups.find(({ products }) => products.some(({ id }) => id === currentId));
-
-type SidebarEntry = (typeof sidebar)[number];
-function hasCurrentLink(entries: SidebarEntry[]): boolean {
-  return entries.some((entry) =>
-    entry.type === 'link' ? entry.isCurrent : hasCurrentLink(entry.entries)
-  );
-}
+const defaultGroup = groups.find(group =>
+  group.slug === currentId || group.products.some(({ id }) => id === currentId)
+);
+const inReference = /^\/(reference|examples)\//.test(Astro.url.pathname);
 ---
 
 <SidebarPersister>
   <ul class="sidebar-list" role="list">
-    {sidebar.map((entry) => {
+    {sidebar.map(entry => {
       if (entry.type === 'link') {
         const { class: linkClass, ...attrs } = entry.attrs;
-        const isOverview = entry.href === overviewPath;
         return (
           <li>
-            <a
-              href={entry.href}
-              aria-current={entry.isCurrent ? 'page' : undefined}
-              class:list={['sidebar-link', 'section-label', linkClass]}
-              {...attrs}
-            >
-              {isOverview && <Icon name="open-book" size="16px" />}
+            <a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined}
+              class:list={['section-label', linkClass]} {...attrs}>
               {entry.label}
               {entry.badge && <Badge text={entry.badge.text} variant={entry.badge.variant} class={entry.badge.class} />}
             </a>
@@ -42,205 +31,149 @@ function hasCurrentLink(entries: SidebarEntry[]): boolean {
         );
       }
 
-      const group = groups.find(({ label }) => label === entry.label);
-      if (group && !group.products.length) return <li><span class="section-label">{group.label}</span></li>;
-      const isCurrentGroup = !!group && group.id === defaultGroup?.id;
-      const open = !entry.collapsed || isCurrentGroup || hasCurrentLink(entry.entries);
+      const overview = entry.entries[0];
+      const group = overview?.type === 'link' && groups.find(item => item.href === overview.href);
+      if (!group || overview.type !== 'link') return (
+        <li class="external">
+          <details open={!entry.collapsed}>
+            <summary class="section-label">{entry.label}<Icon name="right-caret" class="caret" size="1.15rem" /></summary>
+            <div class="sidebar-branch"><SidebarSublist sublist={entry.entries} nested /></div>
+          </details>
+        </li>
+      );
+
+      const current = group === defaultGroup;
+      const currentLabel = !group.showOverviewItem && overview.isCurrent ? 'page' : current ? 'location' : undefined;
       return (
-        <li>
-          <details open={open} data-product-group={group?.id}>
-            <summary class="section-label" aria-current={isCurrentGroup ? 'location' : undefined}>
-              <span>
-                {entry.label}
-                {entry.badge && <Badge text={entry.badge.text} variant={entry.badge.variant} class={entry.badge.class} />}
-              </span>
-              <Icon name="right-caret" class="caret" size="1.25rem" />
+        <li data-product-group={group.id}>
+          <a class="section-label" href={overview.href} aria-current={currentLabel}>{group.label}</a>
+          <details open={current || !entry.collapsed}>
+            <summary class="toggle" aria-label={`Toggle ${group.label} submenu`}>
+              <Icon name="right-caret" class="caret" size="1.15rem" />
             </summary>
             <SidebarRestorePoint />
-            {group ? (
-              <ul class="sidebar-branch product-links" role="list">
-                {[...group.branches, { id: '', label: '', products: group.standalone }]
-                  .filter(({ products }) => products.length)
-                  .map(({ id, label, products }) => {
-                    const Branch = id ? 'details' : 'div';
-                    const current = isCurrentGroup && products.some(product => product.id === currentId);
-                    return (
-                      <li>
-                        <Branch data-product-section={id || undefined} open={id && current ? true : undefined}>
-                          {id && (
-                            <summary class="section-label subsection-label">
-                              {label}
-                              <Icon name="right-caret" class="caret" size="1rem" />
-                            </summary>
-                          )}
-                          <ul class:list={['product-links', { 'sidebar-branch': id }]} role="list">
-                            {products.map(product => (
-                              <li>
-                                <a
-                                  class="sidebar-link"
-                                  href={product.href}
-                                  data-current-product={product.id === currentId ? '' : undefined}
-                                  aria-current={product.id === currentId && isCurrentGroup ? 'page' : undefined}
-                                >{product.data.title}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        </Branch>
-                      </li>
-                    );
-                  })}
-              </ul>
-            ) : (
-              <div class="sidebar-branch">
-                <SidebarSublist sublist={entry.entries} nested />
-              </div>
-            )}
+            <ul class="sidebar-branch" role="list">
+              {group.showOverviewItem && (
+                <li><a href={overview.href} aria-current={overview.isCurrent ? 'page' : undefined}>{overview.label}</a></li>
+              )}
+              {group.branches.map(branch => (
+                <li>
+                  <details data-product-section open={current && branch.products.some(p => p.id === currentId)}>
+                    <summary>{branch.label}<Icon name="right-caret" class="caret" size="1rem" /></summary>
+                    <ul class="sidebar-branch" role="list">
+                      {branch.products.map(product => (
+                        <li><a href={product.href} data-current-product={product.id === currentId ? '' : undefined}
+                          aria-current={current && product.id === currentId ? 'page' : undefined}>{product.label}</a></li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+              {group.standalone.map(product => (
+                <li><a href={product.href} data-current-product={product.id === currentId ? '' : undefined}
+                  aria-current={current && product.id === currentId ? 'page' : undefined}>{product.label}</a></li>
+              ))}
+            </ul>
           </details>
         </li>
       );
     })}
+    <li class="md:sl-hidden">
+      <details open={inReference}>
+        <summary class="section-label" aria-current={inReference ? 'location' : undefined}>
+          Reference<Icon name="right-caret" class="caret" size="1.15rem" />
+        </summary>
+        <ul class="sidebar-branch" role="list">
+          {referenceLinks.map(({ label, href }) => (
+            <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </details>
+    </li>
   </ul>
 </SidebarPersister>
 
 {defaultGroup && <script is:inline>
-  // Apply the product entry point after Starlight restores the sidebar groups.
-  const currentLinks = [...document.querySelectorAll('.sidebar-list [data-current-product]')];
-  const groupOf = link => link.closest('[data-product-group]');
-  const requested = new URLSearchParams(location.search).get('group');
-  const selected = currentLinks.find(link => groupOf(link).dataset.productGroup === requested) || currentLinks[0];
-  for (const link of currentLinks) {
-    const active = link === selected;
-    const group = groupOf(link);
-    group.open = active;
-    const label = group.querySelector('summary');
-    const branch = link.closest('[data-product-section]');
-    if (branch) branch.open = active;
-    if (active) {
-      label.setAttribute('aria-current', 'location');
-      link.setAttribute('aria-current', 'page');
-    } else {
-      label.removeAttribute('aria-current');
-      link.removeAttribute('aria-current');
+  // The current route takes precedence over a previously collapsed menu. For a
+  // shared project, honor ?group= only if that group contains the current page.
+  (() => {
+    const links = [...document.querySelectorAll('.sidebar-list [data-current-product]')];
+    const requested = new URLSearchParams(location.search).get('group');
+    const groupOf = link => link.closest('[data-product-group]');
+    const selected = links.find(link => groupOf(link).dataset.productGroup === requested) || links[0];
+    for (const link of links) {
+      const label = groupOf(link).querySelector('.section-label');
+      if (link === selected) {
+        label.setAttribute('aria-current', 'location');
+        link.setAttribute('aria-current', 'page');
+      } else {
+        label.removeAttribute('aria-current');
+        link.removeAttribute('aria-current');
+      }
     }
-  }
+    const active = document.querySelector('.sidebar-list [data-product-group] [aria-current="page"]');
+    // A module overview can be represented by the label next to its menu.
+    const activeMenu = active?.closest('details') ?? active?.parentElement.querySelector('details');
+    for (let menu = activeMenu; menu; menu = menu.parentElement.closest('details')) {
+      menu.open = true;
+    }
+  })();
 </script>}
-
 <div class="md:sl-hidden"><MobileMenuFooter /></div>
 
 <style>
-  .sidebar-list,
-  .product-links {
-    padding: 0;
-    list-style: none;
-  }
-
-  .sidebar-list {
-    --item-padding: 0.5rem;
-    --section-size: var(--sl-text-lg);
-    --link-size: var(--sl-text-base);
-    overflow-wrap: anywhere;
-  }
-
-  .sidebar-list > li + li {
-    margin-block-start: 0.75rem;
-  }
-
-  .sidebar-list > li > .sidebar-link {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-block: 0.45rem;
-    border-radius: 0.5rem;
-  }
-
-  .section-label,
-  .sidebar-link {
-    padding-inline: var(--item-padding);
-    border-radius: 0.25rem;
-    line-height: 1.4;
-  }
-
-  .sidebar-link {
-    display: block;
-    padding-block: 0.3em;
-    color: var(--sl-color-gray-2);
-    font-size: var(--link-size);
-    text-decoration: none;
-  }
-
-  .section-label {
-    color: var(--sl-color-white);
-    font-size: var(--section-size);
-    font-weight: 600;
-  }
-
-  .subsection-label {
-    font-size: var(--link-size);
-    margin-block-start: 0.2rem;
-  }
-
-  summary {
+  ul { list-style: none; padding: 0; }
+  .sidebar-list { --row: 2.5rem; overflow-wrap: anywhere; }
+  .sidebar-list > li + li { margin-top: .15rem; }
+  a, summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--item-padding);
-    padding-block: 0.2em;
-    list-style: none;
-    cursor: pointer;
+    padding: .45rem .65rem;
+    min-height: var(--row);
+    color: var(--sl-color-gray-2);
+    font-size: .94rem;
+    line-height: 1.4;
+    text-decoration: none;
+    border-radius: .3rem;
   }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .caret {
-    flex: none;
-  }
-
-  :global([dir='rtl']) .caret {
-    transform: rotate(180deg);
-  }
-
-  details[open] > summary .caret {
-    transform: rotate(90deg);
-  }
-
+  .section-label { color: var(--tabula-ink); font-weight: 600; font-size: 1rem; }
+  [data-product-group] { position: relative; }
+  [data-product-group] > .section-label { margin-inline-end: var(--row); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .toggle { position: absolute; inset: 0 0 auto auto; width: var(--row); justify-content: center; }
+  .caret { flex: none; color: var(--tabula-muted); }
+  details[open] > summary .caret { transform: rotate(90deg); }
   .sidebar-branch {
-    margin-inline-start: var(--item-padding);
-    padding-inline-start: var(--item-padding);
-    border-inline-start: 1px solid var(--sl-color-hairline-light);
+    margin: .1rem 0 .45rem .65rem;
+    border-inline-start: 1px solid var(--tabula-line-strong);
   }
-
-  .sidebar-link:hover {
-    text-decoration: underline;
+  .sidebar-branch :global(a) {
+    display: block;
+    padding: .48rem .82rem;
+    border-radius: 0 .3rem .3rem 0;
+    color: var(--sl-color-gray-2);
+    font-size: .9375rem;
+    line-height: 1.4;
+    text-decoration: none;
   }
-
-  summary[aria-current='location'] {
-    color: var(--sl-color-text-accent);
-    font-weight: 700;
+  a:hover, summary:hover, .sidebar-branch :global(a:hover) {
+    color: var(--tabula-accent);
+    background: var(--sl-color-gray-6);
   }
-
-  .sidebar-link[aria-current='page'] {
+  .section-label[aria-current='location'] { color: var(--tabula-accent); }
+  .sidebar-list a[aria-current='page'] {
     color: var(--tabula-sidebar-active-ink);
     background-color: var(--tabula-sidebar-active-bg);
-    box-shadow: inset 2.5px 0 0 var(--tabula-fill-accent);
-    font-weight: 640;
+    box-shadow: inset 3px 0 0 var(--tabula-accent);
+    font-weight: 650;
   }
-
-  summary:focus-visible,
-  .sidebar-link:focus-visible {
-    outline: 2px solid var(--sl-color-text-accent);
-    outline-offset: 2px;
-  }
-
-  @media (min-width: 50rem) {
-    .sidebar-list {
-      --section-size: var(--sl-text-base);
-      --link-size: var(--sl-text-sm);
-    }
-
-    .sidebar-list > li + li {
-      margin-block-start: 0.5rem;
-    }
+  .sidebar-list > .external { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--tabula-line); }
+  .external summary { color: var(--tabula-muted); font-size: .94rem; }
+  .external .sidebar-branch :global(a) { padding-inline-end: .25rem; }
+  @media (max-width: 49.999rem) {
+    .sidebar-list { --row: 2.75rem; }
+    .sidebar-branch :global(a) { padding-block: .68rem; font-size: 1rem; }
   }
 </style>
