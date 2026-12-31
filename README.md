@@ -25,7 +25,7 @@ npm run preview
 | Project | Module | Task |
 | --- | --- | --- |
 | [SurvTFM](src/content/docs/products/survtfm.mdx) | Models | Frozen 27.6M-parameter continuous-time tabular survival foundation model and local workspace. |
-| [Neu](src/content/docs/products/neu.mdx) | Models | Compact looped Transformer for classification and quantile regression, with separate preview checkpoints and CPU examples. |
+| [Neu](src/content/docs/products/neu.mdx) | Models | Compact looped Transformer for classification and quantile regression, with separate 500K checkpoints and CPU examples using the pip-installable `neu` package. |
 | [Function Approximation](src/content/docs/products/nonparametric-function-approximation.mdx) | Properties | Compare function recovery with Gaussian, Cauchy, or no noise. |
 | [Convergence](src/content/docs/products/point-prediction-convergence.mdx) | Properties | Compare finite-sample error rates and the sampling distribution of point predictions. |
 | [Conditional Distributions](src/content/docs/products/conditional-distribution-recovery.mdx) | Properties | Compare conditional quantiles when the noise law changes with the features. |

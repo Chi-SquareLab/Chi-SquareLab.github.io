@@ -1,9 +1,9 @@
 [
   {
-    "date": "2026-12-29",
-    "kind": "Model Preview",
+    "date": "2026-12-31",
+    "kind": "Model Release",
     "title": "Neu for Edge Devices",
-    "summary": "A compact model for classification and quantile regression with adjustable inference depth.",
+    "summary": "Neu now supports more than ten classes and lets you set the context size for classification and regression.",
     "cta": "Explore Neu",
     "url": "/products/neu/",
     "secondaryLink": {
@@ -11,9 +11,9 @@
       "url": "https://github.com/MiyagiHazuki/Neu"
     },
     "cover": {
-      "src": "/products/neu/parameter-efficiency.svg",
-      "alt": "Neu has the highest normalized Elo gain per million parameters among 18 models in the top 25 on both benchmarks.",
-      "caption": "Neu Preview · Parameter efficiency",
+      "src": "/products/neu/shared-blocks.svg",
+      "alt": "Neu reuses three Transformer blocks for one to eight passes. The classifier has 3.77M parameters and the regressor has 4.40M.",
+      "caption": "Neu · Shared Transformer blocks",
       "fit": "contain"
     }
   },
