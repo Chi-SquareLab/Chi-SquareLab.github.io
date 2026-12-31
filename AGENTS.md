@@ -98,6 +98,8 @@
 
 **全站導覽**：Overview 介紹整個平台，Iris 例由 Reading List 和 Model Architecture 進入。舊首頁與 Overview 的 Quickstart 書籤由 `src/navigation/legacy-bookmarks.ts` 維護，`src/pages/quickstart.astro` 轉到獨立範例。Properties 模組名稱本身為總覽入口（`showOverviewItem: false`），子選單僅列四項研究。
 
+**目錄版面**：Overview 與四個 Research 模組總覽使用相同的正文寬度與 `research-grid`（`src/styles/tabula.css`），都不佔用側邊或行動版的頁內目錄空間。Overview 開場文字保留 Research、Playground、Reference 的章節跳轉。各模組大標題進入該組總覽，展開箭頭獨立操作。
+
 ## 9. 維護守則
 
 若首頁、文章、產品或 Notebook 的編輯位置改變，一併更新[網站編輯指南](docs/code-map.md)中的路徑與操作範例。舊首頁書籤的網址對照由 `src/navigation/legacy-bookmarks.ts` 維護；互動圖的專用樣式與元件並列。
